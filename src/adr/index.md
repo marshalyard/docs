@@ -11,3 +11,4 @@ mark the old one `Superseded by NNNN`.
 | [0003](0003-existing-security-components.md) | Use established components for security | Accepted |
 | [0004](0004-webassembly-first.md) | Run functions as WebAssembly first | Proposed |
 | [0005](0005-component-documents.md) | Component documents live with the code and are read centrally | Accepted |
+| [0006](0006-versions-and-releases.md) | Components version independently and are tested as a set | Accepted |

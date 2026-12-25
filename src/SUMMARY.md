@@ -5,6 +5,7 @@
 # The platform
 
 - [Architecture](architecture/overview.md)
+    - [Repositories, CI and releases](architecture/repositories.md)
 - [Roadmap](roadmap.md)
 
 # Components
@@ -24,4 +25,5 @@
     - [3. Established components for security](adr/0003-existing-security-components.md)
     - [4. WebAssembly first](adr/0004-webassembly-first.md)
     - [5. Component documents](adr/0005-component-documents.md)
+    - [6. Versions and releases](adr/0006-versions-and-releases.md)
     - [Template](adr/template.md)
