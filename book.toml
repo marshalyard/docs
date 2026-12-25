@@ -1,0 +1,9 @@
+[book]
+title = "marshalyard"
+language = "en"
+src = "src"
+
+[output.html]
+site-url = "/docs/"
+git-repository-url = "https://github.com/marshalyard/docs"
+edit-url-template = "https://github.com/marshalyard/docs/edit/main/{path}"

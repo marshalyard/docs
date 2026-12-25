@@ -1,0 +1,12 @@
+# Decisions
+
+One record per decision, numbered in order. Copy [the template](template.md). A record is
+`Proposed` until agreed, then `Accepted`. To change an accepted decision, write a new record and
+mark the old one `Superseded by NNNN`.
+
+| No. | Decision | Status |
+|---|---|---|
+| [0001](0001-modular-components.md) | Components stand alone and talk over open standards | Accepted |
+| [0002](0002-own-control-plane.md) | Build our own control plane | Accepted |
+| [0003](0003-existing-security-components.md) | Use established components for security | Accepted |
+| [0004](0004-webassembly-first.md) | Run functions as WebAssembly first | Proposed |
