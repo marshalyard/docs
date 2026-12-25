@@ -18,6 +18,7 @@
 # Technical designs
 
 - [Designs](design/index.md)
+    - [Contributor toolkit](design/toolkit.md)
 
 # Decision records
 
