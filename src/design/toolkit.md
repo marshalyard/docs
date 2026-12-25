@@ -36,6 +36,20 @@ Skills and agents name model tiers, not versions, so they do not go stale.
 - Someone without access to a model can still run a skill with the one they have.
 - Each skill stays short and points to the documents instead of repeating them.
 
+## Every change is documented centrally
+
+Each change to a component comes with a pull request in `docs`, and the two link to each other.
+
+- The component's own documents still change in the code pull request
+  ([ADR 5](../adr/0005-component-documents.md)).
+- The `docs` pull request adds one entry to that component's change page: what changed, why, and
+  the link to the code pull request. It also updates the architecture, roadmap or decisions when
+  the change affects them.
+- The change-code skill opens both and adds the links.
+- A shared CI check fails a component pull request whose description has no link to a `docs` pull
+  request. This also covers people who do not use the toolkit.
+- The `docs` pull request is merged after the code pull request, and closed if that one is.
+
 ## Saving tokens
 
 In order of expected effect: one task per session, with decisions kept in the documents; a small
@@ -50,7 +64,7 @@ and their token use and results are recorded here. A part that does not help is 
 
 ## Order
 
-1. `CLAUDE.md` template and the change-code skill, tried on pointsman.
+1. `CLAUDE.md` template, the change-code skill and the documentation check, tried on pointsman.
 2. The three agents.
 3. The other skills, each when first needed.
 
