@@ -1,7 +1,7 @@
 # Repositories, CI and releases
 
 This is the target. Today there are `docs`, `.github` and `pointsman`, which runs its own checks
-and has made no release. There is no `starter` repository or shared workflow yet.
+and has made no release. There is no `starter` repository yet; the one shared check is in `toolkit`.
 
 ## Repositories
 
@@ -11,6 +11,7 @@ and has made no release. There is no `starter` repository or shared workflow yet
 | `docs` | platform documents, and the book that shows every component's |
 | `.github` | organisation profile, shared workflows, contribution and security files |
 | `starter` | the tested set of versions, one-command setup, end-to-end tests |
+| `toolkit` | the [contributor toolkit](../design/toolkit.md) and the check for a linked `docs` pull request |
 
 Every component repository has:
 
@@ -21,7 +22,7 @@ Every component repository has:
 ## Checks on every pull request
 
 Formatting, linting with warnings as errors, tests, and a check of dependency licences and known
-vulnerabilities.
+vulnerabilities. The pull request must also link to one in `docs` that records the change.
 
 ## Releases
 

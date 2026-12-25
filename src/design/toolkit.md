@@ -1,6 +1,8 @@
 # Contributor toolkit
 
-Status: proposed, not built.
+Status: **first stage built** (the `CLAUDE.md` template, the change-code skill and the
+documentation check), in [marshalyard/toolkit](https://github.com/marshalyard/toolkit). The agents
+and other skills are not.
 
 ## Why
 
@@ -9,8 +11,14 @@ explain it each time, spend no more tokens than the task needs, and use a model 
 
 ## What
 
-A public repository, `marshalyard/toolkit`, packaged as a Claude Code plugin. Component
-repositories enable it in their settings, so there is one copy.
+A public repository, `marshalyard/toolkit`, packaged as a Claude Code plugin named `marshalyard`
+and listed in its own marketplace. Component repositories enable it in their settings, so there is
+one copy. A plugin cannot ship a `CLAUDE.md`, so each component holds a copy of the template.
+
+A contributor who trusts the folder gets the marketplace, and installs the plugin once per clone:
+`claude plugin install marshalyard@marshalyard --scope project`.
+
+The plugin has no version number, so every commit to the toolkit's `main` is a new version.
 
 | Part | Contents | Loaded |
 |---|---|---|
@@ -32,7 +40,7 @@ Skills and agents name model tiers, not versions, so they do not go stale.
 - Nobody needs it to contribute. The rules it applies are written in this book, and checks in CI
   enforce what can be enforced.
 - A person decides and is responsible for every change. Commits carry no AI attribution lines;
-  the organisation profile says that AI is used.
+  the organisation profile says that AI is used. Component settings turn Claude Code's off.
 - Someone without access to a model can still run a skill with the one they have.
 - Each skill stays short and points to the documents instead of repeating them.
 
@@ -42,12 +50,13 @@ Each change to a component comes with a pull request in `docs`, and the two link
 
 - The component's own documents still change in the code pull request
   ([ADR 5](../adr/0005-component-documents.md)).
-- The `docs` pull request adds one entry to that component's change page: what changed, why, and
-  the link to the code pull request. It also updates the architecture, roadmap or decisions when
+- The `docs` pull request adds one entry to that component's change page,
+  `src/changes/<component>.md`: what changed, why, and the link to the code pull request. It also updates the architecture, roadmap or decisions when
   the change affects them.
 - The change-code skill opens both and adds the links.
 - A shared CI check fails a component pull request whose description has no link to a `docs` pull
-  request. This also covers people who do not use the toolkit.
+  request. This also covers people who do not use the toolkit. It reads only the description; a
+  reviewer checks that the link is the right one.
 - The `docs` pull request is merged after the code pull request, and closed if that one is.
 
 ## Saving tokens
@@ -56,6 +65,12 @@ In order of expected effect: one task per session, with decisions kept in the do
 `CLAUDE.md`; searching before reading whole files; a cheaper model for mechanical work. An agent
 starts with no context and reads again, so it is used for wide searches and independent review,
 not for small edits.
+
+## Found while building
+
+A line in `CLAUDE.md` saying to change code through the skill was not enough: in a trial, the
+session changed the code without it. An instruction at the top to invoke the skill before editing
+any file worked in the next trial.
 
 ## Done when
 
@@ -70,5 +85,4 @@ and their token use and results are recorded here. A part that does not help is 
 
 ## Open questions
 
-- The exact plugin and marketplace layout, checked against Claude Code's documentation when built.
 - Whether to support other AI coding tools, for example through an `AGENTS.md` file.
