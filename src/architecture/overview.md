@@ -8,7 +8,8 @@ says what exists.
 - Easy to set up, from one Raspberry Pi to several machines or Kubernetes.
 - Modular: every component is useful alone and works with the others.
 - One control plane with a CLI, browser panels, sign-in and permissions.
-- Usage of every service is visible, per project and resource ([metrics](metrics.md)).
+- Health, metrics and traces of every service, and usage per project and resource
+  ([observability](observability.md)).
 - A way to learn how a cloud is built, with the reasons for each decision written down.
 
 **Not goals:** matching the breadth of a commercial cloud, hosting it for others, or being
@@ -20,7 +21,7 @@ production ready before it has been tested as such.
 2. Each runs from its own config file, without the control plane.
 3. They talk over open standards (HTTP, CloudEvents, OCI), so any one can be replaced.
 4. No component requires another.
-5. Each reports health and metrics, and reloads its config without a restart.
+5. Each reports health and metrics, passes traces on, and reloads its config without a restart.
 
 ## Shape
 

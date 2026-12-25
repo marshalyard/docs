@@ -6,7 +6,7 @@
 
 - [Architecture](architecture/overview.md)
     - [Repositories, CI and releases](architecture/repositories.md)
-    - [Metrics and usage](architecture/metrics.md)
+    - [Observability](architecture/observability.md)
 - [Roadmap](roadmap.md)
 
 # Components

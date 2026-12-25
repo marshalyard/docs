@@ -1,0 +1,60 @@
+# Observability
+
+This is the target; none of it is built. Metrics, health and traces describe how the platform is
+running. Usage, measured separately, describes who used how much.
+
+| | Operational metrics | Usage |
+|---|---|---|
+| Question | is it healthy, and how fast? | who used how much? |
+| Seen by | the operator | each project for itself, the operator for all |
+| Loss | a gap is acceptable | records should not be lost or counted twice |
+
+## Operational metrics
+
+Every component serves Prometheus metrics at `/metrics`. It works without the control plane, so
+any existing monitoring tool can read it.
+
+## Health
+
+Every component serves `/healthz` (the process is alive) and `/readyz` (it can take work, with the
+reason when it cannot).
+
+The control plane checks all of them and gives one view of the platform: each service and machine
+as healthy, degraded or down, with the reason and since when. It is read through the API, then the
+CLI, then the panels. A component's own endpoints keep working when the control plane is down.
+
+## Tracing
+
+One request or event can be followed through every component it passes.
+
+- Components use [OpenTelemetry](https://opentelemetry.io) and pass the W3C `traceparent` on, over
+  HTTP and in CloudEvents (its distributed tracing extension), including retries.
+- Traces are sent to any OpenTelemetry collector. Storing and searching them uses an existing
+  tool.
+- Tracing is off until a collector is configured, and samples a set share of requests, to stay
+  light on a Raspberry Pi.
+- Logs carry the trace ID, so a log line leads to its trace.
+
+## Usage
+
+Each component records what every project used:
+
+| Component | Measured |
+|---|---|
+| runner | calls, run time, memory, errors |
+| pointsman | events received, delivered and dead-lettered |
+| gateway | requests, bytes in and out |
+| queue | messages sent and received, messages waiting |
+| storage | bytes stored, requests |
+| nosql, sql | bytes stored, reads and writes or queries |
+
+Usage is kept over time and can be shown per project, service and resource, through the control
+plane's API, then the CLI, then the panels. It is for seeing consumption, not for billing.
+
+## Open questions
+
+- Which tool stores and shows traces in the default setup, if any.
+- How usage records are collected and stored: sent as CloudEvents through pointsman, or read from
+  each component's metrics. Decided with the control plane design.
+- How long usage is kept.
+- How a component used on its own, with no projects, labels what it measures.

@@ -2,7 +2,7 @@
 
 One component is in active development at a time. Stages are ordered, not dated, and each gets
 its own design before any code. A stage is not done until its component reports
-[metrics and usage](architecture/metrics.md).
+[health, metrics, traces and usage](architecture/observability.md).
 
 ## Version 1: a small, working cloud
 
@@ -11,7 +11,7 @@ its own design before any code. A stage is not done until its component reports
 | 1 | **Eventing**: finish pointsman | reload, metrics, clean shutdown, dead-letter limit and an image are released | |
 | 2 | **Functions**, a thin slice | an event from pointsman runs one function on one machine, through the runtime interface, with no control plane or sign-in | Wasmtime |
 | 3 | **IAM** | a user or service can sign in, and a request is allowed or refused by a written rule | Dex, Cedar |
-| 4 | **Control plane and CLI** | a signed-in user deploys a function and sends it an event, and sees its usage in the CLI; an unauthorised one is refused | |
+| 4 | **Control plane and CLI** | a signed-in user deploys a function and sends it an event, and sees its usage and the platform's health in the CLI; an unauthorised one is refused | |
 | 5 | **API gateway** | a function has a public address over TLS, protected by IAM, and the whole set installs with one command | rustls |
 
 Before stage 3, resource names, API conventions and the permissions model are written down.
