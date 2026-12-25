@@ -3,7 +3,10 @@ title = "marshalyard"
 language = "en"
 src = "src"
 
+# A page missing from a component must fail the build, not appear empty.
+[build]
+create-missing = false
+
 [output.html]
 site-url = "/docs/"
 git-repository-url = "https://github.com/marshalyard/docs"
-edit-url-template = "https://github.com/marshalyard/docs/edit/main/{path}"

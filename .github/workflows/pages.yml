@@ -5,6 +5,9 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+  # Picks up changes to component documents.
+  schedule:
+    - cron: "17 4 * * *"
 
 permissions:
   contents: read
@@ -19,6 +22,8 @@ jobs:
           mkdir -p "$RUNNER_TEMP/mdbook"
           curl -sSfL https://github.com/rust-lang/mdBook/releases/download/v0.5.4/mdbook-v0.5.4-x86_64-unknown-linux-gnu.tar.gz | tar xz -C "$RUNNER_TEMP/mdbook"
           echo "$RUNNER_TEMP/mdbook" >> "$GITHUB_PATH"
+      - run: python3 scripts/test_components.py
+      - run: python3 scripts/components.py
       - run: mdbook build
       - uses: actions/upload-pages-artifact@v5
         if: github.event_name != 'pull_request'

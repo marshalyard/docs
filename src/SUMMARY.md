@@ -7,6 +7,11 @@
 - [Architecture](architecture/overview.md)
 - [Roadmap](roadmap.md)
 
+# Components
+
+- [pointsman](components/pointsman/overview.md)
+    - [Design](components/pointsman/design.md)
+
 # Technical designs
 
 - [Designs](design/index.md)
@@ -18,4 +23,5 @@
     - [2. Our own control plane](adr/0002-own-control-plane.md)
     - [3. Established components for security](adr/0003-existing-security-components.md)
     - [4. WebAssembly first](adr/0004-webassembly-first.md)
+    - [5. Component documents](adr/0005-component-documents.md)
     - [Template](adr/template.md)
