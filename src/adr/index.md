@@ -9,6 +9,6 @@ mark the old one `Superseded by NNNN`.
 | [0001](0001-modular-components.md) | Components stand alone and talk over open standards | Accepted |
 | [0002](0002-own-control-plane.md) | Build our own control plane | Accepted |
 | [0003](0003-existing-security-components.md) | Use established components for security | Accepted |
-| [0004](0004-webassembly-first.md) | Run functions as WebAssembly first | Proposed |
+| [0004](0004-pluggable-runtimes.md) | Run functions through pluggable runtimes | Accepted |
 | [0005](0005-component-documents.md) | Component documents live with the code and are read centrally | Accepted |
 | [0006](0006-versions-and-releases.md) | Components version independently and are tested as a set | Accepted |

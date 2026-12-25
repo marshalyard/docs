@@ -34,7 +34,7 @@ production ready before it has been tested as such.
 | Component | Job | Roadmap stage |
 |---|---|---|
 | pointsman | route events | 1 |
-| runner | run functions, scale to zero | 2 |
+| runner | run functions on a choice of runtimes, scale to zero | 2 |
 | IAM | identity and permissions | 3 |
 | control plane | keep what is running equal to what was declared | 4 |
 | CLI | the control plane from a terminal | 4 |
@@ -51,5 +51,7 @@ Names other than pointsman are placeholders.
 
 ## Open questions
 
+- The runtime interface: decided in the runner design.
+- How private networks work, on one machine and across several: not designed yet.
 - How functions receive events and reply: decided in the runner design.
 - How the control plane reaches components on other machines: decided before the platform runs on several machines.
