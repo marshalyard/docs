@@ -8,8 +8,9 @@ says what exists.
 - Easy to set up, from one Raspberry Pi to several machines or Kubernetes.
 - Modular: every component is useful alone and works with the others.
 - One control plane with a CLI, browser panels, sign-in and permissions.
-- Health, metrics and traces of every service, and usage per project and resource
+- Health, metrics and traces of every service, and usage per tenant and resource
   ([observability](observability.md)).
+- Tenants share an installation without seeing each other ([tenancy](tenancy.md)).
 - A way to learn how a cloud is built, with the reasons for each decision written down.
 
 **Not goals:** matching the breadth of a commercial cloud, hosting it for others, or being

@@ -7,6 +7,7 @@
 - [Architecture](architecture/overview.md)
     - [Repositories, CI and releases](architecture/repositories.md)
     - [Observability](architecture/observability.md)
+    - [Tenancy](architecture/tenancy.md)
 - [Roadmap](roadmap.md)
 
 # Components
@@ -27,4 +28,5 @@
     - [4. Pluggable runtimes](adr/0004-pluggable-runtimes.md)
     - [5. Component documents](adr/0005-component-documents.md)
     - [6. Versions and releases](adr/0006-versions-and-releases.md)
+    - [7. Tenants](adr/0007-tenants.md)
     - [Template](adr/template.md)
