@@ -2,10 +2,18 @@
 
 What changed in pointsman and why, newest first.
 
+## 2026-12-26: Releases
+
+Pushing a version tag such as `v0.1.0` now publishes the container image for `x86_64` and
+`aarch64` to the GitHub container registry, and a release with a static binary for each. The first
+release, 0.1.0, ships everything in stage 1 of the [roadmap](../roadmap.md). The workflow lives in
+pointsman until a second component needs it, then moves to `.github`
+([ADR 6](../adr/0006-versions-and-releases.md)). [Pull request](https://github.com/marshalyard/pointsman/pull/16)
+
 ## 2026-12-26: Container image
 
 pointsman can be built as a small container image that runs without root, tested on `x86_64` and
-`aarch64`, so that it can run on a Raspberry Pi or a cluster. No image is published yet.
+`aarch64`, so that it can run on a Raspberry Pi or a cluster. It is published with the first release.
 [Pull request](https://github.com/marshalyard/pointsman/pull/15)
 
 ## 2026-12-26: Dead-letter size limit
