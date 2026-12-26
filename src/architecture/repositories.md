@@ -1,7 +1,7 @@
 # Repositories, CI and releases
 
 This is the target. Today there are `docs`, `.github` and `pointsman`, which runs its own checks
-and has made no release. There is no `starter` repository yet; the one shared check is in `toolkit`.
+and releases by tag, with its own release workflow until a second component needs it. There is no `starter` repository yet; the one shared check is in `toolkit`.
 
 ## Repositories
 
