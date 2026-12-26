@@ -15,6 +15,7 @@
 - [pointsman](components/pointsman/overview.md)
     - [Design](components/pointsman/design.md)
     - [Changes](changes/pointsman.md)
+- [roundhouse changes](changes/roundhouse.md)
 
 # Technical designs
 
