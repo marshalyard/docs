@@ -42,7 +42,10 @@ has to edit one.
 publishes release notes: the pull request title, a link to it and to its record in `docs`, and any
 `BREAKING CHANGE:` text. A repository with nothing to build, such as `docs`, has only the tag.
 
-Only the shared workflow may create tags, set by a tag rule on each repository.
+A tag rule on each repository makes tags permanent: they cannot be moved or deleted. Creating one
+cannot be limited to the workflow, because a repository rule cannot name a workflow's own token
+as the exception, so a person with write access could tag by hand. The next merge continues from
+the highest tag, so a stray tag costs a version number, not a broken release.
 
 The rest of ADR 6 stands: components version independently, `starter` pins a tested set, and a
 change to the shared checks affects every component at once.
