@@ -2,6 +2,15 @@
 
 What changed in pointsman and why, newest first.
 
+## 2026-12-26: The published image is tested
+
+Each release now pulls the image from the registry the way a user would, on `x86_64` and
+`aarch64` machines, checks that it is the image for that machine and reports the released version,
+and runs the same test that CI runs on a freshly built one. Before, nothing ran the published
+image. The test is its own workflow, so it can also be run by hand against any version. If it
+fails the release stays, and the failed run says not to trust the image.
+[Pull request](https://github.com/marshalyard/pointsman/pull/20)
+
 ## 2026-12-26: Tracing
 
 With `tracing.endpoint` set, pointsman sends a span for each request and each delivery attempt to
