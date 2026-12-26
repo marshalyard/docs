@@ -2,6 +2,15 @@
 
 What changed in pointsman and why, newest first.
 
+## 2026-12-26: Tracing, designed
+
+pointsman's [design](https://github.com/marshalyard/pointsman/blob/main/docs/design.md#tracing)
+now says how it will trace: spans for each request and each delivery attempt, sent to an
+OpenTelemetry collector as OTLP over HTTP with JSON, off unless an endpoint is set. JSON over HTTP
+needs no new dependency, so the binary stays small. It also names the counters in `/metrics` that
+are pointsman's usage data, without tenant labels, which wait for the control plane's design.
+Nothing is built yet. [Pull request](https://github.com/marshalyard/pointsman/pull/18)
+
 ## 2026-12-26: Every merge is released
 
 Every merge into `main` is now tagged and released, as [ADR 8](../adr/0008-tag-every-merge.md)
