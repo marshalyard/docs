@@ -1,7 +1,9 @@
 # Repositories, CI and releases
 
-This is the target. Today there are `docs`, `.github` and `pointsman`, which runs its own checks
-and releases by tag, with its own release workflow until a second component needs it. There is no `starter` repository yet; the one shared check is in `toolkit`.
+This is the target. Today there are `docs`, `.github`, `toolkit` and `pointsman`. pointsman runs its
+own checks and its own release workflow, which still starts from a tag pushed by hand; automatic
+tags ([ADR 8](../adr/0008-tag-every-merge.md)) are not built yet. There is no `starter` repository
+yet; the one shared check is in `toolkit`.
 
 ## Repositories
 
@@ -22,16 +24,29 @@ Every component repository has:
 ## Checks on every pull request
 
 Formatting, linting with warnings as errors, tests, and a check of dependency licences and known
-vulnerabilities. The pull request must also link to one in `docs` that records the change.
+vulnerabilities. The pull request must also link to one in `docs` that records the change, and its
+title must say the kind of change, because the title sets the next version.
 
 ## Releases
 
-A component releases by pushing a tag such as `v0.2.0` ([ADR 6](../adr/0006-versions-and-releases.md)).
-The tag builds:
+Every merge into `main`, in every repository, is tagged and released by a shared workflow in
+`.github` ([ADR 8](../adr/0008-tag-every-merge.md)). Nobody tags by hand.
 
-- binaries for `aarch64` and `x86_64` Linux;
-- a container image for both, published to the GitHub container registry;
-- release notes, listing the changes since the last tag and anything that breaks.
+1. The workflow reads the title of the merged pull request and takes the next version from it:
+   `feat:` is a minor version, `fix:`, `docs:` and `chore:` a patch, and a breaking change a minor
+   version while the component is `0.x` and a major one after. A body line `Release-As: 1.0.0`
+   overrides the rule, for the move to `1.0`.
+2. It tags the merge commit `vX.Y.Z`. The tag is the version; the build takes it from there.
+3. For a component, it builds:
+   - binaries for `aarch64` and `x86_64` Linux;
+   - a container image for both, published to the GitHub container registry as the full version,
+     the minor version and `latest`;
+   - release notes: the pull request title, links to it and its record in `docs`, and any
+     `BREAKING CHANGE:` text.
+
+A repository with nothing to build, such as `docs`, gets the tag only. Only the workflow may
+create tags. Tagging and building are one run, because a tag pushed with a workflow's own token
+does not start another workflow.
 
 While a component is at `0.x`, a minor version may break compatibility and a patch version may
 not.

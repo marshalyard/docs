@@ -11,5 +11,6 @@ mark the old one `Superseded by NNNN`.
 | [0003](0003-existing-security-components.md) | Use established components for security | Accepted |
 | [0004](0004-pluggable-runtimes.md) | Run functions through pluggable runtimes | Accepted |
 | [0005](0005-component-documents.md) | Component documents live with the code and are read centrally | Accepted |
-| [0006](0006-versions-and-releases.md) | Components version independently and are tested as a set | Accepted |
+| [0006](0006-versions-and-releases.md) | Components version independently and are tested as a set | Accepted, partly superseded by 0008 |
 | [0007](0007-tenants.md) | Tenants isolate resources | Accepted |
+| [0008](0008-tag-every-merge.md) | Every merge into main is tagged and released | Accepted |
