@@ -2,6 +2,12 @@
 
 What changed in pointsman and why, newest first.
 
+## 2026-12-26: Container image
+
+pointsman can be built as a small container image that runs without root, tested on `x86_64` and
+`aarch64`, so that it can run on a Raspberry Pi or a cluster. No image is published yet.
+[Pull request](https://github.com/marshalyard/pointsman/pull/15)
+
 ## 2026-12-26: Dead-letter size limit
 
 `dead_letter_max_size` limits how much a destination's dead letters may take, so that one broken
