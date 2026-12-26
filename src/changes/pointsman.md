@@ -2,6 +2,17 @@
 
 What changed in pointsman and why, newest first.
 
+## 2026-12-26: Tracing
+
+With `tracing.endpoint` set, pointsman sends a span for each request and each delivery attempt to
+an OpenTelemetry collector, as [designed](#2026-12-26-tracing-designed). Each attempt passes its
+own `traceparent` to the destination, so a receiver that traces carries on from it, and a trace
+that the caller did not sample is passed on unsampled. A collector that is down or slow costs
+spans, not events: they are dropped and counted in `pointsman_spans_total`. Log lines about an
+event given up on carry its `trace_id`, and at most one is written a second per destination so an
+outage does not flood the log. Off by default; changing it needs a restart. No new dependency, and
+the release binary is 7.2 MB on Linux. [Pull request](https://github.com/marshalyard/pointsman/pull/19)
+
 ## 2026-12-26: Tracing, designed
 
 pointsman's [design](https://github.com/marshalyard/pointsman/blob/main/docs/design.md#tracing)
