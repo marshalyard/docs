@@ -2,6 +2,16 @@
 
 What changed in pointsman and why, newest first.
 
+## 2026-12-26: Throughput measured on Linux
+
+pointsman's design had only macOS figures, and none for the container. It now has Linux figures
+for a normal build and for the musl build the image uses, over the log alone and over HTTP. Both
+pass the target of 10,000 durable events a second with 256 clients and fall short with 64 or
+fewer, which is the same as on macOS. The musl build is about a third slower at 64 clients and a
+fifth at 1,024, so its allocator is the next thing to try if low concurrency matters. The figures
+vary by up to two times from run to run on the laptop used, and `aarch64` is not measured. The
+binary is 7.2 MB and an idle container uses 2.3 MiB. [Pull request](https://github.com/marshalyard/pointsman/pull/22)
+
 ## 2026-12-26: Connections fit the limit on open files
 
 pointsman could be stopped by opening enough connections, with no token needed. A container
