@@ -1,7 +1,7 @@
 # Functions
 
-Status: **proposed, not built**. Nothing here has been measured, and every number is a starting
-guess.
+Status: **proposed, not built**. Wasmtime has been [measured](#measured) in a throwaway test, but not
+on a Raspberry Pi. The limits below are starting guesses.
 
 ## Purpose
 
@@ -287,11 +287,15 @@ connection error is retried; anything else goes to dead letters at once.
 
 **Time.** For events, waiting, starting and running together must stay under pointsman's delivery
 timeout, 5 s by default, or pointsman sends the event again while the first call is still going.
-The 3 s default for running leaves room when starting is quick, as expected for WebAssembly but not
-measured. A container function that receives events needs a longer timeout on its pointsman
+The 3 s default for running leaves room for WebAssembly, where starting takes well under a
+millisecond. A container function that receives events needs a longer timeout on its pointsman
 destination. roundhouse cannot see that setting, so the two must be changed together.
 [Epoch interruption](https://docs.wasmtime.dev/api/wasmtime/struct.Config.html#method.epoch_interruption)
 stops a busy function, but not one waiting in a host call, so the whole call also has a timer.
+
+**Taking turns.** A busy function must give way to others every few milliseconds, not only be
+stopped at its limit. Otherwise a few of them occupy every processor thread and everything else
+waits. Wasmtime's epochs can do this too.
 
 **Memory.** A limit per instance. The worst case is `max_concurrency` times the memory limit, 1 GiB
 above, plus roundhouse.
@@ -319,6 +323,42 @@ the resource naming design.
 - Usage: calls, run time, peak memory and errors, as [observability](../architecture/observability.md)
   asks. Counters are lost on restart, so they are not yet the durable record it wants.
 
+## Measured
+
+A throwaway test on 26 December 2026: Wasmtime 48.0.12, one 306 KB Rust function that reads a
+CloudEvent and answers with JSON, called inside one process without a network. One run on each
+machine, all with 4 processors, so read the numbers as rough.
+
+| | ARM server (Neoverse N2, Linux) | x86 server (EPYC, Linux) | 2015 desktop (i5-6600, macOS) |
+|---|---|---|---|
+| Compile the function | 116 to 154 ms | 139 to 161 ms | 166 to 169 ms |
+| Load it already compiled | 8 to 9 ms | 1 ms | 1 to 4 ms |
+| One call in a fresh instance, median | 0.08 ms | 0.07 ms | 0.12 ms |
+| The same, 99th percentile | 0.11 ms | 0.13 ms | 0.22 ms |
+| Calls per second, 16 callers | 33,000 | 25,800 | 21,300 |
+| Memory when idle | 16 MB | 20 MB | 5 MB |
+| Memory for each waiting call | 0.11 MB | 0.10 MB | 0.07 MB |
+| Program size | 21 MB | 26 MB | 24 MB |
+| Normal call while 8 functions loop | 2.0 s, or 0.55 s with turns | 2.0 s, or 0.55 s with turns | 2.3 s, or 0.63 s with turns |
+
+The call figures use Wasmtime's pooling allocator. A crash, an endless loop, too much memory and
+sleeping past the limit were each stopped on all three, and the next call succeeded.
+
+**What this decides**
+
+- **A fresh instance for every call is affordable.** There is no need to reuse instances.
+- **Use the pooling allocator.** On Linux, without it, 16 callers got about 8,000 calls per second,
+  a third to a quarter as many.
+- **Keep compiled functions on disk.** Loading one is at least ten times faster than compiling.
+  Wasmtime trusts these files completely, so roundhouse loads only files it wrote itself, and never
+  accepts one from a user.
+- **Make functions take turns**, as described under [limits](#limits-isolation-and-tenancy).
+
+**Still a risk: a Raspberry Pi.** Its processor is much slower than these, so only the memory
+figures are likely to carry over. The pooling allocator also reserves a large range of addresses
+for each instance, and a Pi's kernel may offer less of it than a server's. Check both before
+claiming support.
+
 ## Platform choices
 
 | Choice | Reason |
@@ -344,9 +384,7 @@ components, but we have not checked them with `wasi:http` 0.2. JavaScript's
 
 ## Delivery order
 
-1. **Spike, thrown away.** On a 64-bit Raspberry Pi, measure compile time, instance start, idle
-   memory, memory per call and binary size, for one Rust function. Decide whether compiled
-   components need a cache, and set the defaults above. If the results are poor, stop and rethink.
+1. **Spike, thrown away.** Done, except on a Raspberry Pi: see [measured](#measured).
 2. **One function, alone.** Config, `check`, the contract and the runtime interface, called with
    `curl`.
 3. **Limits.** Time, memory, concurrency, allowed hosts, and the misbehaving test functions.
@@ -359,7 +397,7 @@ components, but we have not checked them with `wasi:http` 0.2. JavaScript's
 
 1. Is pointsman the event bus, with subscriptions managed by signalbox?
 2. Is the first function right: one event in, perhaps one HTTP call, no state? What would it do?
-3. Which Raspberry Pi, with how much memory, is the smallest to support?
+3. Which Raspberry Pi is the smallest to support, and who can test on one?
 4. Is Rust alone enough for the first release?
 5. Should dead-letter replay in pointsman come before functions are used for real work?
 6. Which language should packages support first?
