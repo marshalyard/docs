@@ -1,6 +1,7 @@
 # 6. Components version independently and are tested as a set
 
-Status: Accepted, 2026-12-25
+Status: Accepted, 2026-12-25. Partly superseded by [8](0008-tag-every-merge.md): a release is no
+longer a person's tag when ready, but every merge into `main`.
 
 ## Context
 

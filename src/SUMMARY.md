@@ -31,4 +31,5 @@
     - [5. Component documents](adr/0005-component-documents.md)
     - [6. Versions and releases](adr/0006-versions-and-releases.md)
     - [7. Tenants](adr/0007-tenants.md)
+    - [8. Every merge is tagged](adr/0008-tag-every-merge.md)
     - [Template](adr/template.md)
