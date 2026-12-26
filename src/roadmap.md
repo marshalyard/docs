@@ -14,7 +14,7 @@ Technical details below are the intended direction. Each stage's design may chan
 | 2a | **roundhouse** | functions in WebAssembly | design proposed |
 | 2b | **roundhouse** | functions in containers | outlined in the same design |
 | 3 | **stationmaster** | identity and permissions | not designed |
-| 4 | **signalbox** and the `yard` CLI | control plane | not designed |
+| 4 | **signalbox** and the `yard` CLI | control plane | design proposed |
 | 5 | **gatehouse** and **trainset** | API gateway; one-command setup | not designed |
 | | | **version 1: a small, working cloud** | |
 | 6 | **yardmaster** | control panel in the browser | not designed |
@@ -84,8 +84,8 @@ and versioning, and the permissions model. Every resource belongs to a
   another's. pointsman and roundhouse need a way to receive them.
 - Components keep running on their last known configuration when signalbox is down.
 - It also collects health and usage from every component.
-- **To design:** where it keeps its state, whether it pushes changes or components fetch them, and
-  where function code is uploaded to.
+- Components connect to signalbox and listen, and its state is kept in SQLite.
+- **More:** [signalbox design](design/signalbox.md).
 
 ### Stage 5: gatehouse and trainset
 

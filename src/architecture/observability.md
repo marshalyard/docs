@@ -58,6 +58,7 @@ API, then the CLI, then yardmaster. It is for seeing consumption, not for billin
 
 - Which tool stores and shows traces in the default setup, if any.
 - How usage records are collected and stored: sent as CloudEvents through pointsman, or read from
-  each component's metrics. Decided with the signalbox design.
+  each component's metrics. The [signalbox design](../design/signalbox.md) proposes a third way: over
+  the connection each component keeps to signalbox.
 - How long usage is kept.
 - How a component used on its own, with no tenants, labels what it measures.

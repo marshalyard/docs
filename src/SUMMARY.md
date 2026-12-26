@@ -20,6 +20,7 @@
 
 - [Designs](design/index.md)
     - [Functions](design/functions.md)
+    - [signalbox](design/signalbox.md)
     - [Contributor toolkit](design/toolkit.md)
 
 # Decision records
