@@ -17,7 +17,8 @@ yet; the shared checks, for the pull request title and the link to `docs`, are i
 
 Every component repository has:
 
-- a protected `main`, changed through pull requests and squash merges;
+- a protected `main`, changed only through pull requests and squash merges, with the title check
+  required, and a rule that makes version tags permanent;
 - a `README.md` and `docs/`, shown in the book ([ADR 5](../adr/0005-component-documents.md));
 - the licence `MIT OR Apache-2.0` (documents here are CC BY 4.0).
 
@@ -44,8 +45,8 @@ Every merge into `main`, in every repository, is tagged and released by a shared
    - release notes: the pull request title, links to it and its record in `docs`, and any
      `BREAKING CHANGE:` text.
 
-A repository with nothing to build, such as `docs`, gets the tag only. Only the workflow may
-create tags. Tagging and building are one run, because a tag pushed with a workflow's own token
+A repository with nothing to build, such as `docs`, gets the tag only. Tags cannot be moved or
+deleted; nobody is meant to create one by hand. Tagging and building are one run, because a tag pushed with a workflow's own token
 does not start another workflow.
 
 While a component is at `0.x`, a minor version may break compatibility and a patch version may
