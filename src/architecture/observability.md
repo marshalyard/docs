@@ -48,6 +48,9 @@ Each component records what every tenant used:
 | storage | bytes stored, requests |
 | nosql, sql | bytes stored, reads and writes or queries |
 
+pointsman's three are already counters in its `/metrics`, per destination and without tenant
+labels; the [other open questions](#open-questions) decide how they are collected and labelled.
+
 Usage is kept over time and can be shown per tenant, service and resource, through the control
 plane's API, then the CLI, then the panels. It is for seeing consumption, not for billing.
 
