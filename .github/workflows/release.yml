@@ -1,0 +1,15 @@
+name: Release
+
+# Every merge into main is tagged (ADR 8). The book is published by its own workflow, so the tag is
+# the whole release.
+on:
+  push:
+    branches: [main]
+
+permissions: {}
+
+jobs:
+  tag:
+    permissions:
+      contents: write
+    uses: marshalyard/.github/.github/workflows/tag.yml@main

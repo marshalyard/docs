@@ -2,9 +2,18 @@
 
 What changed in pointsman and why, newest first.
 
+## 2026-12-26: Every merge is released
+
+Every merge into `main` is now tagged and released, as [ADR 8](../adr/0008-tag-every-merge.md)
+describes. The shared workflow in `.github` tags the merge with the next version from the pull
+request title, and pointsman's own workflow builds the image and binaries with that version. The
+tag is the version, so `Cargo.toml` and `Cargo.lock` hold `0.0.0` and the Dockerfile puts the real
+version in when it builds. The first merge after this one is `v0.1.0`, and the image moves from a
+tag pushed by hand to this. [Pull request](https://github.com/marshalyard/pointsman/pull/17)
+
 ## 2026-12-26: Releases
 
-Pushing a version tag such as `v0.1.0` now publishes the container image for `x86_64` and
+Pushing a version tag such as `v0.1.0` published the container image for `x86_64` and
 `aarch64` to the GitHub container registry, and a release with a static binary for each. The first
 release, 0.1.0, ships everything in stage 1 of the [roadmap](../roadmap.md). The workflow lives in
 pointsman until a second component needs it, then moves to `.github`
