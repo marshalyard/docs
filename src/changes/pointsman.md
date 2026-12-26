@@ -2,6 +2,16 @@
 
 What changed in pointsman and why, newest first.
 
+## 2026-12-26: Connections fit the limit on open files
+
+pointsman could be stopped by opening enough connections, with no token needed. A container
+usually starts with 1,024 as its limit on open files and pointsman took up to 4,096 connections;
+once they used the files up, the log could not open its next segment, or a delivery could not read
+one, and either stopped the process. No event was lost, but it was down until restarted. It found
+this while measuring throughput in the container. pointsman now leaves room for the files the rest
+of the process needs and serves fewer connections when the limit is low, saying so when it starts.
+The rest wait in the operating system's queue. [Pull request](https://github.com/marshalyard/pointsman/pull/21)
+
 ## 2026-12-26: The published image is tested
 
 Each release now pulls the image from the registry the way a user would, on `x86_64` and
