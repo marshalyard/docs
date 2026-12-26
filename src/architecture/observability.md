@@ -11,7 +11,7 @@ running. Usage, measured separately, describes who used how much.
 
 ## Operational metrics
 
-Every component serves Prometheus metrics at `/metrics`. It works without the control plane, so
+Every component serves Prometheus metrics at `/metrics`. It works without signalbox, so
 any existing monitoring tool can read it.
 
 ## Health
@@ -19,9 +19,9 @@ any existing monitoring tool can read it.
 Every component serves `/healthz` (the process is alive) and `/readyz` (it can take work, with the
 reason when it cannot).
 
-The control plane checks all of them and gives one view of the platform: each service and machine
+signalbox (the control plane) checks all of them and gives one view of the platform: each service and machine
 as healthy, degraded or down, with the reason and since when. It is read through the API, then the
-CLI, then the panels. A component's own endpoints keep working when the control plane is down.
+CLI, then yardmaster. A component's own endpoints keep working when signalbox is down.
 
 ## Tracing
 
@@ -41,23 +41,23 @@ Each component records what every tenant used:
 
 | Component | Measured |
 |---|---|
-| runner | calls, run time, memory, errors |
+| roundhouse | calls, run time, memory, errors |
 | pointsman | events received, delivered and dead-lettered |
-| gateway | requests, bytes in and out |
-| queue | messages sent and received, messages waiting |
-| storage | bytes stored, requests |
-| nosql, sql | bytes stored, reads and writes or queries |
+| gatehouse | requests, bytes in and out |
+| siding | messages sent and received, messages waiting |
+| depot | bytes stored, requests |
+| lockers, ledger | bytes stored, reads and writes or queries |
 
 pointsman's three are already counters in its `/metrics`, per destination and without tenant
 labels; the [other open questions](#open-questions) decide how they are collected and labelled.
 
-Usage is kept over time and can be shown per tenant, service and resource, through the control
-plane's API, then the CLI, then the panels. It is for seeing consumption, not for billing.
+Usage is kept over time and can be shown per tenant, service and resource, through signalbox's
+API, then the CLI, then yardmaster. It is for seeing consumption, not for billing.
 
 ## Open questions
 
 - Which tool stores and shows traces in the default setup, if any.
 - How usage records are collected and stored: sent as CloudEvents through pointsman, or read from
-  each component's metrics. Decided with the control plane design.
+  each component's metrics. Decided with the signalbox design.
 - How long usage is kept.
 - How a component used on its own, with no tenants, labels what it measures.

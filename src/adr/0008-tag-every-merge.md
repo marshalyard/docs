@@ -47,7 +47,7 @@ cannot be limited to the workflow, because a repository rule cannot name a workf
 as the exception, so a person with write access could tag by hand. The next merge continues from
 the highest tag, so a stray tag costs a version number, not a broken release.
 
-The rest of ADR 6 stands: components version independently, `starter` pins a tested set, and a
+The rest of ADR 6 stands: components version independently, `trainset` pins a tested set, and a
 change to the shared checks affects every component at once.
 
 ## Consequences

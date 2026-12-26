@@ -2,7 +2,7 @@
 
 This is the target. Today there are `docs`, `.github`, `toolkit` and `pointsman`, and each tags every merge
 ([ADR 8](../adr/0008-tag-every-merge.md)) through the shared workflow in `.github`. pointsman runs
-its own checks and builds its image and binaries after the tag. There is no `starter` repository
+its own checks and builds its image and binaries after the tag. There is no `trainset` repository
 yet; the shared checks, for the pull request title and the link to `docs`, are in `toolkit`.
 
 ## Repositories
@@ -12,7 +12,7 @@ yet; the shared checks, for the pull request title and the link to `docs`, are i
 | one per component | its code, its documents, its releases |
 | `docs` | platform documents, and the book that shows every component's |
 | `.github` | organisation profile, the shared workflow that tags every merge, contribution and security files |
-| `starter` | the tested set of versions, one-command setup, end-to-end tests |
+| `trainset` | the tested set of versions, one-command setup, end-to-end tests |
 | `toolkit` | the [contributor toolkit](../design/toolkit.md), the checks for a linked `docs` pull request and a typed title, and the version rule |
 
 Every component repository has:
@@ -52,5 +52,5 @@ does not start another workflow.
 While a component is at `0.x`, a minor version may break compatibility and a patch version may
 not.
 
-The `starter` repository then moves to the new version in a pull request, and its end-to-end tests
+The `trainset` repository then moves to the new version in a pull request, and its end-to-end tests
 decide whether the set still works.

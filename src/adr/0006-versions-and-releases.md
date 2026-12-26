@@ -16,7 +16,7 @@ the whole platform need to know which versions work together. The options were:
 ## Decision
 
 Each component has its own semantic version, starting at `0.x` while things can still break, and
-releases when it is ready. The `starter` repository pins a set of versions that has been tested
+releases when it is ready. The `trainset` repository pins a set of versions that has been tested
 together. Pushing a tag builds the binaries and container images for ARM and x86. The checks are
 written once in the `.github` repository and called by each component.
 

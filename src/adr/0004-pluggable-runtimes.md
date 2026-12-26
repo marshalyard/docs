@@ -11,9 +11,10 @@ need Linux with hardware virtualisation.
 
 ## Decision
 
-The runner runs functions through a runtime interface, so that runtimes can be added without
-changing the rest of the platform. WebAssembly with Wasmtime is built first, then containers.
-MicroVMs may follow.
+roundhouse runs functions through a runtime interface, so that runtimes can be added without
+changing the rest of the platform. WebAssembly with Wasmtime is built first, then containers,
+then packages of source in different languages, run in a base container for the language.
+MicroVMs may follow, and the interface is open to others.
 
 ## Consequences
 

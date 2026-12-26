@@ -7,5 +7,6 @@ components lives here, as `design/<topic>.md`, and is written before the code.
 | Design | Where |
 |---|---|
 | pointsman | [pointsman design](../components/pointsman/design.md) |
-| Resource names, API conventions, permissions model | not written yet (stage 2) |
+| Functions: roundhouse and how events reach it (proposed) | [functions](functions.md) |
+| Resource names, API conventions, permissions model | not written yet (before stage 3) |
 | Contributor toolkit for AI coding tools (first stage built) | [toolkit](toolkit.md) |

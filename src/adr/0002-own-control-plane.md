@@ -8,7 +8,7 @@ Something must keep the running components equal to what was declared. Building 
 
 ## Decision
 
-Write our own control plane. Kubernetes is one place it can run.
+Write our own control plane, named signalbox. Kubernetes is one place it can run.
 
 ## Consequences
 

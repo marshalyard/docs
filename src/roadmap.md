@@ -4,42 +4,123 @@ One component is in active development at a time. Stages are ordered, not dated,
 its own design before any code. A stage is not done until its component reports
 [health, metrics, traces and usage](architecture/observability.md).
 
-## Version 1: a small, working cloud
+Technical details below are the intended direction. Each stage's design may change them.
 
-| Stage | Work | Done when | Built on |
+## Overview
+
+| Stage | Component | What it is | State |
 |---|---|---|---|
-| 1 | **Eventing**: finish pointsman | reload, metrics, clean shutdown, dead-letter limit and an image are released | |
-| 2 | **Functions**, a thin slice | an event from pointsman runs one function on one machine, through the runtime interface, with no control plane or sign-in | Wasmtime |
-| 3 | **IAM** | a user or service can sign in, and a request is allowed or refused by a written rule, including across tenants | Dex, Cedar |
-| 4 | **Control plane and CLI** | a signed-in user deploys a function and sends it an event, and sees its usage and the platform's health in the CLI; an unauthorised one is refused | |
-| 5 | **API gateway** | a function has a public address over TLS, protected by IAM, and the whole set installs with one command | rustls |
+| 1 | **pointsman** | event router | released |
+| 2a | **roundhouse** | functions in WebAssembly | design proposed |
+| 2b | **roundhouse** | functions in containers | outlined in the same design |
+| 3 | **stationmaster** | identity and permissions | not designed |
+| 4 | **signalbox** and the `yard` CLI | control plane | not designed |
+| 5 | **gatehouse** and **trainset** | API gateway; one-command setup | not designed |
+| | | **version 1: a small, working cloud** | |
+| 6 | **yardmaster** | control panel in the browser | not designed |
+| 7 | **siding** | queue | not designed |
+| 8 | **depot** | object storage | not designed |
+| 9 | **lockers** | key-value tables (NoSQL) | not designed |
+| 10 | **ledger** | SQL databases on demand | not designed |
 
-Before stage 3, resource names, API conventions and the permissions model are written down.
-Every resource belongs to a [tenant](architecture/tenancy.md) from the start, because isolation and
-private networks are built on that.
+## Version 1
 
-IAM is one service: it protects the platform, and users can use it for their own applications.
+### Stage 1: pointsman, events
+
+- **Built:** CloudEvents over HTTP, stored on disk before they are acknowledged, routed by
+  attributes and delivered at least once, with retries and dead letters. Reload, metrics, traces,
+  binaries and an image for `x86_64` and `aarch64`.
+- **Known limits:** one machine, configuration replaced as a whole file, no tenants, and nothing
+  replays dead letters.
+- **More:** [pointsman design](components/pointsman/design.md).
+
+### Stage 2a: roundhouse, functions in WebAssembly
+
+- **Done when:** an event from pointsman runs one function on one machine, through the runtime
+  interface, without signalbox or sign-in.
+- **How:** a function receives an HTTP request carrying a CloudEvent and answers with an HTTP
+  response. WebAssembly components (`wasi:http` 0.2) run in Wasmtime, a fresh instance for each
+  call, with limits on time, memory, concurrency and which hosts it may call.
+- **First step:** a throwaway test on a Raspberry Pi, to measure start time and memory.
+- **More:** [functions design](design/functions.md).
+
+### Stage 2b: roundhouse, functions in containers
+
+- **Done when:** an existing web application in a container image runs as a function without
+  changes, stops when idle, and starts again on the next request without losing it.
+- **How:** the same runtime interface and the same HTTP contract. roundhouse starts the container,
+  keeps it warm, reuses it and stops it when idle. Requests wait in a bounded queue while it
+  starts.
+- **Why now:** a second runtime is the only real test of the interface, before signalbox and
+  gatehouse depend on it.
+- **To design:** what runs the containers (Docker, Podman or containerd). Access to a container
+  engine usually means control of the whole machine, so this is a security decision too. Also how
+  a container's outgoing traffic is limited to the allowed hosts.
+
+### Before stage 3: shared conventions
+
+Written down once, because every later component depends on them: resource names, API conventions
+and versioning, and the permissions model. Every resource belongs to a
+[tenant](architecture/tenancy.md) from the start.
+
+### Stage 3: stationmaster, identity and permissions
+
+- **Done when:** a user or service can sign in, and a request is allowed or refused by a written
+  rule, including across tenants.
+- **How:** sign-in with OpenID Connect through Dex; rules evaluated by Cedar
+  ([ADR 3](adr/0003-existing-security-components.md)). Users, service accounts, tenants and roles
+  are its resources.
+- **To design:** whether components ask stationmaster for each decision or hold a copy of the
+  rules, which decides whether they keep working when it is down.
+- It is one service: it protects the platform, and users can use it for their own applications.
+
+### Stage 4: signalbox, control plane
+
+- **Done when:** a signed-in user deploys a function with `yard`, sends it an event, and sees its
+  usage and the platform's health; an unauthorised user is refused.
+- **How:** an API stores what should exist (functions, subscriptions, routes). A loop compares that
+  with what is running and corrects the difference.
+- Changes go to components **one resource at a time**, so one tenant's mistake cannot block
+  another's. pointsman and roundhouse need a way to receive them.
+- Components keep running on their last known configuration when signalbox is down.
+- It also collects health and usage from every component.
+- **To design:** where it keeps its state, whether it pushes changes or components fetch them, and
+  where function code is uploaded to.
+
+### Stage 5: gatehouse and trainset
+
+- **Done when:** a function has a public address over TLS, protected by stationmaster, and the
+  whole set installs with one command.
+- **gatehouse:** a normal HTTP API from outside. It matches routes, checks identity, adds the event
+  headers and calls roundhouse directly. TLS with rustls.
+- **trainset:** a pinned set of versions tested together, one-command setup and the end-to-end
+  tests ([ADR 6](adr/0006-versions-and-releases.md)).
+- **To design:** automatic certificates, rate limits, and routes that answer later through
+  pointsman.
 
 ## After version 1
 
 Each is useful on its own, and the order may change.
 
-| Stage | Work | Done when | Built on |
-|---|---|---|---|
-| 6 | **User and control panels** | a user manages their resources and sees their usage, and an operator sees all of it, in a browser | |
-| 7 | **Queue** | messages are sent, received and acknowledged, and survive a restart | |
-| 8 | **Object storage** | existing S3 tools can store and fetch objects | |
-| 9 | **NoSQL** | a user creates a key-value table that only permitted callers can use | an embedded store |
-| 10 | **SQL** | a user creates a database on demand and connects to it | SQLite or PostgreSQL |
+| Stage | Done when | How |
+|---|---|---|
+| 6. **yardmaster**, control panel | a user manages their resources and sees their usage, and an operator sees all of it, in a browser | one web application with two views, using only signalbox's public API, so it can do nothing the CLI cannot |
+| 7. **siding**, queue | messages are sent, received and acknowledged, and survive a restart | consumers fetch messages, with a time limit to acknowledge each; reuses what pointsman's log taught us |
+| 8. **depot**, object storage | existing S3 tools can store and fetch objects | a subset of the S3 API over local disks; also a place for function code |
+| 9. **lockers**, NoSQL | a user creates a key-value table that only permitted callers can use | an API with tenants, permissions and expiry around an embedded store |
+| 10. **ledger**, SQL | a user creates a database on demand and connects to it | creates, isolates and backs up SQLite or PostgreSQL databases |
 
-For NoSQL and SQL, the work is the service around an existing database engine, not a new engine.
+For lockers and ledger, the work is the service around an existing database engine, not a new
+engine.
 
 ## Not yet scheduled
 
 | Work | Note |
 |---|---|
-| More runtimes | containers, then possibly microVMs ([ADR 4](adr/0004-pluggable-runtimes.md)) |
-| Networking | private networks (VPC) that separate tenants, and rules for what may reach what |
-| Several machines | functions keep running when one is lost |
-| Kubernetes | as another place to run |
-| Timer and relay | scheduled events, and database outbox rows as events |
+| Language packages in roundhouse | the third runtime, built on containers ([ADR 4](adr/0004-pluggable-runtimes.md)); microVMs may follow |
+| Dead-letter replay in pointsman | send events again after a fault is fixed |
+| Private networks (VPC) | separate tenants, with rules for what may reach what |
+| Several machines | functions keep running when one is lost; needs a scheduler in signalbox |
+| Kubernetes | another place to run |
+| **timetable** | sends events on a schedule |
+| **coupler** | turns database outbox rows into events |
