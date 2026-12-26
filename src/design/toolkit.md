@@ -1,7 +1,8 @@
 # Contributor toolkit
 
 Status: **first stage built** (the `CLAUDE.md` template, the change-code skill and the
-documentation check), in [marshalyard/toolkit](https://github.com/marshalyard/toolkit). The agents
+documentation check), with the pull request title check and the tag action added for
+[ADR 8](../adr/0008-tag-every-merge.md), in [marshalyard/toolkit](https://github.com/marshalyard/toolkit). The agents
 and other skills are not.
 
 ## Why
