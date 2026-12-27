@@ -24,6 +24,7 @@
 - [Designs](design/index.md)
     - [Functions](design/functions.md)
     - [stationmaster](design/stationmaster.md)
+    - [goodshed](design/goodshed.md)
     - [signalbox](design/signalbox.md)
     - [Contributor toolkit](design/toolkit.md)
 

@@ -56,5 +56,5 @@ one version of Wasmtime, and Wasmtime runs them without checking them, so they m
 - [ADR 3](0003-existing-security-components.md) still holds: hashing, signatures and TLS come from established
   libraries.
 
-**Left to its design:** how `docker login` works with tokens from stationmaster, how files that nothing uses are
+**Left to its [design](../design/goodshed.md):** how `docker login` works with tokens from stationmaster, how files that nothing uses are
 found and deleted safely, whether tenants share identical files, and whether pushed code is signed.

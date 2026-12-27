@@ -14,7 +14,7 @@ Technical details below are the intended direction. Each stage's design may chan
 | 2a | **roundhouse** | functions in WebAssembly | built, not tested on a Raspberry Pi |
 | 2b | **roundhouse** | functions in containers | outlined in the same design; follows stage 3b |
 | 3 | **stationmaster** | identity and permissions | decides for pointsman and roundhouse; people cannot sign in yet |
-| 3b | **goodshed** | registry for the code of functions | [decided](adr/0012-own-registry.md), not designed |
+| 3b | **goodshed** | registry for the code of functions | [design proposed](design/goodshed.md) |
 | 4 | **signalbox** and the `yard` CLI | control plane | design proposed |
 | 4b | **logbook** | logs of functions and components | not designed |
 | 5 | **gatehouse** and **trainset** | API gateway; one-command setup | not designed |
@@ -91,9 +91,8 @@ versioning are still to write. Every resource belongs to a
 - Each tenant has a limit on space, and stationmaster decides who may push and pull.
 - roundhouse keeps what it has fetched, so functions start while goodshed is down.
 - **First step:** pull, then push, then deleting what nothing uses.
-- **To design:** `docker login` with tokens from stationmaster, safe deletion, sharing identical files, and
-  signed code.
-- **More:** [ADR 12](adr/0012-own-registry.md).
+- `docker login` takes a signed token that is valid for an hour. Tenants never share files.
+- **More:** [goodshed design](design/goodshed.md) and [ADR 12](adr/0012-own-registry.md).
 
 ### Stage 4: signalbox, control plane
 
