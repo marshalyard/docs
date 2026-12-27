@@ -2,6 +2,18 @@
 
 What changed in roundhouse and why, newest first.
 
+## 2026-12-27: Limits for each function
+
+`concurrency` limits how many calls of one function run at once, so that one busy function cannot
+take every place. `allow_http` lists the addresses a function may send HTTP requests to; until now
+every request was refused. The scheme, host and port must match exactly, and redirects are not
+followed. This completes the limits in the [design](../design/functions.md#limits-isolation-and-tenancy).
+
+One limit was added to the design: a call has at most 10 requests open at once, and more wait. Each
+takes up an open file, and without files roundhouse could serve nobody. HTTPS trusts public
+certificate authorities only, so an API with a private one cannot be called yet.
+[Pull request](https://github.com/marshalyard/roundhouse/pull/2)
+
 ## 2026-12-27: The first working version
 
 roundhouse runs WebAssembly functions from a config file and answers HTTP requests with them, at
