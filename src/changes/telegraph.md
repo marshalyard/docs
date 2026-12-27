@@ -2,6 +2,22 @@
 
 What changed in telegraph and why, newest first.
 
+## 2026-12-27: Signed identities
+
+`identity` lets a component prove who it is, as [ADR 9](../adr/0009-signed-identities.md) decided: names,
+private keys, and short-lived tokens that say who is calling and for whom they are meant. The receiver
+knows which keys to accept and what each may speak for. A token is always taken out of a request, so
+that a function cannot see it by accident.
+
+`connection` now uses this. The component proves who it is, and every line from the server is signed, so
+nobody in between can change, repeat or leave out anything. What is sent can still be read without
+TLS.
+
+Tokens are made and checked by the `jsonwebtoken` library, with the cryptography of `ring`, which HTTPS
+here uses already. On an x86_64 Mac, making one takes about 0.03 ms and checking one 0.07 ms.
+Deciding what a caller may do is the next step. No component uses any of this yet.
+[Pull request](https://github.com/marshalyard/telegraph/pull/3)
+
 ## 2026-12-27: Components connect and listen
 
 `connection` keeps the items that a component holds the same as those on a server. It is the first step

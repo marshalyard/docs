@@ -110,6 +110,8 @@ component                                   signalbox
   come, and receives the items that changed since. signalbox keeps no history for this: the current
   items and the latest removals are enough. If it no longer remembers a removal, it sends the full
   list.
+- **Signed.** Each line is signed for this component and this connection, as
+  [stationmaster](stationmaster.md#the-copy-in-each-component) explains.
 - **Whole items.** A change carries the complete item, so receiving one twice does no harm.
 - **Applied alone.** Each item is accepted or refused by itself, with a reason. A refused item
   leaves the previous version running, also after a restart. It is tried again every 30 s, because a

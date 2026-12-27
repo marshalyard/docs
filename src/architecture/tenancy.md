@@ -17,6 +17,12 @@ This is the target; none of it is built. A tenant is a namespace that owns resou
 
 The operator manages tenants and their quotas, and sees all of them.
 
+## Shared or separate
+
+Tenants share instances of a component at first. A tenant can get its own later, when it is large or
+must be isolated, because nothing in the design depends on sharing
+([ADR 11](../adr/0011-shared-pointsman.md)).
+
 ## How far to trust it
 
 Isolation is built up stage by stage and has to be tested at each. Until it has been, the platform
@@ -27,5 +33,4 @@ strongly than microVMs, which matters when choosing a runtime
 ## Open questions
 
 - How a component used on its own handles tenants; most likely as the `default` tenant.
-- Whether pointsman learns about tenants, or each tenant gets its own instance.
 - Which quotas each service has.

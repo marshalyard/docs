@@ -39,4 +39,5 @@
     - [8. Every merge is tagged](adr/0008-tag-every-merge.md)
     - [9. Signed identities](adr/0009-signed-identities.md)
     - [10. Permissions like IAM](adr/0010-iam-permissions.md)
+    - [11. A shared pointsman](adr/0011-shared-pointsman.md)
     - [Template](adr/template.md)

@@ -266,8 +266,11 @@ saved to disk first, and an empty stationmaster erases nothing. It is built once
 - A component receives only the policies that mention it, and the identities and public keys that it
   needs.
 - stationmaster signs what it sends, and each component has stationmaster's public key in its
-  config. So a false stationmaster cannot hand out permissions, and a saved copy cannot be edited
-  unnoticed. An older state is refused, because the revision is signed too.
+  config. Each line is signed together with its number and a random value that the component chose for
+  this connection. So nobody in between can hand out permissions, or change, repeat, leave out or
+  reorder what is sent.
+- The saved copy is protected by file permissions only. Whoever can change it can also read the
+  component's private key, so a signature would add nothing.
 - **How old may a copy be?** (Decided.) While stationmaster is down, a removed permission still works. By default
   there is no limit, because stopping every event would be worse for most users. `max_age` sets one
   for those who prefer to stop. `/metrics` shows the age, and `/readyz` stays ready.
@@ -275,7 +278,7 @@ saved to disk first, and an empty stationmaster erases nothing. It is built once
 ```yaml
 stationmaster:
   url: https://station:8060
-  public_key: "MCowBQYDK2VwAyEA…"
+  public_key: "3f9a…"      # 64 hexadecimal digits, shown by stationmaster
   # max_age: 24h        # refuse everything when the copy is older; default no limit
 ```
 
@@ -435,12 +438,9 @@ is what ADR 3 warns against.
 
 ## Open questions
 
-1. Does pointsman learn about tenants, or does each tenant get its own? Learning is proposed: an event
-   belongs to its sender's tenant, and only that tenant's subscriptions see it. One instance for each
-   tenant isolates better, but costs memory for each.
-2. Is Dex light enough for a Raspberry Pi? To be measured, as ADR 3 asks. Its documents also call
+1. Is Dex light enough for a Raspberry Pi? To be measured, as ADR 3 asks. Its documents also call
    SQLite [unsuitable for real workloads](https://dexidp.io/docs/configuration/storage/), so a larger
    installation needs another store.
 
 **Decided on 2026-12-27:** a copy of the policies has no age limit by default, and a person's token lasts one
-hour for now.
+hour for now. Tenants share a pointsman ([ADR 11](../adr/0011-shared-pointsman.md)).

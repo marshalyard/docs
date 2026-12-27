@@ -125,6 +125,7 @@ engine.
 | Dead-letter replay in pointsman | send events again after a fault is fixed |
 | Private networks (VPC) | separate tenants, with rules for what may reach what |
 | Several machines | functions keep running when one is lost; needs a scheduler in signalbox |
+| Placing tenants | a tenant gets its own pointsman, or tenants are spread over several ([ADR 11](adr/0011-shared-pointsman.md)) |
 | Kubernetes | another place to run |
 | **timetable** | sends events on a schedule |
 | **coupler** | turns database outbox rows into events |

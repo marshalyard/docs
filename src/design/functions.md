@@ -93,7 +93,7 @@ are no topics; matching on `type` and `source` does their job.
 | Missing | Today | Proposal |
 |---|---|---|
 | Managing subscriptions | one config file, reloaded as a whole | signalbox (the control plane) keeps them as resources and writes the file (stage 4) |
-| Tenancy | none: one token, and any sender can claim any `source` | open; one instance per tenant is the simplest ([tenancy](../architecture/tenancy.md)) |
+| Tenancy | none: one token, and any sender can claim any `source` | shared, with limits for each tenant, and open to separate instances ([ADR 11](../adr/0011-shared-pointsman.md)) |
 | Replay | none; the log is deleted once delivered, and replay is a stated non-goal | dead-letter replay first, when needed; full replay deferred |
 | Consumers that pull | none; pointsman only pushes | siding, the planned queue (stage 7), as a pointsman destination |
 
