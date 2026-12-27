@@ -1,8 +1,8 @@
 # Repositories, CI and releases
 
-This is the target. Today there are `docs`, `.github`, `toolkit` and `pointsman`, and each tags every merge
-([ADR 8](../adr/0008-tag-every-merge.md)) through the shared workflow in `.github`. pointsman runs
-its own checks and builds its image and binaries after the tag. There is no `trainset` repository
+This is the target. Today there are `docs`, `.github`, `toolkit`, `telegraph`, `pointsman` and
+`roundhouse`, and each tags every merge ([ADR 8](../adr/0008-tag-every-merge.md)) through the shared
+workflows in `.github`. pointsman still builds its image and binaries with its own copy. There is no `trainset` repository
 yet; the shared checks, for the pull request title and the link to `docs`, are in `toolkit`.
 
 ## Repositories
@@ -10,6 +10,7 @@ yet; the shared checks, for the pull request title and the link to `docs`, are i
 | Repository | Holds |
 |---|---|
 | one per component | its code, its documents, its releases |
+| `telegraph` | the Rust library that components share: config, HTTP, traces, metrics, stopping. Code that two components need goes here and is not copied |
 | `docs` | platform documents, and the book that shows every component's |
 | `.github` | organisation profile, the shared workflow that tags every merge, contribution and security files |
 | `trainset` | the tested set of versions, one-command setup, end-to-end tests |
@@ -46,7 +47,8 @@ publishes a component. Nobody tags by hand.
    - release notes: the pull request title, links to it and its record in `docs`, and any
      `BREAKING CHANGE:` text.
 
-A repository with nothing to build, such as `docs`, gets the tag only. Tags cannot be moved or
+A repository with nothing to build, such as `docs` or `telegraph`, gets the tag only. Components name
+telegraph by its tag, so each moves to a new version in a pull request of its own. Tags cannot be moved or
 deleted; nobody is meant to create one by hand. Tagging and building are one run, because a tag pushed with a workflow's own token
 does not start another workflow.
 

@@ -142,8 +142,9 @@ With this section, destinations, routes or functions in the file are an error: a
 them from its file or from signalbox, never both. Settings about the process itself, such as the
 address and storage, always stay in the file.
 
-All components share one small Rust library for this, **telegraph**, named after the line that
-carried messages between signal boxes. The protocol is documented, so a component in another
+This becomes part of **telegraph**, the Rust library that all components share, named after the line
+that carried messages between signal boxes. Until then, telegraph holds only the
+[basics](../changes/telegraph.md) that they have in common. The protocol is documented, so a component in another
 language can implement it.
 
 ## Status
