@@ -2,6 +2,21 @@
 
 What changed in telegraph and why, newest first.
 
+## 2026-12-27: Permission checks
+
+`access` decides whether a caller may do something, with policies like those of AWS IAM, as
+[ADR 10](../adr/0010-iam-permissions.md) decided. The [rules](../design/stationmaster.md#deciding) are those
+of the design. Every answer comes with its reason, for the log and for `explain`.
+
+Policies become Cedar rules, built as data. Any error means that the request is refused. Only the
+policies that can apply are evaluated, so a decision takes about 0.02 ms on an x86_64 Mac, with 10 policies
+or with 1,000. The answers were compared with a second, simple evaluator, on 24,000 random requests, and
+all agreed.
+
+Cedar is the largest dependency so far, with 49 crates. A component's first build takes minutes longer.
+With this, step 2 of [stationmaster](../design/stationmaster.md#delivery-order) is done, and no component uses
+it yet. [Pull request](https://github.com/marshalyard/telegraph/pull/4)
+
 ## 2026-12-27: Signed identities
 
 `identity` lets a component prove who it is, as [ADR 9](../adr/0009-signed-identities.md) decided: names,

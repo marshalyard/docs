@@ -134,6 +134,8 @@ policies: [developer, run-orders]
 
 - `*` stands for any characters. It cannot stand for a tenant: a policy names its tenants in full.
 - All conditions of a statement must hold; any value of one condition is enough.
+- If a request does not state what a condition looks at, a deny applies and an allow does not. AWS skips
+  the deny, which lets a mistake go unnoticed.
 - A policy is checked when it is saved. An unknown action, condition or component is an error, so a
   typing mistake is found then and not when someone is let in or refused.
 
@@ -176,6 +178,12 @@ statements:
     principals: ["stationmaster:shop:role/order-worker"]
     actions: ["roundhouse:CallFunction"]
 ```
+
+A principal is a caller, one of its roles or groups, or a whole tenant, as `stationmaster::tenant/shop`. It
+is always a full name, without `*`.
+
+**People belong to no tenant**, so for them only the tenant of the resource decides: it is that tenant's
+policies that they hold there.
 
 ### Giving away more than you have
 
@@ -315,10 +323,10 @@ People write the policies above; Cedar's own language stays inside. Each stateme
 rule, for example:
 
 ```
-permit (principal in Policy::"shop/run-orders", action, resource)
+permit (principal in Name::"stationmaster:shop:policy/run-orders", action, resource)
 when { context.action like "pointsman:SendEvent"
     && context.resource like "pointsman:shop:events"
-    && context has "event.source" && context["event.source"] like "/shop/*" };
+    && context.facts has "event.source" && context.facts["event.source"] like "/shop/*" };
 ```
 
 A throwaway program confirmed that allow, deny, groups, wildcards and conditions work this way. It
@@ -331,16 +339,17 @@ also showed two things to respect:
 - **Rules are built as data**, not by joining text, so that a name with a quote in it cannot change a
   rule.
 
-Measured on an x86_64 Mac with Cedar 4.16, one tenant's rules at a time:
+**Only policies that can apply are evaluated:** those that the caller holds, those of the resource, and the
+tenant's limits. Evaluating all of a tenant's at once took 2.8 ms with 1,000 policies. Now the number of
+policies makes no difference:
 
-| Rules | One decision | Memory of the whole program |
+| Policies in the tenant | One decision, for a caller that holds one | Memory of the whole program |
 |---|---|---|
-| 100 | 0.08 ms | 5 MiB |
-| 1,000 | 0.6 ms | 15 MiB |
-| 10,000 | 9 ms | 84 MiB |
+| 10 | 0.02 ms | 4 MiB |
+| 1,000 | 0.02 ms | 11 MiB |
 
-The whole program is 5 MB. A Raspberry Pi will be slower, and is not measured. Since the time grows
-with the number of rules, each tenant's are kept apart, and a tenant may have 1,000 statements.
+Measured on an x86_64 Mac with Cedar 4.16. The whole program is 5 MB. A Raspberry Pi will be slower, and is
+not measured. A caller that holds many policies takes longer.
 
 **In telegraph:** signing, checking tokens, holding the copy and deciding. A component names its
 actions and asks one question, so that no component has security code of its own.
