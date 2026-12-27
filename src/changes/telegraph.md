@@ -2,6 +2,19 @@
 
 What changed in telegraph and why, newest first.
 
+## 2026-12-27: One guard for every component
+
+`guard` puts the last three changes together. It holds a component's copy of what
+[stationmaster](../design/stationmaster.md) knows, keeps it up to date, and answers two questions: who sent
+this request, and may they do this? If stationmaster is down, it goes on with the copy. Without any copy
+it answers `503`, so that events are tried again and not lost.
+
+stationmaster decides about its own API with the same code, so both ends always agree. A component's
+delivery may call the target it was made for, in its own tenant, without a policy. A deny still holds.
+
+`config` reads the `stationmaster` section that all components have.
+[Pull request](https://github.com/marshalyard/telegraph/pull/5)
+
 ## 2026-12-27: Permission checks
 
 `access` decides whether a caller may do something, with policies like those of AWS IAM, as
