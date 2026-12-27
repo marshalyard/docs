@@ -22,6 +22,7 @@
 
 - [Designs](design/index.md)
     - [Functions](design/functions.md)
+    - [stationmaster](design/stationmaster.md)
     - [signalbox](design/signalbox.md)
     - [Contributor toolkit](design/toolkit.md)
 
@@ -36,4 +37,6 @@
     - [6. Versions and releases](adr/0006-versions-and-releases.md)
     - [7. Tenants](adr/0007-tenants.md)
     - [8. Every merge is tagged](adr/0008-tag-every-merge.md)
+    - [9. Signed identities](adr/0009-signed-identities.md)
+    - [10. Permissions like IAM](adr/0010-iam-permissions.md)
     - [Template](adr/template.md)

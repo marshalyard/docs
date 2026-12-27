@@ -8,7 +8,7 @@ This is the target; none of it is built. A tenant is a namespace that owns resou
 | Layer | Isolation |
 |---|---|
 | Names | two tenants can each have a function called `orders` |
-| Access | stationmaster refuses anything across tenants unless a permission allows it |
+| Access | each component refuses anything across tenants unless policies on both sides allow it ([stationmaster](../design/stationmaster.md#deciding)) |
 | Data | events, queues, objects and databases are stored per tenant |
 | Running code | functions of one tenant cannot reach another's memory or files |
 | Limits | each tenant has quotas, so one cannot use up the machine |

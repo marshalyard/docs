@@ -13,7 +13,7 @@ Technical details below are the intended direction. Each stage's design may chan
 | 1 | **pointsman** | event router | released |
 | 2a | **roundhouse** | functions in WebAssembly | built, not tested on a Raspberry Pi |
 | 2b | **roundhouse** | functions in containers | outlined in the same design |
-| 3 | **stationmaster** | identity and permissions | not designed |
+| 3 | **stationmaster** | identity and permissions | design proposed |
 | 4 | **signalbox** and the `yard` CLI | control plane | design proposed |
 | 5 | **gatehouse** and **trainset** | API gateway; one-command setup | not designed |
 | | | **version 1: a small, working cloud** | |
@@ -59,8 +59,9 @@ Technical details below are the intended direction. Each stage's design may chan
 
 ### Before stage 3: shared conventions
 
-Written down once, because every later component depends on them: resource names, API conventions
-and versioning, and the permissions model. Every resource belongs to a
+Written down once, because every later component depends on them. Resource names and the permissions
+model are proposed in the [stationmaster design](design/stationmaster.md); API conventions and
+versioning are still to write. Every resource belongs to a
 [tenant](architecture/tenancy.md) from the start.
 
 ### Stage 3: stationmaster, identity and permissions
@@ -70,9 +71,12 @@ and versioning, and the permissions model. Every resource belongs to a
 - **How:** sign-in with OpenID Connect through Dex; rules evaluated by Cedar
   ([ADR 3](adr/0003-existing-security-components.md)). Users, service accounts, tenants and roles
   are its resources.
-- **To design:** whether components ask stationmaster for each decision or hold a copy of the
-  rules, which decides whether they keep working when it is down.
-- It is one service: it protects the platform, and users can use it for their own applications.
+- Permissions work like AWS IAM: users, groups, roles, and policies that allow or deny.
+- Components sign their own tokens and hold a copy of the policies, so they keep working when
+  stationmaster is down. The connection that brings changes to them is built here, and stage 4
+  reuses it.
+- **More:** [stationmaster design](design/stationmaster.md).
+- It protects the platform first. Accounts for the users of applications built on it come later.
 
 ### Stage 4: signalbox, control plane
 

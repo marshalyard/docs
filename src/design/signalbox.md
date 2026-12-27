@@ -134,8 +134,7 @@ reports the mismatch. An operator who meant it, for example after restoring a ba
 
 ```yaml
 signalbox:
-  url: https://signalbox:8070
-  token: "${file:/run/secrets/signalbox}"
+  url: https://signalbox:8070      # it signs in with its own key, as stationmaster knows it
 ```
 
 With this section, destinations, routes or functions in the file are an error: a component takes
@@ -180,7 +179,7 @@ functions name an image, pinned to a digest when applied.
 
 - **People and services** sign in through stationmaster, and each API call is checked against its
   rules, for the tenant concerned.
-- **Components** have a token each. A component receives only the items meant for it.
+- **Components** sign their own tokens ([ADR 9](../adr/0009-signed-identities.md)). A component receives only the items meant for it.
 - **Secrets** are the weak point. A function's `env` may hold secrets, which would then sit in
   signalbox's database and in roundhouse's saved copy. As a minimum, files are readable only by
   the process, the API never returns a secret's value, and logs never contain one. That is enough
@@ -253,7 +252,8 @@ Raspberry Pi.
 
 ## Delivery order
 
-1. **telegraph** with a fake signalbox and a fake component. The riskiest part, so it comes first.
+1. **telegraph**: what signalbox needs beyond the connection itself, which
+   [stationmaster](stationmaster.md#delivery-order) already brings in stage 3.
 2. **signalbox alone:** API, storage and status.
 3. **roundhouse connected:** deploy a function, code included, with `yard`.
 4. **pointsman connected:** subscriptions, ordering and draining.

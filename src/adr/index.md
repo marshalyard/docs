@@ -14,3 +14,5 @@ mark the old one `Superseded by NNNN`.
 | [0006](0006-versions-and-releases.md) | Components version independently and are tested as a set | Accepted, partly superseded by 0008 |
 | [0007](0007-tenants.md) | Tenants isolate resources | Accepted |
 | [0008](0008-tag-every-merge.md) | Every merge into main is tagged and released | Accepted |
+| [0009](0009-signed-identities.md) | Components sign their own tokens and check requests themselves | Accepted |
+| [0010](0010-iam-permissions.md) | Permissions follow the AWS IAM model | Accepted |
