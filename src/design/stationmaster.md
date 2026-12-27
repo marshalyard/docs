@@ -210,6 +210,9 @@ So the caller is the destination, such as `pointsman:shop:destination/resize`. I
 target that it names, and nothing else, without anyone writing a policy. A deny still applies, and a
 target in another tenant needs that tenant's policy. gatehouse's routes work the same way.
 
+pointsman signs only for destinations that ask for it, with `sign_for: roundhouse`. A destination can be
+anyone's webhook, and whoever receives a token could use it on roundhouse until it ends.
+
 ## Proving who you are
 
 Tokens are [JWTs](https://www.rfc-editor.org/rfc/rfc7519), signed with Ed25519, and made and checked

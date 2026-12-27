@@ -2,6 +2,24 @@
 
 What changed in pointsman and why, newest first.
 
+## 2026-12-27: Senders are checked, and deliveries signed
+
+With a `stationmaster` section in the config, pointsman checks who sends each event and whether a policy
+lets them, by the event's own `type` and `source`. It uses its own copy of the policies, so it goes on while
+[stationmaster](../design/stationmaster.md) is down. The old single token still works for as long as it is
+configured.
+
+A destination with `sign_for: roundhouse` gets signed deliveries, so roundhouse needs no shared token any
+more. This is set for each destination, because whoever receives such a token can call functions for a
+minute. An outside webhook must never get one.
+
+Cedar would have taken the binary over its 10 MB target. It is now built for size, and is 8.2 MB. A
+checked event takes 0.17 ms of CPU time instead of 0.04 ms. Both are measured on an x86_64 Mac.
+
+Everything still belongs to the tenant `default`. Tenants come next, with their limits, as
+[ADR 11](../adr/0011-shared-pointsman.md) asks.
+[Pull request](https://github.com/marshalyard/pointsman/pull/24)
+
 ## 2026-12-27: Shared code comes from telegraph
 
 pointsman no longer has its own code for reading a config, serving HTTP, sending traces and stopping.
