@@ -2,6 +2,18 @@
 
 What changed in roundhouse and why, newest first.
 
+## 2026-12-27: Reload and traces
+
+`SIGHUP` loads the config and every function again, and changes nothing if any of it is wrong.
+Running calls finish on the old version and still count towards the limits. Changing the address,
+the storage path or tracing needs a restart.
+
+With `tracing` set, each call is a span under its caller's, so an event can be followed from the
+request that sent it, through pointsman, to the function. Failed, refused and abandoned calls are
+recorded too, and their log lines carry the trace ID. An `https` collector needs a certificate from a
+public authority. Compiled copies of old functions are not removed from disk yet.
+[Pull request](https://github.com/marshalyard/roundhouse/pull/5)
+
 ## 2026-12-27: Health, metrics, usage and a clean stop
 
 roundhouse serves `/healthz`, `/readyz` and `/metrics`, as every component

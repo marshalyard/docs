@@ -1,8 +1,8 @@
 # Observability
 
-This is the target. pointsman has the parts that one component can do alone, and roundhouse all of
-those but traces. Metrics, health and traces describe how the platform is running. Usage, measured
-separately, describes who used how much.
+This is the target. pointsman and roundhouse have the parts that one component can do alone.
+Metrics, health and traces describe how the platform is running. Usage, measured separately,
+describes who used how much.
 
 | | Operational metrics | Usage |
 |---|---|---|
