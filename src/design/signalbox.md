@@ -181,9 +181,9 @@ SQLite allows [one writer at a time](https://www.sqlite.org/whentouse.html), whi
 signalbox making small changes. It rules out several signalboxes sharing the file. That is accepted,
 because components keep working without it.
 
-**Function code** is uploaded to signalbox, stored on its disk under its SHA-256 digest and never
-changed. roundhouse fetches it by digest and checks it. Later it can move to depot. Container
-functions name an image, pinned to a digest when applied.
+**Function code** is not stored here. It is pushed to a registry, by default
+[goodshed](../adr/0012-own-registry.md), whatever the runtime. `yard` does that when a resource names a local
+file. signalbox keeps only the digest, and roundhouse fetches the code by it and checks it.
 
 ## Access
 

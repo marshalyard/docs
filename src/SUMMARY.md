@@ -41,4 +41,5 @@
     - [9. Signed identities](adr/0009-signed-identities.md)
     - [10. Permissions like IAM](adr/0010-iam-permissions.md)
     - [11. A shared pointsman](adr/0011-shared-pointsman.md)
+    - [12. Our own registry](adr/0012-own-registry.md)
     - [Template](adr/template.md)

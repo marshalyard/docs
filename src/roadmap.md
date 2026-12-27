@@ -12,8 +12,9 @@ Technical details below are the intended direction. Each stage's design may chan
 |---|---|---|---|
 | 1 | **pointsman** | event router | released |
 | 2a | **roundhouse** | functions in WebAssembly | built, not tested on a Raspberry Pi |
-| 2b | **roundhouse** | functions in containers | outlined in the same design |
-| 3 | **stationmaster** | identity and permissions | works alone; not yet connected to the others |
+| 2b | **roundhouse** | functions in containers | outlined in the same design; follows stage 3b |
+| 3 | **stationmaster** | identity and permissions | decides for pointsman and roundhouse; people cannot sign in yet |
+| 3b | **goodshed** | registry for the code of functions | [decided](adr/0012-own-registry.md), not designed |
 | 4 | **signalbox** and the `yard` CLI | control plane | design proposed |
 | 4b | **logbook** | logs of functions and components | not designed |
 | 5 | **gatehouse** and **trainset** | API gateway; one-command setup | not designed |
@@ -52,6 +53,7 @@ Technical details below are the intended direction. Each stage's design may chan
 - **How:** the same runtime interface and the same HTTP contract. roundhouse starts the container,
   keeps it warm, reuses it and stops it when idle. Requests wait in a bounded queue while it
   starts.
+- **After goodshed** (stage 3b), which holds the images.
 - **Why now:** a second runtime is the only real test of the interface, before signalbox and
   gatehouse depend on it.
 - **To design:** what runs the containers (Docker, Podman or containerd). Access to a container
@@ -78,6 +80,19 @@ versioning are still to write. Every resource belongs to a
   reuses it.
 - **More:** [stationmaster design](design/stationmaster.md).
 - It protects the platform first. Accounts for the users of applications built on it come later.
+
+### Stage 3b: goodshed, registry
+
+- **Done when:** `docker push` stores an image, a WebAssembly function is pushed the same way, roundhouse
+  runs that function by its digest, and another tenant can neither push nor pull it.
+- **How:** the OCI distribution API, as in AWS's ECR. Files are kept under their digest on local disk, and
+  uploads can continue after an interruption. The standard's own tests run in CI.
+- Each tenant has a limit on space, and stationmaster decides who may push and pull.
+- roundhouse keeps what it has fetched, so functions start while goodshed is down.
+- **First step:** pull, then push, then deleting what nothing uses.
+- **To design:** `docker login` with tokens from stationmaster, safe deletion, sharing identical files, and
+  signed code.
+- **More:** [ADR 12](adr/0012-own-registry.md).
 
 ### Stage 4: signalbox, control plane
 
@@ -143,7 +158,7 @@ Each is useful on its own, and the order may change.
 | Stage | Done when | How |
 |---|---|---|
 | 7. **siding**, queue | messages are sent, received and acknowledged, and survive a restart | consumers fetch messages, with a time limit to acknowledge each; reuses what pointsman's log taught us |
-| 8. **depot**, object storage | existing S3 tools can store and fetch objects | a subset of the S3 API over local disks; also a place for function code |
+| 8. **depot**, object storage | existing S3 tools can store and fetch objects | a subset of the S3 API over local disks; goodshed can then keep its files here |
 | 9. **lockers**, NoSQL | a user creates a key-value table that only permitted callers can use | an API with tenants, permissions and expiry around an embedded store |
 | 10. **ledger**, SQL | a user creates a database on demand and connects to it | creates, isolates and backs up SQLite or PostgreSQL databases |
 

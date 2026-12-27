@@ -17,3 +17,4 @@ mark the old one `Superseded by NNNN`.
 | [0009](0009-signed-identities.md) | Components sign their own tokens and check requests themselves | Accepted |
 | [0010](0010-iam-permissions.md) | Permissions follow the AWS IAM model | Accepted |
 | [0011](0011-shared-pointsman.md) | Tenants share a pointsman, and placement stays open | Accepted |
+| [0012](0012-own-registry.md) | Function code lives in our own registry, goodshed | Accepted |
