@@ -2,6 +2,19 @@
 
 What changed in roundhouse and why, newest first.
 
+## 2026-12-27: stationmaster decides who may call
+
+With a `stationmaster` section in the config, roundhouse checks who sent each call and whether a policy
+lets them, with its own copy of the policies. It goes on while [stationmaster](../design/stationmaster.md)
+is down. The caller's token never reaches the function. The old single token still works for as long as it
+is configured, so that callers can move one by one.
+
+Functions can belong to a tenant, and are then called at `/tenants/shop/functions/resize`. Existing
+functions belong to the tenant `default` and keep their address.
+
+pointsman does not sign its deliveries yet, so it still needs the old token.
+[Pull request](https://github.com/marshalyard/roundhouse/pull/8)
+
 ## 2026-12-27: Shared code comes from telegraph
 
 roundhouse no longer has its own copy of the code for reading a config, serving HTTP, sending traces
