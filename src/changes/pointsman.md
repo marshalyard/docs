@@ -2,6 +2,16 @@
 
 What changed in pointsman and why, newest first.
 
+## 2026-12-27: Shared code comes from telegraph
+
+pointsman no longer has its own code for reading a config, serving HTTP, sending traces and stopping.
+It uses [telegraph](telegraph.md), which roundhouse uses too, so a fix there reaches both.
+
+Three things change for users. A request that its client abandons is recorded in traces, as an error.
+Durations may be written in days, such as `7d`. A mistake in the config no longer shows a value that
+came from a variable or a file, as it may be a secret.
+[Pull request](https://github.com/marshalyard/pointsman/pull/23)
+
 ## 2026-12-26: Throughput measured on Linux
 
 pointsman's design had only macOS figures, and none for the container. It now has Linux figures

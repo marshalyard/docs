@@ -2,6 +2,16 @@
 
 What changed in roundhouse and why, newest first.
 
+## 2026-12-27: Shared code comes from telegraph
+
+roundhouse no longer has its own copy of the code for reading a config, serving HTTP, sending traces
+and stopping. It uses [telegraph](telegraph.md), as pointsman does.
+
+Two things change for users. Traces can go to an `https` collector with a certificate from a private
+authority, if the system trusts it. A `tracing` section without an `endpoint` means that tracing is
+off, and is no longer an error. Functions still reach only servers with a public certificate.
+[Pull request](https://github.com/marshalyard/roundhouse/pull/7)
+
 ## 2026-12-27: Image, binaries and cleanup
 
 Every merge now publishes a container image and binaries for `x86_64` and `aarch64`. The binaries need
