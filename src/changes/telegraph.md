@@ -2,6 +2,13 @@
 
 What changed in telegraph and why, newest first.
 
+## 2026-12-27: A test that sometimes failed
+
+One test restarted a component without waiting until its last change was saved, and failed when the disk was
+slow. It now waits. The library itself did not change: a component that stops too early gets the change from
+the server again.
+[Pull request](https://github.com/marshalyard/telegraph/pull/7)
+
 ## 2026-12-27: Tenants are named and addressed the same everywhere
 
 `tenant` turns a tenant and a name into the key that a component uses inside, `shop/resize`, and finds the
