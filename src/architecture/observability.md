@@ -1,7 +1,8 @@
 # Observability
 
-This is the target; none of it is built. Metrics, health and traces describe how the platform is
-running. Usage, measured separately, describes who used how much.
+This is the target. pointsman has the parts that one component can do alone, and roundhouse all of
+those but traces. Metrics, health and traces describe how the platform is running. Usage, measured
+separately, describes who used how much.
 
 | | Operational metrics | Usage |
 |---|---|---|

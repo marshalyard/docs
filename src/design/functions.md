@@ -218,13 +218,10 @@ trait Runtime {
 }
 
 trait Function {
-    /// One call. Dropping the future must stop the work.
-    async fn call(&self, request: Request<Bytes>, limits: &Limits) -> Called;
-}
-
-struct Called {
-    result: Result<Response<Bytes>, CallError>, // Trapped, TimedOut, OutOfMemory, TooLarge
-    usage: Usage,                               // known for failed calls too
+    /// One call, within the limits in its spec. Dropping the future must stop the work.
+    /// `usage` is kept up to date meanwhile, so it is known for failed and abandoned calls too.
+    async fn call(&self, request: Request<Bytes>, usage: Arc<Usage>)
+        -> Result<Response<Bytes>, CallError>; // Crashed, TimedOut, ResponseTooLarge
 }
 ```
 
@@ -272,7 +269,7 @@ connection error is retried; anything else goes to dead letters at once.
 | Response too large | `502` | retries |
 | No free slot, or too many waiting | `429` with `Retry-After` | retries |
 | No instance within `start_timeout` | `503` with `Retry-After` | retries |
-| roundhouse stopping | `503` | retries |
+| roundhouse stopping | nothing: it refuses the connection | retries |
 | Request too large | `413` | dead letter |
 | Bad token | `401` | dead letter |
 | Unknown function | `404` | dead letter |

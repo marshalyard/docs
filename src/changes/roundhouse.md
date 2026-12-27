@@ -2,6 +2,19 @@
 
 What changed in roundhouse and why, newest first.
 
+## 2026-12-27: Health, metrics, usage and a clean stop
+
+roundhouse serves `/healthz`, `/readyz` and `/metrics`, as every component
+[must](../architecture/observability.md). For each function it counts calls by how they ended, and
+measures run time and peak memory, for failed and abandoned calls too; these are also the function's
+usage. When asked to stop, it refuses new callers and lets running calls finish, for up to 25
+seconds.
+
+Two things differ from the design, which now says so. The runtime records what a call uses while it
+runs, because nothing is returned when the caller leaves. And a stopping roundhouse refuses
+connections, where the design had it answer `503`; pointsman retries both. Traces are still missing.
+[Pull request](https://github.com/marshalyard/roundhouse/pull/4)
+
 ## 2026-12-27: Events from pointsman
 
 roundhouse is now tested with a released pointsman: events arrive whole, are tried again after a
