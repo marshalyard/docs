@@ -13,7 +13,7 @@ Technical details below are the intended direction. Each stage's design may chan
 | 1 | **pointsman** | event router | released |
 | 2a | **roundhouse** | functions in WebAssembly | built, not tested on a Raspberry Pi |
 | 2b | **roundhouse** | functions in containers | outlined in the same design |
-| 3 | **stationmaster** | identity and permissions | design proposed |
+| 3 | **stationmaster** | identity and permissions | works alone; not yet connected to the others |
 | 4 | **signalbox** and the `yard` CLI | control plane | design proposed |
 | 5 | **gatehouse** and **trainset** | API gateway; one-command setup | not designed |
 | | | **version 1: a small, working cloud** | |

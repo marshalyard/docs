@@ -1,6 +1,7 @@
 # stationmaster
 
-Status: **proposed, not built**. Every number is a starting guess, except where it says measured.
+Status: **being built**: steps 1 to 3 of the [delivery order](#delivery-order) are done. Every number is a
+starting guess, except where it says measured.
 
 ## Purpose
 
@@ -87,13 +88,14 @@ in the path: `/functions/resize` is in `default`, and `/tenants/shop/functions/r
 
 | Identity | Belongs to | Proves who it is with | Gets permissions from |
 |---|---|---|---|
-| **User**, a person | the installation | signing in | policies and groups, in each tenant separately |
+| **User**, a person | the installation | signing in | groups, in each tenant separately |
 | **Service account**, a program outside the platform, such as CI | a tenant | its own key | its policies |
 | **Function** | a tenant | roundhouse, which signs for it | its role |
 | **Delivery**, a pointsman destination or a gatehouse route | a tenant | the component, which signs for it | see [below](#deliveries) |
 | **Component** | the installation | its own key | what its job needs, built in |
 
-- A **group** holds users of one tenant, so that policies are given to a team and not to each person.
+- A **group** holds users and accounts, so that policies are given to a team and not to each person. A
+  user gets policies only this way.
 - A **role** is a set of permissions that belongs to nobody. A function runs as one. A person can
   assume one for a while, and then has that role's permissions **instead of** their own.
 - A user exists once and can work in several tenants. Each tenant decides what the user may do there.
@@ -261,8 +263,13 @@ The CLI shows a code and the person signs in with any browser, using the OAuth
 Dex returns and gives out its own token. Any other OpenID Connect provider can take Dex's place if it
 supports the same flow.
 
-**The first operator** is named on the machine itself, with `stationmaster operator add`. Whoever can
-run commands there controls the installation anyway. The same command helps after a lockout.
+**The first operator** is named on the machine itself, with `stationmaster operator add`, while
+stationmaster is stopped. Whoever can run commands there controls the installation anyway. The same
+command helps after a lockout. An operator is an account with its own key, so this works without Dex.
+
+An operator manages the installation, and may do nothing inside a tenant without being in one of its
+groups. Whoever makes a tenant is in its first group, `admins`. That group's policy and the others that
+a tenant starts with are ordinary ones, which the tenant can change.
 
 ## The copy in each component
 
@@ -358,22 +365,24 @@ actions and asks one question, so that no component has security code of its own
 
 ```
 $ stationmaster explain --as mira --tenant shop roundhouse:CallFunction function/orders-refund
-refused   policy run-orders, statement 2: deny roundhouse:* on function/orders-refund
+denied by stationmaster:shop:policy/run-orders, statement 2
 ```
 
 - **A refused caller** learns the identity, action and resource, not which policy decided.
 - **A refusal** is a log line with the policy, or "nothing allows it", and the trace ID. Repeated ones
-  are counted, not repeated in the log.
+  are counted, not repeated in the log. stationmaster itself logs each one for now.
 - **Allowed requests** are counted in `/metrics`, not logged.
 - **Every change** to identities and policies is recorded: who, when, before and after. The record can
-  be read and not changed through the API.
+  be read and not changed through the API. A new tenant does not see the record of an earlier one with
+  the same name.
 
 ## API and storage
 
 | Request | For |
 |---|---|
 | `PUT`, `GET`, `DELETE /v1/tenants/{tenant}/{kind}/{name}` | groups, roles, policies, service accounts |
-| the same under `/v1/{kind}/{name}` | users, tenants, components, by the operator |
+| the same under `/v1/{kind}/{name}` | users, tenants, limits and components, by the operator |
+| `GET …/{kind}`, `GET …/changes` | all of a kind; the record of changes |
 | `POST /v1/login`, `/v1/token` | signing in, renewing, assuming a role |
 | `POST /v1/explain` | why something is allowed or refused |
 | `POST /v1/check` | a decision for a program that does not use telegraph |
@@ -382,7 +391,12 @@ refused   policy run-orders, statement 2: deny roundhouse:* on function/orders-r
 The `stationmaster` program is also its command line: `login`, `apply -f`, `explain`. When `yard` arrives
 in stage 4, it uses the same API.
 
-Data is in one SQLite file, for the same [reasons as signalbox](signalbox.md#storage). The signing key
+**What is named stays:** a policy, user or account cannot be deleted while a group, role or account
+names it. A policy on a resource can still name someone who is gone, and would then fit whoever gets that
+name next. AWS avoids this with unique IDs; here such policies have to be removed by hand.
+
+Data is in one SQLite file, for the same [reasons as signalbox](signalbox.md#storage). Everything is also
+in memory, so only one stationmaster can use a file at a time. The signing key
 is a separate file. **Both belong in the backup:** without the key, every component has to be given a
 new public key by hand.
 
