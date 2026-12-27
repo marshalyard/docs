@@ -1,7 +1,10 @@
 # Tenancy
 
-This is the target; none of it is built. A tenant is a namespace that owns resources
-([ADR 7](../adr/0007-tenants.md)).
+This is the target. A tenant is a namespace that owns resources ([ADR 7](../adr/0007-tenants.md)).
+
+**Built so far:** stationmaster, roundhouse and pointsman keep the names and permissions of tenants apart.
+pointsman also keeps their events apart, and limits each tenant. Logs, health and networks are not
+separated yet.
 
 ## What is isolated
 

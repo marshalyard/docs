@@ -30,10 +30,11 @@ Technical details below are the intended direction. Each stage's design may chan
 ### Stage 1: pointsman, events
 
 - **Built:** CloudEvents over HTTP, stored on disk before they are acknowledged, routed by
-  attributes and delivered at least once, with retries and dead letters. Reload, metrics, traces,
+  attributes and delivered at least once, with retries and dead letters. Tenants with their own limits,
+  signed deliveries and checked senders. Reload, metrics, traces,
   binaries and an image for `x86_64` and `aarch64`.
-- **Known limits:** one machine, configuration replaced as a whole file, no tenants, and nothing
-  replays dead letters.
+- **Known limits:** one machine, configuration replaced as a whole file, and nothing replays dead
+  letters.
 - **More:** [pointsman design](components/pointsman/design.md).
 
 ### Stage 2a: roundhouse, functions in WebAssembly

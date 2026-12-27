@@ -1,6 +1,6 @@
 # stationmaster
 
-Status: **being built**: steps 1 to 3 of the [delivery order](#delivery-order) are done. Every number is a
+Status: **being built**: steps 1 to 4 of the [delivery order](#delivery-order) are done. Every number is a
 starting guess, except where it says measured.
 
 ## Purpose

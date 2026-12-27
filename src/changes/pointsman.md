@@ -2,6 +2,24 @@
 
 What changed in pointsman and why, newest first.
 
+## 2026-12-27: Tenants
+
+Several tenants can share one pointsman, as [ADR 11](../adr/0011-shared-pointsman.md) decided. Each has its own
+destinations and routes in the config, and its own address, such as `/tenants/shop/events`. An event only
+meets the destinations of its tenant, and its tenant is stored with it. What names no tenant belongs to
+`default`, so existing configs and data keep working.
+
+Each tenant can be limited in disk space, waiting events, events per second and destinations. Over a limit it
+gets `429`, and the others notice nothing. Metrics are labelled by tenant.
+
+Limits alone were not enough. The log frees space only behind the slowest destination, so one receiver that
+hangs would have kept every tenant's events on disk. The waiting events of such a destination now move to a file
+of its own.
+
+Connections, the queue for writing and a crash are still shared, so this is for tenants who trust each other.
+Going back to an older version is not possible while events of other tenants are stored.
+[Pull request](https://github.com/marshalyard/pointsman/pull/25)
+
 ## 2026-12-27: Senders are checked, and deliveries signed
 
 With a `stationmaster` section in the config, pointsman checks who sends each event and whether a policy
