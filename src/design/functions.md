@@ -93,7 +93,7 @@ are no topics; matching on `type` and `source` does their job.
 | Missing | Today | Proposal |
 |---|---|---|
 | Managing subscriptions | one config file, reloaded as a whole | signalbox (the control plane) keeps them as resources and writes the file (stage 4) |
-| Tenancy | none: one token, and any sender can claim any `source` | shared, with limits for each tenant, and open to separate instances ([ADR 11](../adr/0011-shared-pointsman.md)) |
+| Tenancy | built: shared, with limits for each tenant; policies decide who may claim which `source` | open to separate instances later ([ADR 11](../adr/0011-shared-pointsman.md)) |
 | Replay | none; the log is deleted once delivered, and replay is a stated non-goal | dead-letter replay first, when needed; full replay deferred |
 | Consumers that pull | none; pointsman only pushes | siding, the planned queue (stage 7), as a pointsman destination |
 
@@ -168,7 +168,7 @@ destinations:
   order-mail:
     url: http://roundhouse:8090/functions/order-mail
     concurrency: 4             # no more than the function's
-    headers: { Roundhouse-Token: "${ROUNDHOUSE_TOKEN}" }
+    sign_for: roundhouse       # or, without stationmaster, a Roundhouse-Token header
 ```
 
 ### Runtimes
@@ -307,9 +307,9 @@ them. Such flaws occur: [48.0.12](https://github.com/bytecodealliance/wasmtime/b
 of 17 December 2026, fixed several. roundhouse must follow security releases quickly, and is for
 tenants who trust each other.
 
-**Tenancy.** In stage 2, every function belongs to the `default` tenant, and metrics carry the
-label from the start ([ADR 7](../adr/0007-tenants.md)). Names and paths for other tenants wait for
-the resource naming design.
+**Tenancy.** A function belongs to the `default` tenant or to one named in the config, and is then called
+at `/tenants/<tenant>/functions/<name>`. Metrics carry the tenant ([ADR 7](../adr/0007-tenants.md)). Limits for a
+tenant as a whole are not built yet.
 
 ## Health, metrics, traces and usage
 

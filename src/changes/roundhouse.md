@@ -2,6 +2,15 @@
 
 What changed in roundhouse and why, newest first.
 
+## 2026-12-27: No code of its own for tenants
+
+roundhouse used its own code to name and address what belongs to a tenant. It now uses that of
+[telegraph](telegraph.md), as pointsman does. Nothing changes for users.
+
+Its README and example now show how pointsman calls functions without a shared token: with
+`sign_for: roundhouse` on the destination, since pointsman 0.4.
+[Pull request](https://github.com/marshalyard/roundhouse/pull/9)
+
 ## 2026-12-27: stationmaster decides who may call
 
 With a `stationmaster` section in the config, roundhouse checks who sent each call and whether a policy
