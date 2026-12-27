@@ -36,6 +36,13 @@ One request or event can be followed through every component it passes.
   light on a Raspberry Pi.
 - Logs carry the trace ID, so a log line leads to its trace.
 
+## Logs
+
+**logbook** (planned, [stage 4b](../roadmap.md#stage-4b-logbook-logs)) keeps what functions and
+components write, so that a developer can read a function's output without access to the machine. An
+existing tool stores the lines. A tenant reads only its own, and has a limit on their size and age. Until
+then, they go to each component's standard error.
+
 ## Usage
 
 Each component records what every tenant used:
@@ -58,6 +65,7 @@ API, then the CLI, then yardmaster. It is for seeing consumption, not for billin
 ## Open questions
 
 - Which tool stores and shows traces in the default setup, if any.
+- Which tool stores logs in the default setup.
 - How usage records are collected and stored: sent as CloudEvents through pointsman, or read from
   each component's metrics. The [signalbox design](../design/signalbox.md) proposes a third way: over
   the connection each component keeps to signalbox.

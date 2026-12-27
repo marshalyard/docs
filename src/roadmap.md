@@ -15,9 +15,10 @@ Technical details below are the intended direction. Each stage's design may chan
 | 2b | **roundhouse** | functions in containers | outlined in the same design |
 | 3 | **stationmaster** | identity and permissions | works alone; not yet connected to the others |
 | 4 | **signalbox** and the `yard` CLI | control plane | design proposed |
+| 4b | **logbook** | logs of functions and components | not designed |
 | 5 | **gatehouse** and **trainset** | API gateway; one-command setup | not designed |
 | | | **version 1: a small, working cloud** | |
-| 6 | **yardmaster** | control panel in the browser | not designed |
+| 6 | **yardmaster** | control panel in the browser, for operators and tenants | not designed |
 | 7 | **siding** | queue | not designed |
 | 8 | **depot** | object storage | not designed |
 | 9 | **lockers** | key-value tables (NoSQL) | not designed |
@@ -91,6 +92,20 @@ versioning are still to write. Every resource belongs to a
 - Components connect to signalbox and listen, and its state is kept in SQLite.
 - **More:** [signalbox design](design/signalbox.md).
 
+### Stage 4b: logbook, logs
+
+- **Done when:** a developer runs `yard logs function/resize --follow` and sees what that function wrote,
+  with the time and the trace, and cannot see another tenant's lines.
+- **How:** roundhouse and the other components mark each line with its tenant, function, call and trace
+  ID, and telegraph sends them, as it does traces. Calls never wait for a log: if the store is down,
+  lines are dropped and counted.
+- An existing tool stores and searches them. Ours is what surrounds it: tenants, permissions through
+  stationmaster, and the API that `yard` and yardmaster read from.
+- Each tenant has a limit on size and age, so that one noisy function cannot fill the disk.
+- stationmaster's record of changes stays separate, as it may never lose a line.
+- **To design:** which store (VictoriaLogs and Loki are the first to compare, also on ARM), and how to
+  search. Alarms come later, as events that a function can receive.
+
 ### Stage 5: gatehouse and trainset
 
 - **Done when:** a function has a public address over TLS, protected by stationmaster, and the
@@ -106,9 +121,27 @@ versioning are still to write. Every resource belongs to a
 
 Each is useful on its own, and the order may change.
 
+### Stage 6: yardmaster, control panel
+
+- **Done when:** a tenant manages its resources and an operator manages the installation, each in a
+  browser, without the command line.
+- **How:** one web application with two views. What someone sees depends on their permissions in
+  stationmaster. It uses only the public APIs, so it can do nothing that `yard` cannot.
+
+| | A tenant's view | The operator's view |
+|---|---|---|
+| Resources | its functions, subscriptions, routes, and later queues and storage | every tenant: make, limit and delete |
+| People | its groups, roles, policies and accounts, and why something was refused | users and operators |
+| What happened | its logs, traces, dead letters and changes | the health of each component and machine, and the installation's changes |
+| Usage | its own | all tenants, side by side |
+
+- An operator does not see inside a tenant without being in one of its groups, as in stationmaster.
+- **To design:** the framework, how the browser keeps its sign-in safe, and which view to build first.
+
+### Later stages
+
 | Stage | Done when | How |
 |---|---|---|
-| 6. **yardmaster**, control panel | a user manages their resources and sees their usage, and an operator sees all of it, in a browser | one web application with two views, using only signalbox's public API, so it can do nothing the CLI cannot |
 | 7. **siding**, queue | messages are sent, received and acknowledged, and survive a restart | consumers fetch messages, with a time limit to acknowledge each; reuses what pointsman's log taught us |
 | 8. **depot**, object storage | existing S3 tools can store and fetch objects | a subset of the S3 API over local disks; also a place for function code |
 | 9. **lockers**, NoSQL | a user creates a key-value table that only permitted callers can use | an API with tenants, permissions and expiry around an embedded store |
