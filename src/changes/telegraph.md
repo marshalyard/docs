@@ -2,6 +2,16 @@
 
 What changed in telegraph and why, newest first.
 
+## 2026-12-27: Tenants are named and addressed the same everywhere
+
+`tenant` turns a tenant and a name into the key that a component uses inside, `shop/resize`, and finds the
+tenant in an address such as `/tenants/shop/functions/resize`. What names no tenant belongs to `default`.
+`config` can now check that a name is short and plain enough to be part of an address.
+
+roundhouse already has code like this, and pointsman needs the same for its own
+[tenants](../architecture/tenancy.md). pointsman uses it first, and roundhouse then drops its copy.
+[Pull request](https://github.com/marshalyard/telegraph/pull/6)
+
 ## 2026-12-27: One guard for every component
 
 `guard` puts the last three changes together. It holds a component's copy of what
