@@ -2,6 +2,17 @@
 
 What changed in roundhouse and why, newest first.
 
+## 2026-12-27: Events from pointsman
+
+roundhouse is now tested with a released pointsman: events arrive whole, are tried again after a
+crash, become dead letters when the function refuses them, and survive a burst or roundhouse being
+killed during a call. roundhouse itself did not have to change. The README explains which settings
+have to match, as pointsman sends up to 32 events at once by default and a function takes 4.
+
+This meets the goal of [stage 2a](../roadmap.md#stage-2a-roundhouse-functions-in-webassembly). The
+stage is not done until roundhouse reports health, metrics, traces and usage.
+[Pull request](https://github.com/marshalyard/roundhouse/pull/3)
+
 ## 2026-12-27: Limits for each function
 
 `concurrency` limits how many calls of one function run at once, so that one busy function cannot

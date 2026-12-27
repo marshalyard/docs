@@ -1,7 +1,8 @@
 # Functions
 
-Status: **proposed, not built**. Wasmtime has been [measured](#measured) in a throwaway test, but not
-on a Raspberry Pi. The limits below are starting guesses.
+Status: **partly built**. Steps 1 to 4 of the [delivery order](#delivery-order) are done, except on a
+Raspberry Pi; what was built is in [roundhouse's changes](../changes/roundhouse.md). The limits below
+are starting guesses.
 
 ## Purpose
 
