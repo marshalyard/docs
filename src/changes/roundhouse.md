@@ -2,6 +2,16 @@
 
 What changed in roundhouse and why, newest first.
 
+## 2026-12-27: Image, binaries and cleanup
+
+Every merge now publishes a container image and binaries for `x86_64` and `aarch64`. The binaries need
+glibc 2.36 or newer, as Wasmtime supports musl less well. The workflow that does this was
+pointsman's; it moved to `.github`, so that components share one.
+
+Compiled functions that nothing has used for 7 days are removed from disk, or after
+`storage.compiled_ttl` if that is set. With this, stage 2a is built, but not yet tested on a Raspberry
+Pi. [Pull request](https://github.com/marshalyard/roundhouse/pull/6)
+
 ## 2026-12-27: Reload and traces
 
 `SIGHUP` loads the config and every function again, and changes nothing if any of it is wrong.

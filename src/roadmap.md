@@ -11,7 +11,7 @@ Technical details below are the intended direction. Each stage's design may chan
 | Stage | Component | What it is | State |
 |---|---|---|---|
 | 1 | **pointsman** | event router | released |
-| 2a | **roundhouse** | functions in WebAssembly | in development: runs events from pointsman |
+| 2a | **roundhouse** | functions in WebAssembly | built, not tested on a Raspberry Pi |
 | 2b | **roundhouse** | functions in containers | outlined in the same design |
 | 3 | **stationmaster** | identity and permissions | not designed |
 | 4 | **signalbox** and the `yard` CLI | control plane | design proposed |

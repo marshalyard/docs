@@ -30,8 +30,9 @@ title must say the kind of change, because the title sets the next version.
 
 ## Releases
 
-Every merge into `main`, in every repository, is tagged and released by a shared workflow in
-`.github` ([ADR 8](../adr/0008-tag-every-merge.md)). Nobody tags by hand.
+Every merge into `main`, in every repository, is tagged and released by shared workflows in
+`.github` ([ADR 8](../adr/0008-tag-every-merge.md)): one that tags, and one that also builds and
+publishes a component. Nobody tags by hand.
 
 1. The workflow reads the title of the merged pull request and takes the next version from it:
    `feat:` is a minor version, `fix:`, `docs:` and `chore:` a patch, and a breaking change a minor

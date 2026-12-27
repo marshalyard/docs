@@ -1,6 +1,6 @@
 # Functions
 
-Status: **partly built**. Steps 1 to 4 of the [delivery order](#delivery-order) are done, except on a
+Status: **partly built**. Steps 1 to 5 of the [delivery order](#delivery-order) are done, except on a
 Raspberry Pi; what was built is in [roundhouse's changes](../changes/roundhouse.md). The limits below
 are starting guesses.
 
