@@ -268,7 +268,7 @@ saved to disk first, and an empty stationmaster erases nothing. It is built once
 - stationmaster signs what it sends, and each component has stationmaster's public key in its
   config. So a false stationmaster cannot hand out permissions, and a saved copy cannot be edited
   unnoticed. An older state is refused, because the revision is signed too.
-- **How old may a copy be?** While stationmaster is down, a removed permission still works. By default
+- **How old may a copy be?** (Decided.) While stationmaster is down, a removed permission still works. By default
   there is no limit, because stopping every event would be worse for most users. `max_age` sets one
   for those who prefer to stop. `/metrics` shows the age, and `/readyz` stays ready.
 
@@ -441,5 +441,6 @@ is what ADR 3 warns against.
 2. Is Dex light enough for a Raspberry Pi? To be measured, as ADR 3 asks. Its documents also call
    SQLite [unsuitable for real workloads](https://dexidp.io/docs/configuration/storage/), so a larger
    installation needs another store.
-3. Is "no limit" the right default for the age of a copy?
-4. Is one hour right for a person's token?
+
+**Decided on 2026-12-27:** a copy of the policies has no age limit by default, and a person's token lasts one
+hour for now.

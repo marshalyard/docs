@@ -2,6 +2,22 @@
 
 What changed in telegraph and why, newest first.
 
+## 2026-12-27: Components connect and listen
+
+`connection` keeps the items that a component holds the same as those on a server. It is the first step
+of [stationmaster](../design/stationmaster.md#delivery-order), which will send policies this way, and
+signalbox will send functions and subscriptions. It follows the
+[design](../design/signalbox.md#how-changes-reach-a-component), which changed in three places while
+building it: the server keeps no history of changes, a refused change is tried again by itself, and
+restoring a backup gives the server a new identity.
+
+Nothing uses it yet, and **nothing is signed yet**: the server checks callers as it likes, but the
+component trusts whoever answers. Signing is the next step. A component writes its whole copy again
+after a change, which suits hundreds of items; many thousands are not measured.
+
+`server::serve` can now send an answer bit by bit. Existing components need no change.
+[Pull request](https://github.com/marshalyard/telegraph/pull/2)
+
 ## 2026-12-27: First modules
 
 [telegraph](https://github.com/marshalyard/telegraph) is the Rust library that components share. It

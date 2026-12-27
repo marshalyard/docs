@@ -106,13 +106,18 @@ component                                   signalbox
    |<-------------------------------------------|
 ```
 
-- **Revisions.** Each change gets the next number. After a break the component asks for what came
-  after its last one. If signalbox no longer has those changes, it sends the full list.
+- **Revisions.** Each change gets a higher number. After a break the component says how far it had
+  come, and receives the items that changed since. signalbox keeps no history for this: the current
+  items and the latest removals are enough. If it no longer remembers a removal, it sends the full
+  list.
 - **Whole items.** A change carries the complete item, so receiving one twice does no harm.
 - **Applied alone.** Each item is accepted or refused by itself, with a reason. A refused item
-  leaves the previous version running.
+  leaves the previous version running, also after a restart. It is tried again every 30 s, because a
+  reason such as "still receiving events" passes by itself.
 - **Saved first.** The component writes an accepted item to its own disk before reporting it. After
   a restart it starts from that copy, without waiting for signalbox.
+- **Reports** are always complete: how far the component is, what it refuses and why. A lost one is
+  made good by the next, 15 s later at most.
 - **Checked.** With its reports the component sends a digest of the items it holds. If that does
   not match, signalbox sends the full list. This is the loop that corrects drift.
 - **Reconnecting** waits longer after each failure, with a random part, so that components do not
@@ -129,6 +134,9 @@ remove everything. So each database has a random identity, sent on connecting. A
 sees a different identity, or a revision lower than its own, **changes nothing**, keeps running and
 reports the mismatch. An operator who meant it, for example after restoring a backup, confirms with
 `yard component accept pointsman`.
+
+Restoring a backup gives the database a new identity. Otherwise it would use the same numbers again for
+other changes, and could catch up with a component before anyone noticed.
 
 ### In the component
 
