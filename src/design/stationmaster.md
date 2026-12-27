@@ -298,8 +298,11 @@ stationmaster:
 ```
 
 The component makes its own private key on first start and keeps it in its storage, readable only by
-itself. The operator registers the public half with `stationmaster component add`. trainset will do
-this during setup.
+itself. It shows the public half when it starts, and the operator registers it with `stationmaster apply`,
+as a `kind: Component`. trainset will do this during setup.
+
+A component that cannot read a policy, perhaps because it is older than stationmaster, keeps to the
+policy's last version and reports it. `GET /v1/component/{name}` shows that.
 
 **Moving over.** Without this section, components work as today, with one token. With it, the old token
 is still accepted for as long as it is configured, with a warning at start and a count in `/metrics`,
@@ -370,7 +373,7 @@ denied by stationmaster:shop:policy/run-orders, statement 2
 
 - **A refused caller** learns the identity, action and resource, not which policy decided.
 - **A refusal** is a log line with the policy, or "nothing allows it", and the trace ID. Repeated ones
-  are counted, not repeated in the log. stationmaster itself logs each one for now.
+  are counted, not repeated in the log.
 - **Allowed requests** are counted in `/metrics`, not logged.
 - **Every change** to identities and policies is recorded: who, when, before and after. The record can
   be read and not changed through the API. A new tenant does not see the record of an earlier one with
@@ -386,7 +389,8 @@ denied by stationmaster:shop:policy/run-orders, statement 2
 | `POST /v1/login`, `/v1/token` | signing in, renewing, assuming a role |
 | `POST /v1/explain` | why something is allowed or refused |
 | `POST /v1/check` | a decision for a program that does not use telegraph |
-| `GET /v1/connect` | components listening for changes |
+| `GET /v1/connect`, `POST /v1/report` | components listening for changes, and saying what they applied |
+| `POST /v1/component/{name}/accept` | lets a component follow a restored database |
 
 The `stationmaster` program is also its command line: `login`, `apply -f`, `explain`. When `yard` arrives
 in stage 4, it uses the same API.
@@ -400,13 +404,16 @@ in memory, so only one stationmaster can use a file at a time. The signing key
 is a separate file. **Both belong in the backup:** without the key, every component has to be given a
 new public key by hand.
 
+After a restore, `stationmaster restored` marks the database as another one. Components then keep what they
+have, as it may be newer, until an operator runs `stationmaster accept` for each.
+
 ## When things fail
 
 | Failure | What happens |
 |---|---|
 | stationmaster is down | events and functions continue; people cannot sign in, and policies cannot change |
 | Dex is down | people who are signed in continue until their token ends |
-| stationmaster's data is lost | components keep their copy and refuse the empty one; restore the backup |
+| stationmaster's data is lost | components keep their copy and refuse the empty one; [restore](#api-and-storage) the backup |
 | A component's copy is lost | it answers `503` until it has a new one; events wait in pointsman |
 | A person's token is stolen | it works for up to an hour; removing the user stops it within seconds |
 | A component's key is stolen | the thief can act as anything that component signs for; remove the key |

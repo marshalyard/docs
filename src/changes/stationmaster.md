@@ -2,6 +2,19 @@
 
 What changed in stationmaster and why, newest first.
 
+## 2026-12-27: Components connect
+
+roundhouse and pointsman can now be registered with their public key, as a `Component`. Each connects to
+stationmaster and receives the policies that concern it, and every later change. An operator sees whether
+it is connected and which policies it could not read.
+
+After a backup is restored, components keep the permissions they have until an operator accepts the older
+ones, with `stationmaster restored` and `stationmaster accept`. The backup now also holds the private key
+that components trust, so it has to be kept secret.
+
+A change takes 3 ms with 1,000 policies, as before, measured on an x86_64 Mac.
+[Pull request](https://github.com/marshalyard/stationmaster/pull/2)
+
 ## 2026-12-27: The first version, on its own
 
 stationmaster stores tenants, users, groups, roles, accounts, policies and an operator's limits, and
