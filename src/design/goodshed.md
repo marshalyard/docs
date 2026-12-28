@@ -1,6 +1,7 @@
 # goodshed
 
-Status: **proposed, not built**. Every number is a starting guess.
+Status: **step 1 of the [delivery order](#delivery-order) is built**, the rest is proposed. Every number is a
+starting guess.
 
 ## Purpose
 
@@ -323,7 +324,7 @@ roundhouse needs a small client for fetching: two requests, for the image and fo
 
 ## Delivery order
 
-1. **Pull.** The repository, storage, and reading images, files and tags. Tests put the content there.
+1. **Pull** (built). The repository, storage, and reading images, files and tags. Tests put the content there.
 2. **Push.** Uploads, going on after an interruption, images, tags and referrers. From here on `docker push`
    works, with one password.
 3. **Delete.** By request, and cleaning.

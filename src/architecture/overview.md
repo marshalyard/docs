@@ -32,6 +32,8 @@ production ready before it has been tested as such.
           signalbox --- stationmaster
               |
    gatehouse   pointsman   roundhouse   siding   depot   lockers   ledger   logbook
+                             |
+                          goodshed
 ```
 
 | Component | Job | Roadmap stage |
@@ -39,6 +41,7 @@ production ready before it has been tested as such.
 | pointsman | route events | 1 |
 | roundhouse | run functions on any runtime, scale to zero | 2a, 2b |
 | stationmaster | IAM: identity and permissions | 3 |
+| goodshed | the registry: keep the code of functions, and hand it out by its digest | 3b |
 | signalbox | the control plane: keep what is running equal to what was declared | 4 |
 | `yard` | the CLI: signalbox from a terminal | 4 |
 | logbook | logs: what functions and components wrote, for those who may read it | 4b |
