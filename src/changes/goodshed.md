@@ -2,6 +2,26 @@
 
 What changed in goodshed and why, newest first.
 
+## 2026-12-28: stationmaster decides who may do what
+
+Until now, one password let its holder do everything. With a `stationmaster` section in the config,
+[policies](../design/goodshed.md#who-may-do-what) decide on every request, and tenants cannot reach each other's
+code.
+
+- **Three actions:** `goodshed:PullImage`, `goodshed:PushImage` and `goodshed:DeleteImage`, on a repository such as
+  `goodshed:shop:repository/resize`.
+- **`docker login` takes a token** that is valid for an hour:
+  `stationmaster token --for goodshed | docker login goodshed.example -u token --password-stdin`.
+- **A function may pull the code of its own tenant** without a policy. This is for roundhouse, which does not fetch from
+  here yet.
+- **A refusal does not say whether there is such a repository,** and the log says who pushed and deleted.
+- goodshed goes on with its copy of the policies while stationmaster is down.
+
+A config with only a password works as before. One with both is refused, as the password would go past every policy.
+
+**Limits on space** come next, in a change of their own. Until then, whoever may push can fill the disk.
+[Pull request](https://github.com/marshalyard/goodshed/pull/4)
+
 ## 2026-12-28: Deleting, and cleaning up
 
 Tags, images and files can be deleted. Until now goodshed could only grow.
