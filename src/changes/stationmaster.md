@@ -2,6 +2,13 @@
 
 What changed in stationmaster and why, newest first.
 
+## 2026-12-28: Shared code moved to telegraph
+
+The code that talks to the API from the command line and the code that keeps the database are now in
+[telegraph](telegraph.md), where signalbox uses them too. Nothing changes for whoever uses stationmaster, and an
+existing database opens as it is.
+[Pull request](https://github.com/marshalyard/stationmaster/pull/5)
+
 ## 2026-12-28: Ready for signalbox and gatehouse
 
 Both check permissions with their own copy of the policies, like every component. stationmaster now knows them, so
