@@ -1,6 +1,6 @@
 # goodshed
 
-Status: **steps 1 to 5 of the [delivery order](#delivery-order) are built**, the rest is proposed. Every number
+Status: **every step of the [delivery order](#delivery-order) is built.** Every number
 is a starting guess.
 
 ## Purpose
@@ -120,8 +120,8 @@ alone. Without that either, goodshed refuses to start unless it listens only on 
 
 Docker refuses a registry without TLS, except on
 [the same machine](https://docs.docker.com/reference/cli/dockerd/#insecure-registries). At first, goodshed relies on
-a proxy with TLS in front of it, as the other components do. The documents show one that works, including
-its limit on the size of requests, which is often too small for layers.
+a proxy with TLS in front of it, as the other components do. Its README has a config for Caddy that is
+tested with large layers, as many proxies refuse those or hold them back.
 
 ## Pushing
 
@@ -181,7 +181,8 @@ every request: otherwise a tenant could learn what others have, or obtain a file
 and is taken off the list before it is deleted. The worst that a crash leaves is a file that nobody lists. The
 cleaning finds it.
 
-**A backup** copies the database first and the files after, while goodshed runs. A file that is no longer used
+**A backup** copies the database first and the files after, while goodshed runs. SQLite makes the copy of the
+database, as [copying its files](https://www.sqlite.org/howtocorrupt.html) while it is in use can break it. A file that is no longer used
 stays for 24 hours, so every file that the copied database lists is still there if copying takes less than that.
 
 ## Deleting
@@ -337,7 +338,7 @@ roundhouse needs a small client for fetching: two requests, for the image and fo
 3. **Delete** (built). By request, and cleaning.
 4. **Tenants** (built). stationmaster's policies, `docker login` with a token, and limits.
 5. **roundhouse fetches** by digest (built). This meets the goal of stage 3b.
-6. **Release:** image, backup, and the documents for a proxy with TLS.
+6. **Release** (built): image, backup, and the documents for a proxy with TLS.
 
 ## Decided on 2026-12-27
 

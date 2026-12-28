@@ -2,6 +2,20 @@
 
 What changed in goodshed and why, newest first.
 
+## 2026-12-28: TLS and backups
+
+goodshed now comes with two examples that its tests use, for the last step of the
+[delivery order](../design/goodshed.md#delivery-order). goodshed itself did not change.
+
+- **TLS:** a config for Caddy that other machines can push and pull through. Large files pass while they arrive, and only
+  the registry can be reached, not the metrics. CI pushes a layer of 300 MB with Docker, which trusts the certificate as on
+  another machine.
+- **Backups:** a script that copies everything while goodshed runs. It asks SQLite for a copy of each database first, as
+  simply copying one that is in use can give a broken one, and then copies the files. A test pushes meanwhile, starts goodshed
+  from the copy, and pulls every image.
+
+[Pull request](https://github.com/marshalyard/goodshed/pull/7)
+
 ## 2026-12-28: Some of the disk stays free
 
 Pushes stopped only once the disk was full. A full disk also stops the deleting that makes space, because the database
