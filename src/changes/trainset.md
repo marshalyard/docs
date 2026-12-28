@@ -2,6 +2,13 @@
 
 What changed in trainset and why, newest first.
 
+## 2026-12-28: Newer components
+
+trainset now installs stationmaster 0.4.0, goodshed 0.6.1, roundhouse 0.11.0 and pointsman 0.7.0.
+
+An existing installation gets them when the installer runs again. That has not been tested with data in it, and there
+is no backup yet. [Pull request](https://github.com/marshalyard/trainset/pull/4)
+
 ## 2026-12-28: Installed with one command
 
 ```sh

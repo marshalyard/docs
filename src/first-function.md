@@ -28,7 +28,7 @@ Only this machine can reach them. `sudo trainset status` shows how they are at a
 This one adds up an order. It is compiled to WebAssembly, so the same file runs on any machine.
 
 ```sh
-git clone --quiet --depth 1 --branch v0.9.0 https://github.com/marshalyard/roundhouse
+git clone --quiet --depth 1 --branch v0.11.0 https://github.com/marshalyard/roundhouse
 cd roundhouse/examples/order-total
 rustup target add wasm32-wasip2
 cargo build --release --target wasm32-wasip2
@@ -36,7 +36,7 @@ cd target/wasm32-wasip2/release
 ```
 
 Its whole code is in
-[one short file](https://github.com/marshalyard/roundhouse/tree/v0.9.0/examples/order-total/src).
+[one short file](https://github.com/marshalyard/roundhouse/tree/v0.11.0/examples/order-total/src).
 
 ## 3. Push it
 
