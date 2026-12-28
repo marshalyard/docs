@@ -2,6 +2,17 @@
 
 What changed in telegraph and why, newest first.
 
+## 2026-12-28: Clients that stop reading are disconnected
+
+A component serves a limited number of connections at once. A client that asked for something and then stopped
+reading kept one of them for as long as it liked, so a few such clients could lock everyone else out. Now a
+connection ends once its client has taken nothing for 30 seconds. A slow client is fine as long as it reads, and so
+is a request that takes long to answer.
+
+goodshed needs it most, as it sends large files. Every component gets it with its next version of telegraph,
+without a change of its own.
+[Pull request](https://github.com/marshalyard/telegraph/pull/8)
+
 ## 2026-12-27: A test that sometimes failed
 
 One test restarted a component without waiting until its last change was saved, and failed when the disk was
