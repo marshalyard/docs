@@ -2,6 +2,20 @@
 
 What changed in goodshed and why, newest first.
 
+## 2026-12-28: Some of the disk stays free
+
+Pushes stopped only once the disk was full. A full disk also stops the deleting that makes space, because the database
+has to write that down. Now pushes get `503` while [1 GiB is still free](../design/goodshed.md#limits), or what
+`limits.keep_free` says. Pulling, deleting and cleaning go on.
+
+- It is checked while bytes arrive, and before, if the client says how much it sends. An upload that was stopped can
+  go on later.
+- `goodshed_free_bytes` shows how much is free, so an alarm can come before that.
+- **New dependency:** `rustix`, which asks the system for the free space. It was used for tests already.
+
+**On a disk with less than 1 GiB free, pushes stop with this update.** Lower `limits.keep_free` there.
+[Pull request](https://github.com/marshalyard/goodshed/pull/6)
+
 ## 2026-12-28: Limits on space
 
 Whoever could push could fill the disk, and leave no space for the other tenants. Now there are
