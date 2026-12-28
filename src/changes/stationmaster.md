@@ -2,6 +2,21 @@
 
 What changed in stationmaster and why, newest first.
 
+## 2026-12-28: goodshed's actions, and tokens for other tools
+
+stationmaster is ready for [goodshed](../design/goodshed.md#who-may-do-what).
+
+- **Policies can name `goodshed:PullImage`, `goodshed:PushImage` and `goodshed:DeleteImage`,** and goodshed can connect
+  like the other components.
+- **`stationmaster token --for <component>`** prints a token of your account, for tools that cannot sign one, such as
+  `docker login`. It lasts an hour for goodshed and a minute for the others.
+- **In a new tenant,** `developer` may do everything in goodshed and `viewer` may pull. Whoever may push decides
+  what a function does once its code is deployed.
+
+**Tenants that are there already keep their policies.** Add `goodshed:*` to `developer` and `goodshed:PullImage` to
+`viewer` where that is wanted.
+[Pull request](https://github.com/marshalyard/stationmaster/pull/3)
+
 ## 2026-12-27: Components connect
 
 roundhouse and pointsman can now be registered with their public key, as a `Component`. Each connects to
