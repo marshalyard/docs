@@ -32,21 +32,11 @@ Decided on 2026-12-28. Events, functions, permissions and the registry work, eac
 file. What is missing for version 1 is setting up, deploying, seeing and reaching them. Stage numbers stay as they
 are, as other documents use them.
 
-| | Build | What one can do then | Design first |
-|---|---|---|---|
-| 1 | **trainset** (3c) | run the platform at home with one command | [designed](design/trainset.md) |
-| 2 | **something real on it** | one function of our own that is useful every day; it shows what is missing | none |
-| 3 | **signalbox and `yard`** (4) | deploy a function with one command, without editing files | [design](design/signalbox.md) reviewed, [API conventions](architecture/api.md) and [containers](design/functions.md#what-a-container-function-says) outlined |
-| 4 | **logbook** (4b) | see what a function wrote | which store |
-| 5 | **gatehouse** (5) | reach a function from the internet over TLS | [designed](design/gatehouse.md) |
-| 6 | **containers** (2b) | run any web application, not only WebAssembly | the container engine and its security |
-| 7 | **people** (the rest of 3) | sign in with a name instead of a key | Dex, measured on a small machine |
-| | **version 1** | | |
-| 8 | **yardmaster** (6), then siding, depot, lockers and ledger | | |
+trainset, then **something real on it**, signalbox with `yard`, logbook, gatehouse, containers, and people who sign in: that is
+version 1. yardmaster and the later stages follow. The [long-term plan](plan.md) has the steps of each, what depends on what, and
+what has to be decided when.
 
-Each design is written while the stage before it is being finished, not earlier, so that it can use what was learnt.
-
-**What changes, and why:**
+**What changed then, and why:**
 
 - **Containers move behind gatehouse.** They were to come first, as a second runtime tests the runtime interface. But
   signalbox only passes on a function's description and never sees that interface. Outlining containers before
@@ -55,9 +45,6 @@ Each design is written while the stage before it is being finished, not earlier,
 - **People move behind gatehouse.** Signing in happens in a browser, over TLS, at a fixed address, which gatehouse
   brings. Until then, accounts with keys do the same for `yard`. Nobody but the owner uses the platform before that.
 - **signalbox moves up** as a result. It is what makes this a cloud and not four programs.
-
-**Overdue:** a test on a Raspberry Pi, planned for stage 2a. trainset's tests on ARM cover part of it. Replaying dead
-letters is worth doing as soon as step 2 loses an event.
 
 ## Version 1
 
@@ -207,7 +194,6 @@ Each is useful on its own, and the order may change.
   each component in its own way, and be written twice.
 - trainset installs it with the rest, so a new platform has it from the first start.
 - An operator does not see inside a tenant without being in one of its groups, as in stationmaster.
-- **To design:** the framework, how the browser keeps its sign-in safe, and which view to build first.
 
 ### Later stages
 
@@ -218,18 +204,15 @@ Each is useful on its own, and the order may change.
 | 9. **lockers**, NoSQL | a user creates a key-value table that only permitted callers can use | an API with tenants, permissions and expiry around an embedded store |
 | 10. **ledger**, SQL | a user creates a database on demand and connects to it | creates, isolates and backs up SQLite or PostgreSQL databases |
 
-For lockers and ledger, the work is the service around an existing database engine, not a new
-engine.
+They are built in the order lockers, depot, siding, ledger, after functions can prove who they are to the platform
+([why](plan.md#changes-to-the-order)). For lockers and ledger, the work is the service around an existing database engine, not a new
+engine. First thoughts on each are in the [plan](plan.md#briefs).
 
 ## Not yet scheduled
 
-| Work | Note |
+| Work | Thoughts |
 |---|---|
-| Language packages in roundhouse | the third runtime, built on containers ([ADR 4](adr/0004-pluggable-runtimes.md)); microVMs may follow |
-| Dead-letter replay in pointsman | send events again after a fault is fixed |
-| Private networks (VPC) | separate tenants, with rules for what may reach what |
-| Several machines | functions keep running when one is lost; needs a scheduler in signalbox |
-| Placing tenants | a tenant gets its own pointsman, or tenants are spread over several ([ADR 11](adr/0011-shared-pointsman.md)) |
-| Kubernetes | another place to run |
-| **timetable** | sends events on a schedule |
-| **coupler** | turns database outbox rows into events |
+| Replaying dead letters, **timetable**, **coupler**, alarms | [events](plan.md#replaying-dead-letters) |
+| Functions that call the platform; secrets | [identity](plan.md#m9-it-remembers), [secrets](plan.md#secrets) |
+| Language packages in roundhouse | [the third runtime](plan.md#language-packages) |
+| Private networks, several machines, placing tenants, Kubernetes | [growing](plan.md#private-networks) |

@@ -269,7 +269,7 @@ first. trainset calls the command `docker`, so it needs no library for that.
 4. **Backup, restore and update.**
 5. **`open`** with TLS, and what this needs in goodshed's documents.
 
-After step 3 the platform is used for something real, before more is built.
+After step 4 the platform is used for something real, before more is built.
 
 ## Decided on 2026-12-28
 

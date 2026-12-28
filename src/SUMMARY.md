@@ -10,6 +10,7 @@
     - [Observability](architecture/observability.md)
     - [Tenancy](architecture/tenancy.md)
 - [Roadmap](roadmap.md)
+    - [Long-term plan](plan.md)
 
 # Components
 
