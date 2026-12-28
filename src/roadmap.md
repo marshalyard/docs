@@ -15,10 +15,10 @@ Technical details below are the intended direction. Each stage's design may chan
 | 2b | **roundhouse** | functions in containers | outlined in the same design; see the [order](#order-from-here) |
 | 3 | **stationmaster** | identity and permissions | decides for pointsman, roundhouse and goodshed; people cannot sign in yet |
 | 3b | **goodshed** | registry for the code of functions | built; roundhouse runs functions from it |
-| 3c | **trainset** | the whole platform on one machine, with one command | design proposed; next to build |
+| 3c | **trainset** | the whole platform on one machine, with one command | being built |
 | 4 | **signalbox** and the `yard` CLI | control plane | designed, not built |
 | 4b | **logbook** | logs of functions and components | not designed |
-| 5 | **gatehouse** | API gateway | not designed |
+| 5 | **gatehouse** | API gateway | designed, not built |
 | | | **version 1: a small, working cloud** | |
 | 6 | **yardmaster** | control panel in the browser, for operators and tenants | not designed |
 | 7 | **siding** | queue | not designed |
@@ -34,11 +34,11 @@ are, as other documents use them.
 
 | | Build | What one can do then | Design first |
 |---|---|---|---|
-| 1 | **trainset** (3c) | run the platform at home with one command | [proposed](design/trainset.md) |
+| 1 | **trainset** (3c) | run the platform at home with one command | [designed](design/trainset.md) |
 | 2 | **something real on it** | one function of our own that is useful every day; it shows what is missing | none |
 | 3 | **signalbox and `yard`** (4) | deploy a function with one command, without editing files | [design](design/signalbox.md) reviewed, [API conventions](architecture/api.md) and [containers](design/functions.md#what-a-container-function-says) outlined |
 | 4 | **logbook** (4b) | see what a function wrote | which store |
-| 5 | **gatehouse** (5) | reach a function from the internet over TLS | routes and certificates |
+| 5 | **gatehouse** (5) | reach a function from the internet over TLS | [designed](design/gatehouse.md) |
 | 6 | **containers** (2b) | run any web application, not only WebAssembly | the container engine and its security |
 | 7 | **people** (the rest of 3) | sign in with a name instead of a key | Dex, measured on a small machine |
 | | **version 1** | | |
@@ -180,10 +180,10 @@ versioning are written down too. Every resource belongs to a
 ### Stage 5: gatehouse, API gateway
 
 - **Done when:** a function has a public address over TLS, protected by stationmaster.
-- **gatehouse:** a normal HTTP API from outside. It matches routes, checks identity, adds the event
-  headers and calls roundhouse directly. TLS with rustls.
-- **To design:** automatic certificates, rate limits, and routes that answer later through
-  pointsman.
+- **How:** a normal HTTP API from outside. gatehouse matches routes, checks identity, adds the event headers and calls
+  roundhouse directly. It is ours, and Caddy ends TLS in front of it ([ADR 14](adr/0014-own-gateway-behind-caddy.md)).
+- Limits for each client, route and tenant. Routes that answer later go through pointsman.
+- **More:** [gatehouse design](design/gatehouse.md).
 
 ## After version 1
 

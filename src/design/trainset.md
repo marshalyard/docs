@@ -1,6 +1,6 @@
 # trainset
 
-Status: **proposed, not built**. Every number is a starting guess.
+Status: **being built**. Every number is a starting guess.
 
 ## Purpose
 
@@ -157,7 +157,8 @@ Every port is bound to `127.0.0.1` at first. That matters more than usual, becau
 [pass by the `ufw` firewall](https://docs.docker.com/engine/network/packet-filtering-firewalls/).
 
 `open` starts a proxy, [Caddy](https://caddyserver.com), which adds TLS on ports of its own: 443 for pointsman and 8443 for
-goodshed. The components stay bound to this machine. gatehouse takes this over in stage 5.
+goodshed. The components stay bound to this machine. In stage 5, gatehouse
+comes [behind the same proxy](gatehouse.md#tls).
 
 | `tls` | For | What it needs |
 |---|---|---|

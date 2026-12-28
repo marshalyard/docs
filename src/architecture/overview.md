@@ -45,7 +45,7 @@ production ready before it has been tested as such.
 | signalbox | the control plane: keep what is running equal to what was declared | 4 |
 | `yard` | the CLI: signalbox from a terminal | 4 |
 | logbook | logs: what functions and components wrote, for those who may read it | 4b |
-| gatehouse | the API gateway: public HTTP entry and TLS | 5 |
+| gatehouse | the API gateway: public HTTP entry | 5 |
 | trainset | set up the whole set with one command | 3c |
 | yardmaster | the control panel: signalbox in a browser, for users and operators | 6 |
 | siding | the queue: hold messages until a consumer takes them | 7 |

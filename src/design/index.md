@@ -10,8 +10,9 @@ components lives here, as `design/<topic>.md`, and is written before the code.
 | Functions: roundhouse and how events reach it (partly built) | [functions](functions.md) |
 | stationmaster: identity and permissions (partly built) | [stationmaster](stationmaster.md) |
 | goodshed: the registry for function code (partly built) | [goodshed](goodshed.md) |
-| trainset: the platform on one machine (proposed) | [trainset](trainset.md) |
+| trainset: the platform on one machine (being built) | [trainset](trainset.md) |
 | signalbox: the control plane (decided, not built) | [signalbox](signalbox.md) |
+| gatehouse: the API gateway (decided, not built) | [gatehouse](gatehouse.md) |
 | Resource names and the permissions model (proposed) | in [stationmaster](stationmaster.md) |
 | API conventions and versioning | [API conventions](../architecture/api.md) |
 | Contributor toolkit for AI coding tools (first stage built) | [toolkit](toolkit.md) |

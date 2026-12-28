@@ -29,6 +29,7 @@
     - [goodshed](design/goodshed.md)
     - [trainset](design/trainset.md)
     - [signalbox](design/signalbox.md)
+    - [gatehouse](design/gatehouse.md)
     - [Contributor toolkit](design/toolkit.md)
 
 # Decision records
@@ -47,4 +48,5 @@
     - [11. A shared pointsman](adr/0011-shared-pointsman.md)
     - [12. Our own registry](adr/0012-own-registry.md)
     - [13. trainset uses Docker Compose](adr/0013-trainset-uses-compose.md)
+    - [14. Our own gateway, behind an existing TLS server](adr/0014-own-gateway-behind-caddy.md)
     - [Template](adr/template.md)

@@ -53,7 +53,7 @@ POST /orders/42?notify=yes          as the client sent it
 Authorization: Bearer ...           as the client sent it
 ce-specversion: 1.0                 added by gatehouse
 ce-id: 7f3a...
-ce-source: /gatehouse/shop-api
+ce-source: /gatehouse/shop/orders   the tenant and the route
 ce-type: http.request
 
 {"total": 5}                        as the client sent it
@@ -70,14 +70,14 @@ existing web application needs no adapter.
 
 - **Normal requests are not stored or retried.** pointsman cannot serve them: it answers `202` once
   an event is stored, and discards what the function returns.
-- **Forged events.** gatehouse removes any `ce-*` headers that a client sends. How a route accepts
-  real CloudEvents from outside is part of gatehouse's design.
+- **Forged events.** gatehouse removes any `ce-*` headers that a client sends. Real events from outside go
+  to pointsman, from someone with an account.
 - **`GET` and other requests without a body.** The [CloudEvents HTTP
   binding](https://github.com/cloudevents/spec/blob/v1.0.2/cloudevents/bindings/http-protocol-binding.md) covers
   methods that support a body, so these carry the same headers but may not count as CloudEvents under the standard.
 - **Answer-later routes** lose the method, path, query and other headers in pointsman, which keeps
-  only the event's attributes, `content-type` and trace headers. How gatehouse carries them is part
-  of its design.
+  only the event's attributes, `content-type` and trace headers.
+  [gatehouse](gatehouse.md#requests-that-are-answered-later) makes attributes of what matters.
 
 Considered and rejected: wrapping the request in an event body, which needs a format for requests
 and responses and an adapter for existing applications; and a request and reply mode in pointsman,
