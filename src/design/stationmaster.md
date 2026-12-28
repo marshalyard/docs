@@ -147,9 +147,13 @@ the ones that change what is declared.
 | Action | Checked by |
 |---|---|
 | `pointsman:SendEvent` | pointsman |
-| `pointsman:PutSubscription`, `DeleteSubscription`, `ReadSubscription` | signalbox |
+| `pointsman:PutSubscription`, `DeleteSubscription`, `ReadSubscription`; the same for `Destination` | signalbox |
 | `roundhouse:CallFunction` | roundhouse |
 | `roundhouse:PutFunction`, `DeleteFunction`, `ReadFunction` | signalbox |
+| `goodshed:PullImage`, `PushImage`, `DeleteImage` | goodshed |
+| `gatehouse:CallRoute` | gatehouse |
+| `gatehouse:PutRoute`, `DeleteRoute`, `ReadRoute`, and `OpenRoute` to make one public; `PutHost`, `DeleteHost`, `ReadHost` | signalbox |
+| `signalbox:PutQuota`, `DeleteQuota`, `ReadQuota`, `ReadUsage`, `ReadChanges`, `ReadComponent`, `AcceptComponent`, `OpenOutside` | signalbox |
 | `stationmaster:Put…`, `Delete…` and `Read…` for each kind above | stationmaster |
 | `stationmaster:AssumeRole` | stationmaster |
 | `stationmaster:PassRole` | signalbox |

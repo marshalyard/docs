@@ -2,6 +2,35 @@
 
 What changed in stationmaster and why, newest first.
 
+## 2026-12-28: Ready for signalbox and gatehouse
+
+Both check permissions with their own copy of the policies, like every component. stationmaster now knows them, so
+that they can be built.
+
+- **They can connect, and tokens can be meant for them.** gatehouse also signs for its routes, as pointsman does for
+  its destinations.
+- **signalbox receives the policies about what others run.** A component got only those that name its own actions.
+  signalbox decides who may change functions, subscriptions and routes, whose actions belong to roundhouse, pointsman
+  and gatehouse. It would have received none of these policies and refused everyone.
+- **Policies can name the [new actions](../design/stationmaster.md#policies),** such as `gatehouse:PutRoute` and
+  `signalbox:PutQuota`.
+- **Making something public takes an administrator.** In a new tenant, `developer` can make routes and call them, but
+  `gatehouse:OpenRoute` is only in `admin`. Webhooks to addresses outside the platform need `signalbox:OpenOutside`,
+  which only operators have.
+- **The name of a new tenant cannot start or end with `-`,** as it could have no repository in goodshed.
+- **A `401` says how to sign in,** with `WWW-Authenticate`, as HTTP requires.
+
+**Tenants that are there already keep their policies.** `admin` covers all new actions at once, as it covers everything
+in its tenant, and `viewer` covers reading them. Add these to `developer` where that is wanted: `signalbox:Read*`,
+`gatehouse:CallRoute`, `gatehouse:PutRoute`, `gatehouse:ReadRoute` and `gatehouse:DeleteRoute`. Policies of your own
+with a `*`, such as `pointsman:*`, cover new actions too.
+
+**A tenant that is called `-shop` or `shop-` goes on as before.** Its policies can change and its file can be applied
+again. Names cannot be changed, so to use goodshed, make a new tenant.
+
+roundhouse, pointsman and goodshed need no update.
+[Pull request](https://github.com/marshalyard/stationmaster/pull/4)
+
 ## 2026-12-28: goodshed's actions, and tokens for other tools
 
 stationmaster is ready for [goodshed](../design/goodshed.md#who-may-do-what).

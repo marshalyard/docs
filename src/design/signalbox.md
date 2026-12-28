@@ -300,9 +300,12 @@ Found by reading them. Without the parts in bold, the goals above are not met.
 
 **stationmaster**
 
+[All of this is built.](../changes/stationmaster.md)
+
 - signalbox as a component that connects, and that tokens can be meant for.
 - **Which policies signalbox receives.** A component gets the policies that name its own actions. signalbox checks
-  actions of roundhouse and pointsman, and would receive none of them, and refuse everyone.
+  actions of roundhouse and pointsman, and would receive none of them, and refuse everyone. So it also gets those about
+  roundhouse, pointsman, gatehouse and `stationmaster:PassRole`.
 - The new actions.
 
 **pointsman**

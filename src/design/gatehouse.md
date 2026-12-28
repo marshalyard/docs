@@ -308,8 +308,8 @@ existing server that ends TLS.
 
 | | |
 |---|---|
-| **roundhouse** | (built) a header `Roundhouse-Refused: <reason>` on answers that are its own, and the same header removed from what a function says. Without it, a wrong token between gatehouse and roundhouse looks like the application's `401` |
-| **stationmaster** | gatehouse as a component that signs for a `route`; the actions `gatehouse:CallRoute`, and with signalbox `PutRoute`, `OpenRoute`, `ReadRoute`, `DeleteRoute`, `PutHost`; `CallRoute` in `developer` |
+| **roundhouse** | [built](../changes/roundhouse.md): a header `Roundhouse-Refused: <reason>` on answers that are its own, and the same header removed from what a function says. Without it, a wrong token between gatehouse and roundhouse looks like the application's `401` |
+| **stationmaster** | [built](../changes/stationmaster.md): gatehouse as a component that signs for a `route`; the actions `gatehouse:CallRoute`, and with signalbox `PutRoute`, `OpenRoute`, `ReadRoute`, `DeleteRoute`, `PutHost`; `CallRoute` in `developer` |
 | **telegraph** | the client's address for each connection in `serve`; for step 4, a route may do `pointsman:SendEvent` as its delivery. The rule for calling functions is there already. For TLS of our own, `serve` has to take more than TCP |
 | **trainset** | gatehouse in the set, and Caddy's names from `/hosts` |
 | **pointsman** | for step 4, nothing |
