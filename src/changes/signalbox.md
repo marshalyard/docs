@@ -2,6 +2,12 @@
 
 What changed in signalbox and why, newest first.
 
+## 2026-12-29: An image
+
+signalbox is released like the other components, as `ghcr.io/marshalyard/signalbox`, with `yard` in the same image.
+roundhouse can now [take its functions from it](roundhouse.md). trainset does not install it yet.
+[Pull request](https://github.com/marshalyard/signalbox/pull/2)
+
 ## 2026-12-28: Functions, as they are declared
 
 The first step of the [design](../design/signalbox.md): `yard apply`, `get` and `delete` for functions, permissions
