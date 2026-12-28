@@ -2,6 +2,16 @@
 
 What changed in roundhouse and why, newest first.
 
+## 2026-12-28: Functions from signalbox
+
+With a `signalbox:` section in its file, roundhouse takes its functions from [signalbox](../design/signalbox.md), and
+`yard apply` is enough to make one run. Code is fetched beside the connection, so a slow registry holds up only what is
+in it. roundhouse checks each function itself as well: code only from a registry, and only the variables of its own
+tenant.
+
+With signalbox, a change of roundhouse's file needs a restart. trainset does not set any of this up yet.
+[Pull request](https://github.com/marshalyard/roundhouse/pull/14)
+
 ## 2026-12-28: A reload loads only what changed
 
 Every reload used to make a new engine and load all functions. Now the engine stays, and only functions that differ

@@ -180,7 +180,8 @@ each server can be down or restored without the other.
 
 With this section, destinations, routes, functions or tenants in the file are an error: a component takes
 them from its file or from signalbox, never both. Settings about the process itself, such as the
-address, storage and registries, always stay in the file.
+address, storage and registries, always stay in the file. For now a change of roundhouse's file needs a restart
+with this section.
 
 ## Status
 
