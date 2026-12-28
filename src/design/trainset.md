@@ -226,7 +226,11 @@ short stop. On file systems that can share blocks, such as Btrfs, the copy takes
 - It is on the same disk. trainset says so, and copying it elsewhere is left to tools such as restic.
 - The backup before an update leaves out goodshed's files, which can be large and are never changed, only added and
   deleted. A restore from it needs those on the disk.
-- **Restoring** also tells the components to follow the older policies, with `stationmaster restored` and `accept`.
+- **A restore replaces nothing.** It puts data only where there is none.
+- **All components go back together,** so none has seen a newer state than stationmaster, and `stationmaster restored`
+  and `accept` are not needed. The end-to-end test proves it: a permission changed after the backup is taken back in a
+  component that keeps its own copy, and it hears of later changes.
+- **The newest 5 backups are kept,** or as many as `backup.keep` says.
 - **Events can arrive twice after a restore:** those delivered since the backup are in it as not yet delivered.
 
 ## When things fail
@@ -281,7 +285,7 @@ first. trainset calls the command `docker`, so it needs no library for that.
 2. **`up` and `plan`** on a machine that has Docker, reachable only from itself. The end-to-end test. Done.
 3. **`install.sh`**, installing Docker, `status`, `down`, `remove` and `token`. This meets the goal of stage 3c, together
    with [a page that leads to the first function](../first-function.md). Done, but `status` says nothing about sleeping yet.
-4. **Backup, restore and update.**
+4. **Backup, restore and update.** Backup and restore are done.
 5. **`open`** with TLS, and what this needs in goodshed's documents.
 
 After step 4 the platform is used for something real, before more is built.

@@ -2,6 +2,14 @@
 
 What changed in trainset and why, newest first.
 
+## 2026-12-28: Backup and restore
+
+`trainset backup` stops the components for a moment and copies what they store into one file. `trainset restore <file>`
+brings it back where there is no data yet, such as on a new machine. The newest 5 backups are kept.
+
+The file holds private keys, is not encrypted and is on the same disk, so copy it somewhere safe.
+[Pull request](https://github.com/marshalyard/trainset/pull/3)
+
 ## 2026-12-28: Newer components
 
 trainset now installs stationmaster 0.4.0, goodshed 0.6.1, roundhouse 0.11.0 and pointsman 0.7.0.
