@@ -143,7 +143,9 @@ This is built, and works between stationmaster and the components:
   reason such as "still receiving events" passes by itself.
 - **Saved first.** The component writes an accepted item to its own disk before reporting it. After
   a restart it starts from that copy, without waiting for signalbox.
-- **Reports** are always complete: how far the component is, what it refuses and why. A lost one is
+- **Working on it.** An item that takes long, such as one whose code is fetched, holds up no other. The component says
+  so with a reason, and tries it again as soon as the work is done.
+- **Reports** are always complete: how far the component is, what it refuses or still works on, and why. A lost one is
   made good by the next, 15 s later at most.
 - **Checked.** With its reports the component sends a digest of the items it holds. If that does
   not match, signalbox sends the full list. This is the loop that corrects drift.
@@ -289,12 +291,12 @@ Found by reading them. Without the parts in bold, the goals above are not met.
 
 **telegraph**
 
-- **An answer besides "applied" and "refused": "working on it".** Items are applied one after the other, and nothing
-  else is sent meanwhile. Fetching code can take minutes, so one tenant's slow registry would hold up everyone, and
-  after 45 s the component would seem lost.
-- Trying again at once when the work is done, not only every 30 s.
-- Telling the server that a report has arrived. Today it can only look from time to time.
-- Fields for health, version and usage in reports.
+- **An answer besides "applied" and "refused": "working on it".** [Built](../changes/telegraph.md). Items are applied
+  one after the other, and nothing else is sent meanwhile. Fetching code can take minutes, so one tenant's slow registry
+  would hold up everyone, and after 45 s the component would seem lost.
+- Trying again at once when the work is done, not only every 30 s. Built.
+- Telling the server that a report has arrived. Built.
+- Fields for health, version and usage in reports. These come with [step 5](#delivery-order), which shows them.
 
 **stationmaster**
 

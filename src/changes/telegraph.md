@@ -2,6 +2,29 @@
 
 What changed in telegraph and why, newest first.
 
+## 2026-12-28: An item may take long
+
+[signalbox](../design/signalbox.md#what-the-components-need) will tell roundhouse which functions to run, and
+fetching the code of one can take minutes. The connection dealt with one item after the other, so a slow registry would
+have held up every tenant, and after 45 seconds roundhouse would have been taken for lost.
+
+- **A component can answer "working on it",** with a reason such as "fetching its code". It goes on with the other
+  items, and what was there before keeps running, also after a restart.
+- **When the work ends, the item is tried again at once,** not at the next try up to 30 seconds later.
+- **The server sees what is worked on,** and is told when a report arrives, so it can act on it without looking again
+  and again.
+- **Work that nobody wants any more can end:** the component is told when an item is replaced or removed meanwhile.
+
+**Old and new versions understand each other.** Reports have one new field, which older servers ignore. Such a server
+would show an item as applied while it is still worked on. The only server today is stationmaster, whose policies
+never take long.
+
+**Names cannot start or end with `-` any more,** as goodshed can have no repository called `-shop`.
+[stationmaster](stationmaster.md) refuses new tenants with such a name. roundhouse and pointsman only warn when they
+find one in their config file, for a tenant or a function, because it may be in use: a component must not stop working
+because it was updated. A later version will refuse it there too.
+[Pull request](https://github.com/marshalyard/telegraph/pull/10)
+
 ## 2026-12-28: Signing in for an hour, and functions that have their own code
 
 Two rules that [goodshed](../design/goodshed.md#who-may-do-what) needs, so that `docker login` works with
