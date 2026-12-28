@@ -14,10 +14,11 @@ Technical details below are the intended direction. Each stage's design may chan
 | 2a | **roundhouse** | functions in WebAssembly | built, not tested on a Raspberry Pi |
 | 2b | **roundhouse** | functions in containers | outlined in the same design; follows stage 3b |
 | 3 | **stationmaster** | identity and permissions | decides for pointsman and roundhouse; people cannot sign in yet |
-| 3b | **goodshed** | registry for the code of functions | being built: push, pull and delete work, with one password for everyone |
+| 3b | **goodshed** | registry for the code of functions | being built: push, pull, delete, permissions and limits work; roundhouse does not fetch from it yet |
+| 3c | **trainset** | the whole platform on one machine, with one command | not designed; follows stage 3b |
 | 4 | **signalbox** and the `yard` CLI | control plane | design proposed |
 | 4b | **logbook** | logs of functions and components | not designed |
-| 5 | **gatehouse** and **trainset** | API gateway; one-command setup | not designed |
+| 5 | **gatehouse** | API gateway | not designed |
 | | | **version 1: a small, working cloud** | |
 | 6 | **yardmaster** | control panel in the browser, for operators and tenants | not designed |
 | 7 | **siding** | queue | not designed |
@@ -90,9 +91,35 @@ versioning are still to write. Every resource belongs to a
   uploads can continue after an interruption. The standard's own tests run in CI.
 - Each tenant has a limit on space, and stationmaster decides who may push and pull.
 - roundhouse keeps what it has fetched, so functions start while goodshed is down.
-- **Built:** reading, pushing, deleting, and cleaning up what nothing uses. **Next:** permissions and limits.
+- **Built:** reading, pushing, deleting, cleaning up what nothing uses, permissions, and limits on space. **Next:**
+  roundhouse fetches functions from it.
 - `docker login` takes a signed token that is valid for an hour. Tenants never share files.
 - **More:** [goodshed design](design/goodshed.md) and [ADR 12](adr/0012-own-registry.md).
+
+### Stage 3c: trainset, the platform on one machine
+
+- **Done when:** one command on a fresh Linux machine, such as an old laptop, a Raspberry Pi or a rented server,
+  ends with a running platform: a pushed function answers an event, and it still does after a restart of the
+  machine.
+- **Why now:** four components work together already, and connecting them by hand takes many steps: a config each,
+  keys, and telling stationmaster about every component. Each later component is then added to a setup that works,
+  and is tested as part of it.
+- **One file** says what this installation is like: which components, their addresses, folders and limits, and the
+  first operator. Without the file, defaults that work are used. Any setting of a component can be set there
+  too, so nothing is out of reach.
+- **The same command again** changes only what is different. So it also updates to a newer tested set, and repairs.
+- **Before it changes something, it can show what.** Another command removes the platform, and asks before it deletes
+  data.
+- **Safe from the start:** keys are made on the machine, everything it downloads is checked, and only this machine can
+  reach the platform until someone opens it.
+- It pins a [set of versions tested together](adr/0006-versions-and-releases.md), and holds the end-to-end tests.
+- **To design:**
+  - Containers or plain programs under systemd. Containers also work on other systems, and the images are there.
+    Plain programs need nothing installed first, and use less memory.
+  - Reaching it from other machines before gatehouse exists: `docker push` needs TLS there.
+  - Backup and restore of all components together, at least before each update.
+  - A machine that sleeps or changes its address, as laptops do.
+- signalbox, gatehouse, logbook and yardmaster join it when they are built.
 
 ### Stage 4: signalbox, control plane
 
@@ -121,14 +148,11 @@ versioning are still to write. Every resource belongs to a
 - **To design:** which store (VictoriaLogs and Loki are the first to compare, also on ARM), and how to
   search. Alarms come later, as events that a function can receive.
 
-### Stage 5: gatehouse and trainset
+### Stage 5: gatehouse, API gateway
 
-- **Done when:** a function has a public address over TLS, protected by stationmaster, and the
-  whole set installs with one command.
+- **Done when:** a function has a public address over TLS, protected by stationmaster.
 - **gatehouse:** a normal HTTP API from outside. It matches routes, checks identity, adds the event
   headers and calls roundhouse directly. TLS with rustls.
-- **trainset:** a pinned set of versions tested together, one-command setup and the end-to-end
-  tests ([ADR 6](adr/0006-versions-and-releases.md)).
 - **To design:** automatic certificates, rate limits, and routes that answer later through
   pointsman.
 
@@ -150,6 +174,9 @@ Each is useful on its own, and the order may change.
 | What happened | its logs, traces, dead letters and changes | the health of each component and machine, and the installation's changes |
 | Usage | its own | all tenants, side by side |
 
+- **After version 1,** because it shows what signalbox, logbook and gatehouse know. Built earlier, it would have to ask
+  each component in its own way, and be written twice.
+- trainset installs it with the rest, so a new platform has it from the first start.
 - An operator does not see inside a tenant without being in one of its groups, as in stationmaster.
 - **To design:** the framework, how the browser keeps its sign-in safe, and which view to build first.
 

@@ -46,7 +46,7 @@ production ready before it has been tested as such.
 | `yard` | the CLI: signalbox from a terminal | 4 |
 | logbook | logs: what functions and components wrote, for those who may read it | 4b |
 | gatehouse | the API gateway: public HTTP entry and TLS | 5 |
-| trainset | set up the whole set with one command | 5 |
+| trainset | set up the whole set with one command | 3c |
 | yardmaster | the control panel: signalbox in a browser, for users and operators | 6 |
 | siding | the queue: hold messages until a consumer takes them | 7 |
 | depot | object storage: store objects, compatible with S3 | 8 |
