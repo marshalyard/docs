@@ -2,6 +2,15 @@
 
 What changed in roundhouse and why, newest first.
 
+## 2026-12-28: Starting without a function
+
+`functions: {}` is now accepted, so roundhouse can start before there is anything to run, as
+[trainset](../design/trainset.md) needs for a new platform. Functions come with a later reload.
+
+Leaving `functions` out is still an error. Otherwise a file emptied by accident would remove every function at the
+next reload.
+[Pull request](https://github.com/marshalyard/roundhouse/pull/11)
+
 ## 2026-12-28: Code from a registry
 
 `component` can now name code in [goodshed](../design/goodshed.md#roundhouse-fetches-code), or in another

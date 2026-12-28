@@ -2,6 +2,16 @@
 
 What changed in pointsman and why, newest first.
 
+## 2026-12-28: Starting without a destination
+
+`destinations: {}` with `routes: []` is now accepted, so pointsman can start before there is anything to deliver to,
+as [trainset](../design/trainset.md) needs for a new platform. Until there is a route, events get `422`, as events without a
+matching route always did.
+
+Leaving either out is still an error, so that a file emptied by accident changes nothing. Without destinations, old
+events no longer stay on disk.
+[Pull request](https://github.com/marshalyard/pointsman/pull/26)
+
 ## 2026-12-27: Tenants
 
 Several tenants can share one pointsman, as [ADR 11](../adr/0011-shared-pointsman.md) decided. Each has its own
