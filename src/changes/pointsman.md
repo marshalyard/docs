@@ -2,6 +2,11 @@
 
 What changed in pointsman and why, newest first.
 
+## 2026-12-28: A retry never comes early
+
+A retry could come up to 1 ms sooner than its wait, or than the `Retry-After` of the receiver, said. The due time is now
+rounded up. [Pull request](https://github.com/marshalyard/pointsman/pull/28)
+
 ## 2026-12-28: No more destinations than there is room for
 
 An operating system limits how many files a program may have open, and connections count too. If pointsman runs out, it
