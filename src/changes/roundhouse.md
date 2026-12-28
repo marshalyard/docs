@@ -2,6 +2,15 @@
 
 What changed in roundhouse and why, newest first.
 
+## 2026-12-28: roundhouse's own answers are marked
+
+An answer that is not the function's now has the header `Roundhouse-Refused`, with the reason in a word, such as
+`not-found`, `busy` or `crashed`. [gatehouse](../design/gatehouse.md) needs it: a `404` that a function gives is for the
+client, and one of roundhouse means that the route is wrong. A function cannot send this header itself.
+
+Statuses stay as they were, so nothing changes for pointsman or other callers.
+[Pull request](https://github.com/marshalyard/roundhouse/pull/12)
+
 ## 2026-12-28: Starting without a function
 
 `functions: {}` is now accepted, so roundhouse can start before there is anything to run, as

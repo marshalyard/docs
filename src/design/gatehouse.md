@@ -284,8 +284,8 @@ builds have to be tried, above all pointsman's for musl.
 **A request is never sent twice** once any of it may have arrived, not even a `GET`: the function decides what is
 safe to repeat, not we.
 
-The last rows need something that is missing. A `404` can come from a function or from roundhouse, and
-gatehouse cannot tell which. So roundhouse has to [mark its own answers](#what-the-components-need).
+A `404` can come from a function or from roundhouse. gatehouse can tell which, as roundhouse
+[marks its own answers](#what-the-components-need).
 
 ## Health, metrics, traces and usage
 
@@ -308,7 +308,7 @@ existing server that ends TLS.
 
 | | |
 |---|---|
-| **roundhouse** | a header `Roundhouse-Refused: <reason>` on answers that are its own, and the same header removed from what a function says. Without it, a wrong token between gatehouse and roundhouse looks like the application's `401` |
+| **roundhouse** | (built) a header `Roundhouse-Refused: <reason>` on answers that are its own, and the same header removed from what a function says. Without it, a wrong token between gatehouse and roundhouse looks like the application's `401` |
 | **stationmaster** | gatehouse as a component that signs for a `route`; the actions `gatehouse:CallRoute`, and with signalbox `PutRoute`, `OpenRoute`, `ReadRoute`, `DeleteRoute`, `PutHost`; `CallRoute` in `developer` |
 | **telegraph** | the client's address for each connection in `serve`; for step 4, a route may do `pointsman:SendEvent` as its delivery. The rule for calling functions is there already. For TLS of our own, `serve` has to take more than TCP |
 | **trainset** | gatehouse in the set, and Caddy's names from `/hosts` |
