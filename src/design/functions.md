@@ -209,7 +209,7 @@ What follows is for WebAssembly, the first runtime.
 ### What a container function says
 
 An outline, so that a function's description does not have to change when containers are built. What runs them, and
-how that is kept safe, is [stage 2b's own design](../roadmap.md#stage-2b-roundhouse-functions-in-containers).
+how that is kept safe, is [stage 2b's own design](containers.md).
 
 ```yaml
 kind: Function

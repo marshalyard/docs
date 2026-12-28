@@ -26,6 +26,7 @@
 
 - [Designs](design/index.md)
     - [Functions](design/functions.md)
+    - [Functions in containers](design/containers.md)
     - [stationmaster](design/stationmaster.md)
     - [goodshed](design/goodshed.md)
     - [trainset](design/trainset.md)
@@ -50,4 +51,5 @@
     - [12. Our own registry](adr/0012-own-registry.md)
     - [13. trainset uses Docker Compose](adr/0013-trainset-uses-compose.md)
     - [14. Our own gateway, behind an existing TLS server](adr/0014-own-gateway-behind-caddy.md)
+    - [16. A small helper holds the container engine](adr/0016-turntable-holds-the-engine.md)
     - [Template](adr/template.md)

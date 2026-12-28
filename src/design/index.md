@@ -8,6 +8,7 @@ components lives here, as `design/<topic>.md`, and is written before the code.
 |---|---|
 | pointsman | [pointsman design](../components/pointsman/design.md) |
 | Functions: roundhouse and how events reach it (partly built) | [functions](functions.md) |
+| Functions in containers (decided, not built) | [containers](containers.md) |
 | stationmaster: identity and permissions (partly built) | [stationmaster](stationmaster.md) |
 | goodshed: the registry for function code (partly built) | [goodshed](goodshed.md) |
 | trainset: the platform on one machine (being built) | [trainset](trainset.md) |
