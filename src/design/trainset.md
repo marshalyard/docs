@@ -24,16 +24,26 @@ if its owner agrees.
 ```
 $ curl -fsSL https://github.com/marshalyard/trainset/releases/latest/download/install.sh | sh
 trainset 0.1.0 for x86_64, checksum ok
-Docker is missing. Install it with `pacman -S docker docker-compose` and start it with the machine? [y/N] y
+Docker is missing. These commands install it and start it with the machine:
+
+  pacman -S --needed --noconfirm docker docker-compose
+  systemctl enable --now docker.service
+
+Run them? [y/N] y
 
   stationmaster  0.3.0  ready
   goodshed       0.6.0  ready
-  roundhouse     0.9.0  ready, no functions yet
-  pointsman      0.6.0  ready, no routes yet
+  roundhouse     0.9.0  ready
+  pointsman      0.6.0  ready
 
 Only this machine can reach it. Your key: ~/.config/marshalyard/operator.key
 Settings: /etc/marshalyard/trainset.yaml. Next: https://marshalyard.github.io/docs/first-function.html
 ```
+
+**Docker** comes from its own packages on Debian, Ubuntu and Fedora, with the commands of
+[its documentation](https://docs.docker.com/engine/install/), as those of the systems differ in names and age. Arch has
+current ones. trainset shows all commands before it asks. Without a terminal, or as anyone but root, it only
+shows them.
 
 The script does two things: it puts the program `trainset` in place after comparing its checksum, and runs
 `trainset up`. Whoever does not want to run a script from the internet downloads the program and does the same by hand.
@@ -48,7 +58,11 @@ The script does two things: it puts the program `trainset` in place after compar
 | `trainset token --for goodshed` | a token of the owner, for `docker login` or ORAS |
 | `trainset stationmaster <arguments>` | its command line, such as `apply -f shop.yaml`, with the owner's key |
 | `trainset down` | stop everything; data stays |
-| `trainset remove` | also remove the containers and settings. Data only with `--data`, after typing the installation's name |
+| `trainset remove` | also remove the containers and generated files. Data only with `--data`, after typing the installation's name |
+
+`remove` leaves `trainset.yaml` if someone changed it, as only its owner could write it again; `--data` removes it too. Both
+leave the owner's key, which may open another installation. In the installation's folder, only what trainset
+made is deleted. If a component's data is a link to another disk, only the link is.
 
 ## One file
 
@@ -86,7 +100,7 @@ components:
   component's documentation applies as it is. trainset adds what connects the components.
 - **Merging is simple:** sections are merged, and anything else, lists included, replaces the default.
 - **What trainset must decide itself is refused** with the reason: `server.listen`, `storage.path` and
-  `stationmaster`. Each has its counterpart here, such as `folder` and `open`.
+  `stationmaster`, except for `stationmaster.max_age`. The counterparts here are `port`, `folder` and `open`.
 - **`enabled: false`** leaves a component out, and `version` picks another one than the tested, with a warning.
 - **Secrets** go in an `env_file`, and `config` names them as `${NAME}`. trainset refuses such a file if others can
   read it.
@@ -117,7 +131,7 @@ components:
 ```
 
 **Docker Compose** runs the containers ([ADR 13](../adr/0013-trainset-uses-compose.md)). The generated
-`compose.yaml` is an ordinary one, so Docker's own commands show and explain everything, and the platform does not depend
+files are JSON, which is YAML too, so writing them needs no library. `compose.yaml` is an ordinary one, so Docker's own commands show and explain everything, and the platform does not depend
 on trainset to keep running.
 
 Each container runs as user 65532, without capabilities and with a read-only file system, as the components' own
@@ -132,8 +146,9 @@ its key, and register it. All of these keys are files that telegraph makes. So t
 1. Make the key of stationmaster, of each component, and of the owner, unless they are there.
 2. Write each component's config, with stationmaster's public key in it.
 3. Add the owner as an operator, and start stationmaster.
-4. As the owner, make the tenant `default` and register the components with `stationmaster apply`. Whoever makes a tenant is its
-   first admin, so the owner can push code and send events.
+4. As the owner, make the tenant `default` and register the components, through stationmaster's API. Its command
+   `apply` would have to run in a container, whose user cannot read the owner's key. Whoever makes a tenant is its first
+   admin, so the owner can push code and send events.
 5. Start the rest, and wait until each says that it is ready and connected.
 
 Each step looks at what is there first. So after an interruption, or if someone deleted something, the same steps
@@ -144,7 +159,9 @@ and the owner could push.
 
 `up` compares the new files with those that run. If a component's file or version differs, then:
 
-1. The component's own `check` reads the new file. If it refuses, nothing is changed anywhere.
+1. The component's own `check` reads the new file. If it refuses, nothing is changed anywhere. There is one exception:
+   roundhouse's check fetches its functions from goodshed, which must run and know roundhouse by then. If one of the two
+   does not run yet, roundhouse is checked just before it starts, and the components before it have changed by then.
 2. Only that component is restarted, and `up` waits until it is ready, for up to 60 s.
 
 A restart is simpler than a reload, which some settings do not allow. pointsman stores events before it answers, and
@@ -218,7 +235,7 @@ short stop. On file systems that can share blocks, such as Btrfs, the copy takes
 |---|---|
 | No network during `up` | nothing is changed; images are fetched before anything stops |
 | `up` is interrupted | run it again |
-| A port is taken | `up` says which, and by what if it can tell; `ports` in the file chooses another |
+| A port is taken | `up` says which, and by what if it can tell; `port` of the component chooses another |
 | The disk is nearly full | `up` refuses below 2 GiB; goodshed refuses pushes at its own limit |
 | Someone edited a generated file | `plan` shows it, and `up` writes it again |
 | `trainset.yaml` is lost | the platform runs on; the last one is in every backup |
@@ -236,8 +253,6 @@ short stop. On file systems that can share blocks, such as Btrfs, the copy takes
 
 ## What the components need first
 
-- **pointsman and roundhouse must start empty.** Today they refuse a file without a destination or a function, so a
-  new platform could not start.
 - **A test with a proxy** in goodshed for large layers, which its delivery order lists already.
 
 ## How it is written
@@ -262,10 +277,10 @@ first. trainset calls the command `docker`, so it needs no library for that.
 
 ## Delivery order
 
-1. **Empty start** in pointsman and roundhouse.
-2. **`up` and `plan`** on a machine that has Docker, reachable only from itself. The end-to-end test.
-3. **`install.sh`**, installing Docker, `status`, `down` and `remove`. This meets the goal of stage 3c, together with a
-   page that leads to the first function.
+1. **Empty start** in pointsman and roundhouse. Done.
+2. **`up` and `plan`** on a machine that has Docker, reachable only from itself. The end-to-end test. Done.
+3. **`install.sh`**, installing Docker, `status`, `down`, `remove` and `token`. This meets the goal of stage 3c, together
+   with [a page that leads to the first function](../first-function.md). Done, but `status` says nothing about sleeping yet.
 4. **Backup, restore and update.**
 5. **`open`** with TLS, and what this needs in goodshed's documents.
 

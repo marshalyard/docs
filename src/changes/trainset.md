@@ -2,6 +2,24 @@
 
 What changed in trainset and why, newest first.
 
+## 2026-12-28: Installed with one command
+
+```sh
+curl -fsSL https://github.com/marshalyard/trainset/releases/latest/download/install.sh | sh
+```
+
+This works on a fresh machine, for x86_64 and ARM, and [a first function](../first-function.md) is a few commands away.
+
+- **Docker** is installed if it is missing and you say yes, on Arch, Debian, Ubuntu and Fedora. You see the commands
+  first. Nobody is added to the group `docker`.
+- **`status`** shows version, space and health of each component, **`down`** stops everything, and **`token`** signs in
+  the owner at a component.
+- **`remove`** keeps the data. With `--data` it goes too, after you type the installation's name.
+- `max_age`, how long a component may work without news from stationmaster, can be set.
+- trainset now has releases, one for each merge: one file that needs no other, and its checksum.
+- Still missing: a warning about a laptop that sleeps when its lid is closed, backups, updates, and access from other
+  machines. [Pull request](https://github.com/marshalyard/trainset/pull/2)
+
 ## 2026-12-28: One command connects everything
 
 `trainset up` sets the platform up on a Linux machine that has Docker, as the [design](../design/trainset.md) says: it
@@ -13,5 +31,4 @@ any component.
   isn't running yet, because it fetches its functions from goodshed.
 - An `up` that is cut off at any point is finished by the next one. A test cuts it off after every call of `docker`.
 - Only the machine itself can reach the platform.
-- Still missing: the installer, which also brings Docker, then backups, updates, and access from other machines.
   [Pull request](https://github.com/marshalyard/trainset/pull/1)

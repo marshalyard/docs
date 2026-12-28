@@ -1,6 +1,7 @@
 # Summary
 
 [Introduction](introduction.md)
+[A first function](first-function.md)
 
 # The platform
 
