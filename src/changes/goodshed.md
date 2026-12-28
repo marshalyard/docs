@@ -2,6 +2,24 @@
 
 What changed in goodshed and why, newest first.
 
+## 2026-12-28: Deleting, and cleaning up
+
+Tags, images and files can be deleted. Until now goodshed could only grow.
+
+- Deleting a tag leaves its image. Deleting an image takes its tags with it.
+- What another image needs cannot be deleted before that image. The standard's own tests accept this.
+- Once an hour goodshed deletes files that no image has used for 24 hours, and that nobody uploaded or asked for in
+  that time. Pushing can go on meanwhile, and so can pulling.
+- Uploads that nobody went on with for 24 hours go too, and so do files that a crash left behind.
+
+One test pushes, uses and deletes the same files while cleaning never stops, and checks that every image that was
+accepted is complete.
+
+Storage from the version before is converted at the first start. An older goodshed cannot read it afterwards.
+There are still no limits on space, and one password is for everyone, so goodshed stays on its own machine. This is
+step 3 of the [design](../design/goodshed.md#delivery-order).
+[Pull request](https://github.com/marshalyard/goodshed/pull/3)
+
 ## 2026-12-28: Pushing images
 
 `docker push` now works, and so do uploads by other tools that follow the OCI standard.

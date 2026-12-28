@@ -1,6 +1,6 @@
 # goodshed
 
-Status: **steps 1 and 2 of the [delivery order](#delivery-order) are built**, the rest is proposed. Every number
+Status: **steps 1 to 3 of the [delivery order](#delivery-order) are built**, the rest is proposed. Every number
 is a starting guess.
 
 ## Purpose
@@ -208,7 +208,8 @@ cleaning, once an hour       ->  asks both questions and unlists the file in one
   uploads it. Deleting and naming a file with the same digest wait for each other.
 - If a push takes more than 24 hours, its image is refused with `MANIFEST_BLOB_UNKNOWN`. Pushing again sends what
   is missing.
-- **Deleting a file by hand** is refused with `405` while an image uses it, or that image would break.
+- **Deleting a file by hand** is refused with `405` while an image uses it, or that image would break. The same holds
+  for an image that a list of images needs. The standard's tests accept that.
 
 **goodshed does not know what is deployed.** Someone can delete an image that a function still runs. Machines
 that have the code go on, and a new machine cannot start it. signalbox knows which digests are in use, so `yard`
@@ -229,7 +230,7 @@ can warn once it exists.
 - Space is counted while bytes arrive, not at the end. Otherwise many uploads at once could pass
   the limit together.
 - A tenant that is over its limit can still pull and delete. The space comes back 24 hours after deleting. That
-  is surprising, so the answer to a delete and the documentation say it.
+  is surprising, so the documentation says it.
 
 ## roundhouse fetches code
 
@@ -326,7 +327,7 @@ roundhouse needs a small client for fetching: two requests, for the image and fo
 1. **Pull** (built). The repository, storage, and reading images, files and tags. Tests put the content there.
 2. **Push** (built). Uploads, going on after an interruption, images, tags and referrers. From here on `docker push`
    works, with one password.
-3. **Delete.** By request, and cleaning.
+3. **Delete** (built). By request, and cleaning.
 4. **Tenants.** stationmaster's policies, `docker login` with a token, and limits.
 5. **roundhouse fetches** by digest. This meets the goal of stage 3b.
 6. **Release:** image, backup, and the documents for a proxy with TLS.
@@ -343,6 +344,4 @@ Until step 4 is done, goodshed is only for its own machine.
 
 ## Open questions
 
-1. Is `405` for deleting a file in use accepted by the standard's tests? If not, the file is taken from the
-   repository and its images break, as in other registries.
-2. How much space should a tenant have by default? 5 GiB suits WebAssembly well, and a few container images.
+1. How much space should a tenant have by default? 5 GiB suits WebAssembly well, and a few container images.
