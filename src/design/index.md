@@ -11,7 +11,7 @@ components lives here, as `design/<topic>.md`, and is written before the code.
 | stationmaster: identity and permissions (partly built) | [stationmaster](stationmaster.md) |
 | goodshed: the registry for function code (partly built) | [goodshed](goodshed.md) |
 | trainset: the platform on one machine (proposed) | [trainset](trainset.md) |
-| signalbox: the control plane (proposed) | [signalbox](signalbox.md) |
+| signalbox: the control plane (decided, not built) | [signalbox](signalbox.md) |
 | Resource names and the permissions model (proposed) | in [stationmaster](stationmaster.md) |
-| API conventions and versioning | not written yet (before stage 4) |
+| API conventions and versioning | [API conventions](../architecture/api.md) |
 | Contributor toolkit for AI coding tools (first stage built) | [toolkit](toolkit.md) |

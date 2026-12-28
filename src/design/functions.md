@@ -72,10 +72,9 @@ existing web application needs no adapter.
   an event is stored, and discards what the function returns.
 - **Forged events.** gatehouse removes any `ce-*` headers that a client sends. How a route accepts
   real CloudEvents from outside is part of gatehouse's design.
-- **`GET` and other requests without a body.** The
-  [CloudEvents HTTP binding](https://github.com/cloudevents/spec/blob/v1.0.2/cloudevents/bindings/http-protocol-binding.md)
-  covers methods that support a body, so these carry the same headers but may not count as
-  CloudEvents under the standard.
+- **`GET` and other requests without a body.** The [CloudEvents HTTP
+  binding](https://github.com/cloudevents/spec/blob/v1.0.2/cloudevents/bindings/http-protocol-binding.md) covers
+  methods that support a body, so these carry the same headers but may not count as CloudEvents under the standard.
 - **Answer-later routes** lose the method, path, query and other headers in pointsman, which keeps
   only the event's attributes, `content-type` and trace headers. How gatehouse carries them is part
   of its design.
@@ -183,7 +182,7 @@ One contract for all of them: an HTTP request comes in, and an HTTP response goe
 
 ```yaml
 functions:
-  resize:  { runtime: container, image: ghcr.io/example/resize:1 }
+  resize:  { runtime: container, component: "ghcr.io/example/resize@sha256:9c1e…" }
   report:  { runtime: package, language: python, path: /etc/roundhouse/report.zip, handler: app.handle }
 ```
 
@@ -206,6 +205,47 @@ What follows is for WebAssembly, the first runtime.
 - Each WebAssembly call gets a fresh instance. Nothing in memory survives.
 - **It may run more than once for one event.** With no state, it cannot detect that itself, so it
   should pass the event's `source` and `id` to the API it calls as an idempotency key.
+
+### What a container function says
+
+An outline, so that a function's description does not have to change when containers are built. What runs them, and
+how that is kept safe, is [stage 2b's own design](../roadmap.md#stage-2b-roundhouse-functions-in-containers).
+
+```yaml
+kind: Function
+name: shop-api
+runtime: container
+code: shop-api@sha256:9c1e…    # the image; the same field as for every runtime
+timeout: 30s
+memory: 256MiB                 # of one instance
+concurrency: 80                # calls at once, in all instances together
+env: { MODE: live }
+allow_http: ["https://api.example.com"]
+container:                     # only for this runtime
+  port: 8080
+  per_instance: 20             # calls at once in one instance; default 1
+  start_timeout: 10s
+  max_waiting: 32
+  idle_after: 5m               # then an instance is stopped
+  command: ["serve"]           # default: the image's own
+```
+
+- **Shared fields mean the same for every runtime.** What only one needs is in a section named after it. A WebAssembly
+  function with `container` is refused, as is any unknown field.
+- **`concurrency` stays the limit on calls.** For WebAssembly every call has its own instance, so nothing changes
+  there. For a container, it and `per_instance` say how many instances there can be: 80 and 20 make 4. A separate
+  limit on instances would only be able to contradict them.
+- **One call at a time is the default for `per_instance`,** as an application that cannot do more would fail in ways
+  that are hard to find.
+- **The port** is also given as the variable `PORT`, as in [Cloud
+  Run](https://cloud.google.com/run/docs/container-contract), so that many images work unchanged. An instance is ready
+  when it accepts a connection there.
+- **`allow_http` must be kept to, or refused.** If the engine cannot limit where a container connects to, a function
+  that relies on it must not run.
+- **No files last,** no volumes and no choice of a user or of privileges. An image that needs them is refused, not run
+  differently.
+- **An image for several processors** is a list of images. roundhouse refuses lists today, and has to pick its own
+  from it.
 
 ### Runtime interface
 
@@ -373,9 +413,9 @@ components, but we have not checked them with `wasi:http` 0.2. JavaScript's
 
 ## Testing
 
-- Test functions that crash, loop, sleep, use too much memory, answer too much, and call a host that
-  is not allowed, and start too slowly. Each must give the status in the table and leave roundhouse serving others. Later
-  runtimes must pass the same tests.
+- Test functions that crash, loop, sleep, use too much memory, answer too much, and call a host that is not allowed,
+  and start too slowly. Each must give the status in the table and leave roundhouse serving others. Later runtimes
+  must pass the same tests.
 - End to end with the real pointsman: delivery, retry after a crash, dead letter on `404`, and
   killing roundhouse during a call.
 - On `x86_64` and `aarch64` in CI, and on a real Raspberry Pi before release.

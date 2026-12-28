@@ -6,6 +6,7 @@
 
 - [Architecture](architecture/overview.md)
     - [Repositories, CI and releases](architecture/repositories.md)
+    - [API conventions](architecture/api.md)
     - [Observability](architecture/observability.md)
     - [Tenancy](architecture/tenancy.md)
 - [Roadmap](roadmap.md)

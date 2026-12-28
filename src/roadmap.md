@@ -16,7 +16,7 @@ Technical details below are the intended direction. Each stage's design may chan
 | 3 | **stationmaster** | identity and permissions | decides for pointsman, roundhouse and goodshed; people cannot sign in yet |
 | 3b | **goodshed** | registry for the code of functions | works, and roundhouse runs functions from it; documents for TLS and backups are missing |
 | 3c | **trainset** | the whole platform on one machine, with one command | design proposed; next to build |
-| 4 | **signalbox** and the `yard` CLI | control plane | design proposed |
+| 4 | **signalbox** and the `yard` CLI | control plane | designed, not built |
 | 4b | **logbook** | logs of functions and components | not designed |
 | 5 | **gatehouse** | API gateway | not designed |
 | | | **version 1: a small, working cloud** | |
@@ -28,15 +28,15 @@ Technical details below are the intended direction. Each stage's design may chan
 
 ## Order from here
 
-Decided on 2026-12-28. Events, functions, permissions and the registry work, each set up by hand and changed in a file. What
-is missing for version 1 is setting up, deploying, seeing and reaching them. Stage numbers stay as they are, as other
-documents use them.
+Decided on 2026-12-28. Events, functions, permissions and the registry work, each set up by hand and changed in a
+file. What is missing for version 1 is setting up, deploying, seeing and reaching them. Stage numbers stay as they
+are, as other documents use them.
 
 | | Build | What one can do then | Design first |
 |---|---|---|---|
 | 1 | **trainset** (3c) | run the platform at home with one command | [proposed](design/trainset.md) |
 | 2 | **something real on it** | one function of our own that is useful every day; it shows what is missing | none |
-| 3 | **signalbox and `yard`** (4) | deploy a function with one command, without editing files | review the [design](design/signalbox.md); write the API conventions; outline containers |
+| 3 | **signalbox and `yard`** (4) | deploy a function with one command, without editing files | [design](design/signalbox.md) reviewed, [API conventions](architecture/api.md) and [containers](design/functions.md#what-a-container-function-says) outlined |
 | 4 | **logbook** (4b) | see what a function wrote | which store |
 | 5 | **gatehouse** (5) | reach a function from the internet over TLS | routes and certificates |
 | 6 | **containers** (2b) | run any web application, not only WebAssembly | the container engine and its security |
@@ -48,15 +48,16 @@ Each design is written while the stage before it is being finished, not earlier,
 
 **What changes, and why:**
 
-- **Containers move behind gatehouse.** They were to come first, as a second runtime tests the runtime interface. But signalbox
-  only passes on a function's description and never sees that interface. Outlining containers before signalbox is built
-  is enough to get the description right. Until then, WebAssembly functions can do everything the other stages need.
-- **People move behind gatehouse.** Signing in happens in a browser, over TLS, at a fixed address, which gatehouse brings.
-  Until then, accounts with keys do the same for `yard`. Nobody but the owner uses the platform before that.
+- **Containers move behind gatehouse.** They were to come first, as a second runtime tests the runtime interface. But
+  signalbox only passes on a function's description and never sees that interface. Outlining containers before
+  signalbox is built is enough to get the description right. Until then, WebAssembly functions can do everything the
+  other stages need.
+- **People move behind gatehouse.** Signing in happens in a browser, over TLS, at a fixed address, which gatehouse
+  brings. Until then, accounts with keys do the same for `yard`. Nobody but the owner uses the platform before that.
 - **signalbox moves up** as a result. It is what makes this a cloud and not four programs.
 
-**Overdue:** the API conventions, planned for before stage 3, and a test on a Raspberry Pi, planned for stage 2a. trainset's tests on
-ARM cover part of the second. Replaying dead letters is worth doing as soon as step 2 loses an event.
+**Overdue:** a test on a Raspberry Pi, planned for stage 2a. trainset's tests on ARM cover part of it. Replaying dead
+letters is worth doing as soon as step 2 loses an event.
 
 ## Version 1
 
@@ -96,8 +97,8 @@ ARM cover part of the second. Replaying dead letters is worth doing as soon as s
 ### Before stage 4: shared conventions
 
 Written down once, because every later component depends on them. Resource names and the permissions
-model are proposed in the [stationmaster design](design/stationmaster.md); API conventions and
-versioning are still to write. Every resource belongs to a
+model are in the [stationmaster design](design/stationmaster.md); [API conventions](architecture/api.md) and
+versioning are written down too. Every resource belongs to a
 [tenant](architecture/tenancy.md) from the start.
 
 ### Stage 3: stationmaster, identity and permissions
@@ -151,8 +152,8 @@ versioning are still to write. Every resource belongs to a
 
 ### Stage 4: signalbox, control plane
 
-- **Done when:** an account, or later a person who signed in, deploys a function with `yard`, sends it an event, and sees its
-  usage and the platform's health; an unauthorised user is refused.
+- **Done when:** an account, or later a person who signed in, deploys a function with `yard`, sends it an event, and
+  sees its usage and the platform's health; an unauthorised user is refused.
 - **How:** an API stores what should exist (functions, subscriptions, routes). A loop compares that
   with what is running and corrects the difference.
 - Changes go to components **one resource at a time**, so one tenant's mistake cannot block
