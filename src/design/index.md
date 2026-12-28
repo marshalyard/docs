@@ -14,6 +14,7 @@ components lives here, as `design/<topic>.md`, and is written before the code.
 | trainset: the platform on one machine (being built) | [trainset](trainset.md) |
 | signalbox: the control plane (decided, not built) | [signalbox](signalbox.md) |
 | gatehouse: the API gateway (decided, not built) | [gatehouse](gatehouse.md) |
+| logbook: logs of functions and components (decided, not built) | [logbook](logbook.md) |
 | Resource names and the permissions model (proposed) | in [stationmaster](stationmaster.md) |
 | API conventions and versioning | [API conventions](../architecture/api.md) |
 | Contributor toolkit for AI coding tools (first stage built) | [toolkit](toolkit.md) |

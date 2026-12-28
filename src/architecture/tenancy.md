@@ -18,7 +18,9 @@ separated yet.
 | Visibility | usage, logs, traces and health are shown only for one's own tenant |
 | Network | private networks per tenant, later |
 
-The operator manages tenants and their quotas, and sees all of them.
+The operator manages tenants and their quotas, and sees which there are and how much each uses. What is inside a tenant,
+such as its logs, stays closed to an operator who is not in one of its groups
+([stationmaster](../design/stationmaster.md)).
 
 ## Shared or separate
 

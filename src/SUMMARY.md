@@ -33,6 +33,7 @@
     - [trainset](design/trainset.md)
     - [signalbox](design/signalbox.md)
     - [gatehouse](design/gatehouse.md)
+    - [logbook](design/logbook.md)
     - [Contributor toolkit](design/toolkit.md)
 
 # Decision records
@@ -52,5 +53,6 @@
     - [12. Our own registry](adr/0012-own-registry.md)
     - [13. trainset uses Docker Compose](adr/0013-trainset-uses-compose.md)
     - [14. Our own gateway, behind an existing TLS server](adr/0014-own-gateway-behind-caddy.md)
+    - [15. Logs in VictoriaLogs, behind logbook](adr/0015-logs-in-victorialogs.md)
     - [16. A small helper holds the container engine](adr/0016-turntable-holds-the-engine.md)
     - [Template](adr/template.md)

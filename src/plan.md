@@ -14,7 +14,7 @@ correct it at each milestone.
 | M1 | **It runs** | one command on a fresh machine, then an event that a function answers | [trainset](#m1-it-runs) | done |
 | M2 | **It is useful** | our own function has worked every day for a while | [a real function](#m2-it-is-useful) | which function |
 | M3 | **It is a cloud** | from a `.wasm` file to a function that gets events, with one command | [signalbox and `yard`](#m3-it-is-a-cloud) | how secrets are named |
-| M4 | **One can see inside** | `yard logs --follow` while it runs | [logbook](#m4-one-can-see-inside) | the store |
+| M4 | **One can see inside** | `yard logs --follow` while it runs | [logbook](#m4-one-can-see-inside) | done |
 | M5 | **It is reachable** | a browser calls a function at its own name, over TLS | [gatehouse](#m5-it-is-reachable) | a name on the internet, or not |
 | M6 | **It runs anything** | an ordinary web application sleeps, wakes up and answers | [containers](#m6-it-runs-anything) | what may control containers |
 | M7 | **Others can use it: version 1** | a second person signs in and sees only their tenant | [people](#m7-others-can-use-it) | Dex or not; where the key for secrets lives |
@@ -147,7 +147,7 @@ stage of version 1.
 
 ## M4: One can see inside
 
-Goal: [roadmap](roadmap.md#stage-4b-logbook-logs). Its design comes first and decides the store.
+Goal: [roadmap](roadmap.md#stage-4b-logbook-logs). The [design](design/logbook.md) is decided.
 
 | Step | Repository |
 |---|---|

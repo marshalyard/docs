@@ -20,4 +20,5 @@ mark the old one `Superseded by NNNN`.
 | [0012](0012-own-registry.md) | Function code lives in our own registry, goodshed | Accepted |
 | [0013](0013-trainset-uses-compose.md) | trainset uses Docker Compose | Accepted |
 | [0014](0014-own-gateway-behind-caddy.md) | Our own gateway, behind an existing TLS server | Accepted |
+| [0015](0015-logs-in-victorialogs.md) | Logs are stored in VictoriaLogs, behind our own logbook | Accepted |
 | [0016](0016-turntable-holds-the-engine.md) | A small helper holds the container engine | Accepted |
