@@ -162,7 +162,7 @@ what a newer one wrote. So going back needs a [backup](../design/trainset.md#ver
 | stationmaster | no `If-Match` | add it with yardmaster, the first to need it |
 | stationmaster | allows names with capital letters, `_` and `.`, of any length | accept what exists |
 | stationmaster | goes on with a tenant called `-shop` or `shop-` from before, which can have no repository in goodshed | accept: new ones are refused |
-| pointsman, roundhouse | allow such names in their file; with their next version of telegraph they warn | refuse them in a later version |
+| pointsman, roundhouse | allow such names in their file. pointsman warns, and roundhouse will with its next version of telegraph | refuse them in a later version |
 | pointsman, roundhouse | no API for managing; a file does it | accept: signalbox has it, and the file is for using them alone |
 | pointsman | `422` when no route matches | accept: it is about the event, not a thing |
 | goodshed | `/v2` paths, errors in JSON, no tenant in the path for `default` | accept: the registry's standard decides |

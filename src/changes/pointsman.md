@@ -2,6 +2,29 @@
 
 What changed in pointsman and why, newest first.
 
+## 2026-12-28: No more destinations than there is room for
+
+An operating system limits how many files a program may have open, and connections count too. If pointsman runs out, it
+stops. It worked out at the start how many connections it can serve, but destinations that a reload added later took
+files from those connections, and far too many destinations were accepted at the start as well.
+
+- **Destinations that do not fit are refused, with the reason:** at the start, by `pointsman check` and by a reload,
+  which then keeps the old config. Each needs its `concurrency` and 8 more files.
+- **Destinations are kept half of what the limit leaves,** so that a reload can add some. With a low limit fewer
+  connections are served at once than before: 480 with a limit of 1,024 and one destination, where it was 920. Further
+  ones wait. With a limit of 65,536 nothing changes for them.
+
+**Before you update,** run the new `pointsman check` on your config, with the same limit as pointsman has. A config with
+more than 23 destinations of the default `concurrency` no longer starts with a limit of 1,024, as many containers have.
+Raise it with `--ulimit nofile=65536`, or lower the `concurrency`. Only Linux has this check.
+
+pointsman also moves to telegraph 0.9, which brings two things:
+
+- A client that takes nothing of its answer for 30 seconds is disconnected.
+- The name of a tenant in the config that starts or ends with `-` gives a warning. A later version will refuse it.
+
+[Pull request](https://github.com/marshalyard/pointsman/pull/27)
+
 ## 2026-12-28: Starting without a destination
 
 `destinations: {}` with `routes: []` is now accepted, so pointsman can start before there is anything to deliver to,

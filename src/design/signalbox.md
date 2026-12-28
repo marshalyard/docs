@@ -195,7 +195,7 @@ address, storage and registries, always stay in the file.
 ```
 $ yard apply -f resize.yaml
 function/resize                 live
-subscription/orders-to-resize   refused by pointsman: too many destinations (24 of 24)
+subscription/orders-to-resize   refused by pointsman: 13 destinations can need 520 open files, 480 are left
 ```
 
 A `PUT` answers as soon as the resource is saved, with `pending`. `yard` then asks until every one is `live` or
@@ -317,8 +317,8 @@ Found by reading them. Without the parts in bold, the goals above are not met.
 - Applying one item: a changed copy of the config, given to the reload that exists.
 - Deleting in one step: stop matching, and let go once nothing waits. The two steps exist, but a person has to do
   them. It can take over an hour with the default retries, so `yard delete --now` sends what is left to dead letters.
-- A cap on destinations, worked out at the start from the limit on open files, and refused with a clear reason. Today
-  the number of connections is set for the destinations at the start, and later ones take files from it.
+- A cap on destinations, worked out at the start from the limit on open files, and refused with a clear reason.
+  [Built](../changes/pointsman.md). It counts files and not destinations, as each needs as many as its `concurrency` says.
 
 **roundhouse**
 
