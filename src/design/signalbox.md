@@ -322,13 +322,13 @@ Found by reading them. Without the parts in bold, the goals above are not met.
 
 **roundhouse**
 
-- **Preparing one function at a time.** Every reload today makes a new engine and loads all functions.
-- A fixed limit on memory for one call, such as `server.max_memory: 256MiB`. The engine reserves room for the largest
-  function when it is made, so a larger one needs a restart. A function that wants more is refused.
+- (built) **Preparing one function at a time.** A reload keeps the engine and every function that did not change.
+- (built) A fixed limit on memory for one call, `server.max_memory`. The engine reserves this room when it is made, and
+  a function that wants more is refused. Another limit in the file makes a new engine, without a restart.
 - Fetching code beside the connection, with "working on it" until it is there.
 
-An [explicitly empty](trainset.md#what-the-components-need-first) config, which pointsman and roundhouse are learning
-now, is what they start with.
+An [explicitly empty](trainset.md#what-the-components-need-first) config, which pointsman and roundhouse accept, is
+what they start with.
 
 ## Moving from a file
 

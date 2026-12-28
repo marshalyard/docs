@@ -2,6 +2,29 @@
 
 What changed in roundhouse and why, newest first.
 
+## 2026-12-28: A reload loads only what changed
+
+Every reload used to make a new engine and load all functions. Now the engine stays, and only functions that differ
+are loaded: those with other settings, or whose file has other contents. If one function cannot run, everything stays
+as it was, as before. [signalbox](../design/signalbox.md) needs this to apply one function at a time.
+
+Measured with 20 functions and a debug build, for a change to one of them:
+
+| | before | after |
+|---|---|---|
+| another setting: served after | 0.08 s | 0.05 s |
+| another setting: reload finished after | 2.3 s | 0.09 s |
+| new code: served after | 0.75 s | 0.56 s |
+| new code: reload finished after | 3.1 s | 0.56 s |
+
+Most of the time before went into letting go of the old engine. That held up no call, but the next change had to wait
+for it. New code still has to be compiled, which is most of what is left.
+
+The new `server.max_memory` is the largest `memory` that a function may ask for, as the engine reserves its room when
+it is made. Existing configs go on without it: the room is then 256 MiB, or that of the largest function if that is
+more. A new `max_memory`, `max_concurrency` or `compiled_ttl` still loads every function.
+[Pull request](https://github.com/marshalyard/roundhouse/pull/13)
+
 ## 2026-12-28: roundhouse's own answers are marked
 
 An answer that is not the function's now has the header `Roundhouse-Refused`, with the reason in a word, such as
