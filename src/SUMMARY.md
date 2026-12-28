@@ -20,6 +20,7 @@
 - [roundhouse changes](changes/roundhouse.md)
 - [stationmaster changes](changes/stationmaster.md)
 - [goodshed changes](changes/goodshed.md)
+- [trainset changes](changes/trainset.md)
 - [telegraph changes](changes/telegraph.md)
 
 # Technical designs

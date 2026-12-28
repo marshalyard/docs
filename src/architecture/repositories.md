@@ -1,9 +1,9 @@
 # Repositories, CI and releases
 
 This is the target. Today there are `docs`, `.github`, `toolkit`, `telegraph`, `pointsman`,
-`roundhouse`, `stationmaster` and `goodshed`, and each tags every merge ([ADR 8](../adr/0008-tag-every-merge.md)) through the shared
-workflows in `.github`. pointsman still builds its image and binaries with its own copy. There is no `trainset` repository
-yet; the shared checks, for the pull request title and the link to `docs`, are in `toolkit`.
+`roundhouse`, `stationmaster`, `goodshed` and `trainset`. Each but `trainset` tags every merge ([ADR 8](../adr/0008-tag-every-merge.md)) through the shared
+workflows in `.github`. pointsman still builds its image and binaries with its own copy. `trainset` has
+no releases yet. The shared checks, for the pull request title and the link to `docs`, are in `toolkit`.
 
 ## Repositories
 
