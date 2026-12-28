@@ -14,7 +14,7 @@ Technical details below are the intended direction. Each stage's design may chan
 | 2a | **roundhouse** | functions in WebAssembly | built, not tested on a Raspberry Pi |
 | 2b | **roundhouse** | functions in containers | outlined in the same design; follows stage 3b |
 | 3 | **stationmaster** | identity and permissions | decides for pointsman and roundhouse; people cannot sign in yet |
-| 3b | **goodshed** | registry for the code of functions | being built: push, pull, delete, permissions and limits work; roundhouse does not fetch from it yet |
+| 3b | **goodshed** | registry for the code of functions | works, and roundhouse runs functions from it; documents for TLS and backups are missing |
 | 3c | **trainset** | the whole platform on one machine, with one command | not designed; follows stage 3b |
 | 4 | **signalbox** and the `yard` CLI | control plane | design proposed |
 | 4b | **logbook** | logs of functions and components | not designed |
@@ -91,8 +91,8 @@ versioning are still to write. Every resource belongs to a
   uploads can continue after an interruption. The standard's own tests run in CI.
 - Each tenant has a limit on space, and stationmaster decides who may push and pull.
 - roundhouse keeps what it has fetched, so functions start while goodshed is down.
-- **Built:** reading, pushing, deleting, cleaning up what nothing uses, permissions, and limits on space. **Next:**
-  roundhouse fetches functions from it.
+- **Built:** reading, pushing, deleting, cleaning up what nothing uses, permissions, limits on space, and roundhouse
+  fetching functions from it. **Next:** the documents for a proxy with TLS and for backups.
 - `docker login` takes a signed token that is valid for an hour. Tenants never share files.
 - **More:** [goodshed design](design/goodshed.md) and [ADR 12](adr/0012-own-registry.md).
 

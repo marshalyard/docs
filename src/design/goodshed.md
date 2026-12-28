@@ -1,6 +1,6 @@
 # goodshed
 
-Status: **steps 1 to 3 of the [delivery order](#delivery-order) are built**, the rest is proposed. Every number
+Status: **steps 1 to 5 of the [delivery order](#delivery-order) are built**, the rest is proposed. Every number
 is a starting guess.
 
 ## Purpose
@@ -253,12 +253,16 @@ functions:
 - **A path still works,** and so does any other registry that follows the standard.
 - **`sign_for` is a choice for each registry,** for the same reason as in
   [pointsman](stationmaster.md#deliveries): whoever receives a token can use it on goodshed for a minute.
-- **Fetched once.** The code is kept in roundhouse's storage under its digest, and is compared with it each time
-  it is read. It is deleted some time after no function uses it, like
-  [compiled functions](../adr/0012-own-registry.md), which are still made on each machine.
+- **Fetched once for each tenant.** The code is kept in roundhouse's storage under its digest, and is compared with
+  it each time it is read. Another tenant that names the same digest does not get it from there: goodshed is asked.
+  A policy that is taken away later does not remove code that is there already.
+- **Deleted some time after no function uses it,** like [compiled functions](../adr/0012-own-registry.md), which are
+  still made on each machine.
 - **goodshed is down:** functions whose code is there start as usual. One whose code is missing cannot be loaded,
   which stops the start or rejects the reload, as a missing file does today.
 - The size of what is fetched is limited, 64 MiB for WebAssembly, before it is written.
+- **Redirects are not followed,** so a token never goes to another server. goodshed sends none. Registries that keep
+  their files elsewhere do, and cannot be used yet.
 
 ## When things fail
 
@@ -331,11 +335,9 @@ roundhouse needs a small client for fetching: two requests, for the image and fo
 2. **Push** (built). Uploads, going on after an interruption, images, tags and referrers. From here on `docker push`
    works, with one password.
 3. **Delete** (built). By request, and cleaning.
-4. **Tenants.** stationmaster's policies, `docker login` with a token, and limits.
-5. **roundhouse fetches** by digest. This meets the goal of stage 3b.
+4. **Tenants** (built). stationmaster's policies, `docker login` with a token, and limits.
+5. **roundhouse fetches** by digest (built). This meets the goal of stage 3b.
 6. **Release:** image, backup, and the documents for a proxy with TLS.
-
-Until step 4 is done, goodshed is only for its own machine.
 
 ## Decided on 2026-12-27
 

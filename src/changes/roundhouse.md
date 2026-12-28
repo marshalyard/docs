@@ -2,6 +2,20 @@
 
 What changed in roundhouse and why, newest first.
 
+## 2026-12-28: Code from a registry
+
+`component` can now name code in [goodshed](../design/goodshed.md#roundhouse-fetches-code), or in another
+registry that follows the OCI standard, instead of a file on roundhouse's own machine. It must have a digest, and
+what arrives is compared with it.
+
+With `sign_for: goodshed`, roundhouse asks in the name of the function, so goodshed gives it the code of its own
+tenant and no other's. The code is kept on disk for each tenant, and functions start from there while goodshed is
+down.
+
+When it starts, roundhouse now prints its public key before it loads the functions, as the key must be registered
+before goodshed gives it anything. Nothing changes for functions in files.
+[Pull request](https://github.com/marshalyard/roundhouse/pull/10)
+
 ## 2026-12-27: No code of its own for tenants
 
 roundhouse used its own code to name and address what belongs to a tenant. It now uses that of
