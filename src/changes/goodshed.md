@@ -2,6 +2,29 @@
 
 What changed in goodshed and why, newest first.
 
+## 2026-12-28: Limits on space
+
+Whoever could push could fill the disk, and leave no space for the other tenants. Now there are
+[limits](../design/goodshed.md#limits), which the config can change:
+
+- **5 GiB for each tenant,** counted while bytes arrive, so that many uploads at once cannot pass it together. More gets
+  `403`, with a text that says how much is left.
+- **2 GiB for one file.** A larger one gets `413`, before it is sent if the client says its size.
+- **16 requests at once** in which one tenant sends something. More get `429`.
+
+An upload that goes over a limit is over, and gives its space back at once. What someone deletes makes space only once
+nothing has used it for 24 hours.
+
+**A refused client now learns why.** goodshed closed the connection while the client was still sending, and often it
+only saw a reset. Now goodshed goes on reading for up to 5 seconds.
+
+**If a tenant has more than 5 GiB already,** nothing is deleted, but it cannot push. Raise `limits.tenant` before
+updating.
+
+**Not built yet:** stopping pushes while 1 GiB of the disk is still free. Until then, pushes get `503` only once
+the disk is full.
+[Pull request](https://github.com/marshalyard/goodshed/pull/5)
+
 ## 2026-12-28: stationmaster decides who may do what
 
 Until now, one password let its holder do everything. With a `stationmaster` section in the config,

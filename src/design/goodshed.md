@@ -226,7 +226,10 @@ can warn once it exists.
 | Time without any new bytes | 30 s | the connection ends; the upload can go on |
 | Free space left on the disk | 1 GiB | every push gets `503`; pulls go on |
 
-- A file counts once for a tenant, however many images use it.
+- A file counts once for a tenant, however many images use it. It counts in whole blocks of 4 KiB, or endless empty
+  uploads would cost nothing.
+- An upload that goes over a limit is thrown away. Otherwise it would hold the space for 24 hours, and nobody could
+  finish it.
 - Space is counted while bytes arrive, not at the end. Otherwise many uploads at once could pass
   the limit together.
 - A tenant that is over its limit can still pull and delete. The space comes back 24 hours after deleting. That
