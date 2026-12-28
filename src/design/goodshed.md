@@ -1,7 +1,7 @@
 # goodshed
 
-Status: **step 1 of the [delivery order](#delivery-order) is built**, the rest is proposed. Every number is a
-starting guess.
+Status: **steps 1 and 2 of the [delivery order](#delivery-order) are built**, the rest is proposed. Every number
+is a starting guess.
 
 ## Purpose
 
@@ -302,8 +302,7 @@ It is written in Rust, on [telegraph](../changes/telegraph.md), in one binary.
 
 telegraph needs three additions:
 
-1. **Requests and answers as streams.** Today it reads and sends whole messages from memory, within a fixed
-   time. Uploads need a limit on silence instead.
+1. **Requests and answers as streams** (built), with a limit on silence instead of a fixed time.
 2. **Tokens for an hour,** where a component allows them for accounts.
 3. **The rule for functions** that pull from their own tenant.
 
@@ -325,7 +324,7 @@ roundhouse needs a small client for fetching: two requests, for the image and fo
 ## Delivery order
 
 1. **Pull** (built). The repository, storage, and reading images, files and tags. Tests put the content there.
-2. **Push.** Uploads, going on after an interruption, images, tags and referrers. From here on `docker push`
+2. **Push** (built). Uploads, going on after an interruption, images, tags and referrers. From here on `docker push`
    works, with one password.
 3. **Delete.** By request, and cleaning.
 4. **Tenants.** stationmaster's policies, `docker login` with a token, and limits.

@@ -2,6 +2,26 @@
 
 What changed in goodshed and why, newest first.
 
+## 2026-12-28: Pushing images
+
+`docker push` now works, and so do uploads by other tools that follow the OCI standard.
+
+- What was answered with `201` is on disk, and still there after a crash.
+- An upload that broke off goes on where it stopped, also after goodshed was restarted.
+- What arrives with another digest than the client said is thrown away. An image is refused if one of its files
+  is missing.
+- A file is taken over from another repository without uploading it again, but only within a tenant.
+- Images that say something about another one, such as signatures, can be listed. goodshed does not check
+  signatures.
+- A client that goes silent is disconnected after 30 seconds. This also ends the known limit of the first step.
+
+All of the standard's own tests that concern reading and pushing run with every change, and none fails. Two of
+them are skipped, because they ask for a range that ends before it begins, which goodshed ignores.
+
+Nothing can be deleted yet, not even uploads that nobody goes on with, and there is no limit on space. So goodshed
+is still only for its own machine. This is step 2 of the [design](../design/goodshed.md#delivery-order).
+[Pull request](https://github.com/marshalyard/goodshed/pull/2)
+
 ## 2026-12-28: Reading images
 
 The first part of the platform's registry. goodshed hands out images, files and tags in the way the OCI
