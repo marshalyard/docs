@@ -26,6 +26,7 @@
     - [Functions](design/functions.md)
     - [stationmaster](design/stationmaster.md)
     - [goodshed](design/goodshed.md)
+    - [trainset](design/trainset.md)
     - [signalbox](design/signalbox.md)
     - [Contributor toolkit](design/toolkit.md)
 
@@ -44,4 +45,5 @@
     - [10. Permissions like IAM](adr/0010-iam-permissions.md)
     - [11. A shared pointsman](adr/0011-shared-pointsman.md)
     - [12. Our own registry](adr/0012-own-registry.md)
+    - [13. trainset uses Docker Compose](adr/0013-trainset-uses-compose.md)
     - [Template](adr/template.md)

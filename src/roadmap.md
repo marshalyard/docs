@@ -12,10 +12,10 @@ Technical details below are the intended direction. Each stage's design may chan
 |---|---|---|---|
 | 1 | **pointsman** | event router | released |
 | 2a | **roundhouse** | functions in WebAssembly | built, not tested on a Raspberry Pi |
-| 2b | **roundhouse** | functions in containers | outlined in the same design; follows stage 3b |
-| 3 | **stationmaster** | identity and permissions | decides for pointsman and roundhouse; people cannot sign in yet |
+| 2b | **roundhouse** | functions in containers | outlined in the same design; see the [order](#order-from-here) |
+| 3 | **stationmaster** | identity and permissions | decides for pointsman, roundhouse and goodshed; people cannot sign in yet |
 | 3b | **goodshed** | registry for the code of functions | works, and roundhouse runs functions from it; documents for TLS and backups are missing |
-| 3c | **trainset** | the whole platform on one machine, with one command | not designed; follows stage 3b |
+| 3c | **trainset** | the whole platform on one machine, with one command | design proposed; next to build |
 | 4 | **signalbox** and the `yard` CLI | control plane | design proposed |
 | 4b | **logbook** | logs of functions and components | not designed |
 | 5 | **gatehouse** | API gateway | not designed |
@@ -25,6 +25,38 @@ Technical details below are the intended direction. Each stage's design may chan
 | 8 | **depot** | object storage | not designed |
 | 9 | **lockers** | key-value tables (NoSQL) | not designed |
 | 10 | **ledger** | SQL databases on demand | not designed |
+
+## Order from here
+
+Decided on 2026-12-28. Events, functions, permissions and the registry work, each set up by hand and changed in a file. What
+is missing for version 1 is setting up, deploying, seeing and reaching them. Stage numbers stay as they are, as other
+documents use them.
+
+| | Build | What one can do then | Design first |
+|---|---|---|---|
+| 1 | **trainset** (3c) | run the platform at home with one command | [proposed](design/trainset.md) |
+| 2 | **something real on it** | one function of our own that is useful every day; it shows what is missing | none |
+| 3 | **signalbox and `yard`** (4) | deploy a function with one command, without editing files | review the [design](design/signalbox.md); write the API conventions; outline containers |
+| 4 | **logbook** (4b) | see what a function wrote | which store |
+| 5 | **gatehouse** (5) | reach a function from the internet over TLS | routes and certificates |
+| 6 | **containers** (2b) | run any web application, not only WebAssembly | the container engine and its security |
+| 7 | **people** (the rest of 3) | sign in with a name instead of a key | Dex, measured on a small machine |
+| | **version 1** | | |
+| 8 | **yardmaster** (6), then siding, depot, lockers and ledger | | |
+
+Each design is written while the stage before it is being finished, not earlier, so that it can use what was learnt.
+
+**What changes, and why:**
+
+- **Containers move behind gatehouse.** They were to come first, as a second runtime tests the runtime interface. But signalbox
+  only passes on a function's description and never sees that interface. Outlining containers before signalbox is built
+  is enough to get the description right. Until then, WebAssembly functions can do everything the other stages need.
+- **People move behind gatehouse.** Signing in happens in a browser, over TLS, at a fixed address, which gatehouse brings.
+  Until then, accounts with keys do the same for `yard`. Nobody but the owner uses the platform before that.
+- **signalbox moves up** as a result. It is what makes this a cloud and not four programs.
+
+**Overdue:** the API conventions, planned for before stage 3, and a test on a Raspberry Pi, planned for stage 2a. trainset's tests on
+ARM cover part of the second. Replaying dead letters is worth doing as soon as step 2 loses an event.
 
 ## Version 1
 
@@ -55,14 +87,13 @@ Technical details below are the intended direction. Each stage's design may chan
 - **How:** the same runtime interface and the same HTTP contract. roundhouse starts the container,
   keeps it warm, reuses it and stops it when idle. Requests wait in a bounded queue while it
   starts.
-- **After goodshed** (stage 3b), which holds the images.
-- **Why now:** a second runtime is the only real test of the interface, before signalbox and
-  gatehouse depend on it.
+- **After gatehouse:** see the [order](#order-from-here). goodshed holds the images.
+- A second runtime is the only real test of the runtime interface, which may change then.
 - **To design:** what runs the containers (Docker, Podman or containerd). Access to a container
   engine usually means control of the whole machine, so this is a security decision too. Also how
   a container's outgoing traffic is limited to the allowed hosts.
 
-### Before stage 3: shared conventions
+### Before stage 4: shared conventions
 
 Written down once, because every later component depends on them. Resource names and the permissions
 model are proposed in the [stationmaster design](design/stationmaster.md); API conventions and
@@ -113,17 +144,14 @@ versioning are still to write. Every resource belongs to a
 - **Safe from the start:** keys are made on the machine, everything it downloads is checked, and only this machine can
   reach the platform until someone opens it.
 - It pins a [set of versions tested together](adr/0006-versions-and-releases.md), and holds the end-to-end tests.
-- **To design:**
-  - Containers or plain programs under systemd. Containers also work on other systems, and the images are there.
-    Plain programs need nothing installed first, and use less memory.
-  - Reaching it from other machines before gatehouse exists: `docker push` needs TLS there.
-  - Backup and restore of all components together, at least before each update.
-  - A machine that sleeps or changes its address, as laptops do.
+- **How:** containers with Docker Compose ([ADR 13](adr/0013-trainset-uses-compose.md)). Backups of all components
+  together, and TLS for other machines, come after the first working version.
 - signalbox, gatehouse, logbook and yardmaster join it when they are built.
+- **More:** [trainset design](design/trainset.md).
 
 ### Stage 4: signalbox, control plane
 
-- **Done when:** a signed-in user deploys a function with `yard`, sends it an event, and sees its
+- **Done when:** an account, or later a person who signed in, deploys a function with `yard`, sends it an event, and sees its
   usage and the platform's health; an unauthorised user is refused.
 - **How:** an API stores what should exist (functions, subscriptions, routes). A loop compares that
   with what is running and corrects the difference.
