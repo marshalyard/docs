@@ -2,6 +2,15 @@
 
 What changed in telegraph and why, newest first.
 
+## 2026-12-28: What the command line of an API needs
+
+stationmaster's command line and `yard` of [signalbox](../design/signalbox.md) do the same things: read who runs them,
+read files that declare several things, send signed requests and read the answers. That code is now here, once.
+
+A request that is refused for want of a valid token now says `WWW-Authenticate: Bearer`, as the
+[API conventions](../architecture/api.md) ask, in every component that takes a bearer token.
+[Pull request](https://github.com/marshalyard/telegraph/pull/11)
+
 ## 2026-12-28: An item may take long
 
 [signalbox](../design/signalbox.md#what-the-components-need) will tell roundhouse which functions to run, and
