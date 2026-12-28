@@ -1,0 +1,13 @@
+# signalbox changes
+
+What changed in signalbox and why, newest first.
+
+## 2026-12-28: Functions, as they are declared
+
+The first step of the [design](../design/signalbox.md): `yard apply`, `get` and `delete` for functions, permissions
+from stationmaster's policies, and the connection that roundhouse will use. roundhouse cannot connect yet, so no
+function runs through it.
+
+A variable that a function's `env` names now gets the tenant in front, which the design did not have. roundhouse fills
+`${NAME}` from its own environment, so a tenant could otherwise read what was set for another tenant.
+[Pull request](https://github.com/marshalyard/signalbox/pull/1)

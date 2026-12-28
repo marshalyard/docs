@@ -12,7 +12,7 @@ components lives here, as `design/<topic>.md`, and is written before the code.
 | stationmaster: identity and permissions (partly built) | [stationmaster](stationmaster.md) |
 | goodshed: the registry for function code (partly built) | [goodshed](goodshed.md) |
 | trainset: the platform on one machine (being built) | [trainset](trainset.md) |
-| signalbox: the control plane (decided, not built) | [signalbox](signalbox.md) |
+| signalbox: the control plane (being built) | [signalbox](signalbox.md) |
 | gatehouse: the API gateway (decided, not built) | [gatehouse](gatehouse.md) |
 | logbook: logs of functions and components (decided, not built) | [logbook](logbook.md) |
 | Resource names and the permissions model (proposed) | in [stationmaster](stationmaster.md) |

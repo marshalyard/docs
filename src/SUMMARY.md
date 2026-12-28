@@ -23,6 +23,7 @@
 - [goodshed changes](changes/goodshed.md)
 - [trainset changes](changes/trainset.md)
 - [telegraph changes](changes/telegraph.md)
+- [signalbox changes](changes/signalbox.md)
 
 # Technical designs
 

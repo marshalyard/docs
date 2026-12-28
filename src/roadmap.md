@@ -16,7 +16,7 @@ Technical details below are the intended direction. Each stage's design may chan
 | 3 | **stationmaster** | identity and permissions | decides for pointsman, roundhouse and goodshed; people cannot sign in yet |
 | 3b | **goodshed** | registry for the code of functions | built; roundhouse runs functions from it |
 | 3c | **trainset** | the whole platform on one machine, with one command | being built |
-| 4 | **signalbox** and the `yard` CLI | control plane | designed, not built |
+| 4 | **signalbox** and the `yard` CLI | control plane | being built |
 | 4b | **logbook** | logs of functions and components | designed, not built |
 | 5 | **gatehouse** | API gateway | designed, not built |
 | | | **version 1: a small, working cloud** | |

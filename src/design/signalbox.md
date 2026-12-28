@@ -1,6 +1,6 @@
 # signalbox
 
-Status: **decided, not built**, and reviewed on 2026-12-28 against the components as they are. Every number is a
+Status: **being built**, and reviewed on 2026-12-28 against the components as they are. Every number is a
 starting guess.
 
 ## Purpose
@@ -249,6 +249,9 @@ signalbox checks each request with its own copy of the policies, like every comp
   pointsman in their tenant, also new ones.
 - **Components** sign their own tokens ([ADR 9](../adr/0009-signed-identities.md)). A component receives only the
   items meant for it.
+- **A function gets only its tenant's variables.** roundhouse fills `${NAME}` in `env` from its own environment, so
+  signalbox puts the tenant in front: `${API_KEY}` in tenant `my-shop` becomes `${TENANT_MY_SHOP__API_KEY}`. A name
+  cannot hold `__` or start with `_`, so it cannot spell another tenant's.
 - **Secrets** are the weak point. A function's `env` may hold secrets, which would then sit in
   signalbox's database and in roundhouse's saved copy. As a minimum, files are readable only by
   the process, the API never returns a secret's value, and logs never contain one. That is enough
