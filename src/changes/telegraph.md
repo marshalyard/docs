@@ -2,6 +2,13 @@
 
 What changed in telegraph and why, newest first.
 
+## 2026-12-28: The SQLite file of a component is shared
+
+stationmaster and signalbox both keep what was declared in one SQLite file, with a record of every change, and had the
+same code for it. It is now in telegraph, behind the feature `store`, so that a component that keeps nothing of this
+kind does not get SQLite with it. The files that stationmaster has already written open unchanged.
+[Pull request](https://github.com/marshalyard/telegraph/pull/12)
+
 ## 2026-12-28: What the command line of an API needs
 
 stationmaster's command line and `yard` of [signalbox](../design/signalbox.md) do the same things: read who runs them,
