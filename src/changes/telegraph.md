@@ -2,6 +2,20 @@
 
 What changed in telegraph and why, newest first.
 
+## 2026-12-28: Signing in for an hour, and functions that have their own code
+
+Two rules that [goodshed](../design/goodshed.md#who-may-do-what) needs, so that `docker login` works with
+stationmaster and roundhouse can fetch functions.
+
+- **An account may use one token for an hour,** instead of 60 seconds, but only with a component that asks for it, and
+  only if the token is for no other component. All other tokens still end after 60 seconds. A token says who
+  someone is and not what they may do, so removing the account or its policy ends its access at once.
+- **A function may pull code of its own tenant without a policy.** A deny still holds, and code of another tenant
+  needs the policies of both.
+
+Nothing changes for the components that are there.
+[Pull request](https://github.com/marshalyard/telegraph/pull/9)
+
 ## 2026-12-28: Clients that stop reading are disconnected
 
 A component serves a limited number of connections at once. A client that asked for something and then stopped
