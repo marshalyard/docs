@@ -2,6 +2,11 @@
 
 What changed in roundhouse and why, newest first.
 
+## 2026-12-29: It counts what is used
+
+The fifth step of the [health and usage design](../design/health-usage.md): roundhouse counts the calls of each function, those that failed or were turned away, and their run time.
+[Pull request](https://github.com/marshalyard/roundhouse/pull/17)
+
 ## 2026-12-29: It says how it is
 
 The third step of the [health and usage design](../design/health-usage.md): roundhouse tells signalbox whether it is ready and
