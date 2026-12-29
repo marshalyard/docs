@@ -1,6 +1,6 @@
 # Health and usage
 
-Status: **designed, not built**. Every number is a starting guess.
+Status: **being built**: steps 1 and 2 of the [delivery order](#delivery-order). Every number is a starting guess.
 
 It fills in [signalbox's short section](signalbox.md#health-and-usage) and is most of its delivery step 5.
 
@@ -46,7 +46,7 @@ How usage and health get to signalbox:
 **A**, as the signalbox design proposed. It settles the open question in [observability](../architecture/observability.md).
 
 stationmaster and goodshed are not told what to run, so they do not connect. signalbox **asks their `/readyz`** every
-15 s, at addresses in its file, which trainset writes. Connecting them only to report would give stationmaster, which
+15 s, at addresses in its file: that of stationmaster, which it has already, and `goodshed`. Connecting them only to report would give stationmaster, which
 everything depends on, a dependency on signalbox. The price is that their version is not shown; `trainset status`
 shows it.
 
@@ -101,6 +101,7 @@ component's. It trusts the tenant named, as it trusts the component to run that 
 |---|---|
 | signalbox is down | nothing is shown; components send their changed totals when it is back |
 | A component is silent for 45 s | it is `unknown`, not `down`, because only the connection is known to be lost |
+| A component is of a version that says nothing of its health | it is `unknown`, and `does not say how it is` |
 | A component restarts | a new run; what it had not reported is lost |
 | signalbox is restored from a backup | what was added since is lost, except what running components report again |
 | A report is larger than 4 MiB | the totals are sent in several reports |
@@ -124,7 +125,7 @@ Each is a pull request of its own.
 3. **roundhouse** and **pointsman:** report their health. *`yard status` is complete.*
 4. **signalbox:** keep usage, and `yard usage`.
 5. **roundhouse** and **pointsman:** report their usage. *`yard usage` shows numbers.*
-6. **trainset:** the new versions, the two addresses, and the end-to-end test.
+6. **trainset:** the new versions, goodshed's address, and the end-to-end test.
 
 ## Decided on 2026-12-29
 

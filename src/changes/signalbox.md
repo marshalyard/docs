@@ -2,6 +2,12 @@
 
 What changed in signalbox and why, newest first.
 
+## 2026-12-29: Health, and `yard status`
+
+The second step of the [health and usage design](../design/health-usage.md): signalbox shows what a connected component
+says of itself, and asks stationmaster and goodshed for `/readyz`. roundhouse and pointsman say nothing yet, so they
+show as `unknown`. [Pull request](https://github.com/marshalyard/signalbox/pull/6)
+
 ## 2026-12-29: Subscriptions
 
 The third step of the [design](../design/signalbox.md#delivery-order): `kind: Subscription`, which pointsman receives
