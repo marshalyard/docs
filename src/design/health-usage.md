@@ -1,6 +1,6 @@
 # Health and usage
 
-Status: **being built**: steps 1 to 3 of the [delivery order](#delivery-order). Every number is a starting guess.
+Status: **being built**: steps 1 to 4 of the [delivery order](#delivery-order). Every number is a starting guess.
 
 It fills in [signalbox's short section](signalbox.md#health-and-usage) and is most of its delivery step 5.
 
@@ -73,6 +73,9 @@ The report gets three new fields. Older servers ignore them, and older component
 | pointsman | subscription | delivered, failed attempts, dead-lettered |
 | pointsman | tenant | events received |
 
+In reports the measures are `calls`, `failed`, `throttled` and `run_ms` of `function/<name>`; `delivered`,
+`failed_attempts` and `dead_lettered` of `subscription/<name>`; and `received` of the tenant, whose resource is empty.
+
 `failed` is a call that answered with a server error, crashed, ran too long or answered too much.
 
 ## What signalbox keeps
@@ -81,7 +84,8 @@ For each run it keeps the last total it saw, and adds the difference to the **da
 total that is sent again adds nothing, also after signalbox restarts.
 
 - Days are in UTC, and kept for **90 days**.
-- A new run starts from zero, so its first totals are added whole.
+- A new run starts from zero, so its first totals are added whole. The last totals of the run before are let go once
+  it has been quiet for a day.
 - A resource that is deleted keeps its usage until the days pass. A later one of the same name is shown together with
   it.
 - A tenant with 100 functions and subscriptions makes about 40,000 rows in 90 days.

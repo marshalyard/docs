@@ -2,6 +2,12 @@
 
 What changed in signalbox and why, newest first.
 
+## 2026-12-29: Usage, and `yard usage`
+
+The fourth step of the [health and usage design](../design/health-usage.md): signalbox turns the running totals of
+roundhouse and pointsman into a sum for each day, and `yard usage` shows a tenant's. Neither component counts yet. An
+older signalbox cannot open the database once this one has. [Pull request](https://github.com/marshalyard/signalbox/pull/7)
+
 ## 2026-12-29: Health, and `yard status`
 
 The second step of the [health and usage design](../design/health-usage.md): signalbox shows what a connected component
