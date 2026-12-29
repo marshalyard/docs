@@ -2,6 +2,11 @@
 
 What changed in telegraph and why, newest first.
 
+## 2026-12-29: A stand-in for any followed server
+
+For the tests of components: `testing::Followed` plays a server such as signalbox and sends any item. pointsman needs it
+to take its subscriptions from signalbox. [Pull request](https://github.com/marshalyard/telegraph/pull/13)
+
 ## 2026-12-28: The SQLite file of a component is shared
 
 stationmaster and signalbox both keep what was declared in one SQLite file, with a record of every change, and had the
