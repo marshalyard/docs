@@ -2,6 +2,14 @@
 
 What changed in trainset and why, newest first.
 
+## 2026-12-29: Room for more connections
+
+Running trainset on a laptop showed pointsman warning that it serves at most 480 connections, as Docker gives a
+container 1024 open files. trainset now gives each component 65536. The update restarts every component once.
+
+[A first function](../first-function.md) also says what to do without `rustup`, or without `sudo`.
+[Pull request](https://github.com/marshalyard/trainset/pull/10)
+
 ## 2026-12-29: trainset update
 
 `sudo trainset update` gets the newest trainset and brings the platform to its set. It backs up first, so that there is

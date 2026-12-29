@@ -6,6 +6,12 @@ x86_64 and ARM.
 
 You need Linux with `sudo` and systemd, and git, a C compiler and [Rust](https://rustup.rs) to build the function.
 
+- **With your system's own Rust,** there is no `rustup`. Install your system's package for WebAssembly, which on Arch is
+  `rust-wasm`, and leave out the `rustup` line.
+- **If you installed trainset without `sudo`,** as its
+  [README](https://github.com/marshalyard/trainset#where-everything-is) allows, leave out `sudo` before `docker`, and
+  write the path of the program where it says `trainset`.
+
 ## 1. Install the platform
 
 ```sh
