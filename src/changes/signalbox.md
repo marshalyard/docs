@@ -2,6 +2,12 @@
 
 What changed in signalbox and why, newest first.
 
+## 2026-12-29: Subscriptions
+
+The third step of the [design](../design/signalbox.md#delivery-order): `kind: Subscription`, which pointsman receives
+once roundhouse has its function. A function that a subscription delivers to cannot be deleted. trainset does not
+connect pointsman yet. [Pull request](https://github.com/marshalyard/signalbox/pull/5)
+
 ## 2026-12-29: `yard` pushes the code
 
 The second step of the [design](../design/signalbox.md#code): `code` can name a `.wasm` file or a tag. `yard` pushes
