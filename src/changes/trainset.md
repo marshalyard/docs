@@ -2,6 +2,14 @@
 
 What changed in trainset and why, newest first.
 
+## 2026-12-29: The first function is declared with yard
+
+The page [A first function](../first-function.md) declares the function and its subscription with `yard`, which pushes
+the code too. It no longer pushes with ORAS or edits `trainset.yaml`, and nothing is restarted.
+
+- The page names the version of `yard`, and the end-to-end test fails if it is not the one trainset installs.
+  [Pull request](https://github.com/marshalyard/trainset/pull/8)
+
 ## 2026-12-29: Subscriptions declared with yard reach functions
 
 trainset installs signalbox 0.3.0 and pointsman 0.8.0, and tells pointsman to take its destinations from
