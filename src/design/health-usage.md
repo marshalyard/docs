@@ -1,6 +1,6 @@
 # Health and usage
 
-Status: **being built**: steps 1 to 4 of the [delivery order](#delivery-order). Every number is a starting guess.
+Status: **being built**: steps 1 to 5 of the [delivery order](#delivery-order). Every number is a starting guess.
 
 It fills in [signalbox's short section](signalbox.md#health-and-usage) and is most of its delivery step 5.
 
@@ -75,6 +75,8 @@ The report gets three new fields. Older servers ignore them, and older component
 
 In reports the measures are `calls`, `failed`, `throttled` and `run_ms` of `function/<name>`; `delivered`,
 `failed_attempts` and `dead_lettered` of `subscription/<name>`; and `received` of the tenant, whose resource is empty.
+
+An event is `received` when it was accepted, not when it was refused or matched nothing.
 
 `failed` is a call that answered with a server error, crashed, ran too long or answered too much.
 

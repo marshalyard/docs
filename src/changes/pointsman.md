@@ -2,6 +2,11 @@
 
 What changed in pointsman and why, newest first.
 
+## 2026-12-29: It counts what is used
+
+The fifth step of the [health and usage design](../design/health-usage.md): pointsman counts the events each tenant had accepted, and the deliveries, failed attempts and dead letters of each subscription. With this, `yard usage` shows numbers.
+[Pull request](https://github.com/marshalyard/pointsman/pull/31)
+
 ## 2026-12-29: It says how it is
 
 The third step of the [health and usage design](../design/health-usage.md): pointsman tells signalbox whether it is ready and
