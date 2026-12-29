@@ -2,6 +2,13 @@
 
 What changed in roundhouse and why, newest first.
 
+## 2026-12-29: The signalbox code that telegraph shares
+
+The `signalbox:` section, how signalbox is followed, and the stand-in for it in the tests now come from telegraph,
+where pointsman takes them from too. roundhouse's own copies are gone. It behaves as before; only the message for a
+refused address reads differently.
+[Pull request](https://github.com/marshalyard/roundhouse/pull/15)
+
 ## 2026-12-28: Functions from signalbox
 
 With a `signalbox:` section in its file, roundhouse takes its functions from [signalbox](../design/signalbox.md), and
