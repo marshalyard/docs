@@ -2,6 +2,12 @@
 
 What changed in telegraph and why, newest first.
 
+## 2026-12-30: A component learns that a tenant was deleted
+
+Step 2 of [deleting a tenant](../design/tenant-deletion.md#delivery-order): `Deletions` tells a component what to remove
+and reports back when it has. A component that does not handle it refuses the item, so that a deletion never counts as
+done there. [Pull request](https://github.com/marshalyard/telegraph/pull/16)
+
 ## 2026-12-29: Components say how they are and what was used
 
 The first step of the [health and usage design](../design/health-usage.md). A report can carry the health of a component
