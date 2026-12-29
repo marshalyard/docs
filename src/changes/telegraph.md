@@ -2,6 +2,11 @@
 
 What changed in telegraph and why, newest first.
 
+## 2026-12-29: The `signalbox` section
+
+A component reads its `signalbox:` section, and connects, with telegraph, so that roundhouse and pointsman do it the
+same way. [Pull request](https://github.com/marshalyard/telegraph/pull/14)
+
 ## 2026-12-29: A stand-in for any followed server
 
 For the tests of components: `testing::Followed` plays a server such as signalbox and sends any item. pointsman needs it
