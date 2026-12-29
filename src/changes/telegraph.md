@@ -2,6 +2,11 @@
 
 What changed in telegraph and why, newest first.
 
+## 2026-12-29: Components say how they are and what was used
+
+The first step of the [health and usage design](../design/health-usage.md). A report can carry the health of a component
+and running totals of what was used, and a server can read both. Nothing sends them yet. [Pull request](https://github.com/marshalyard/telegraph/pull/15)
+
 ## 2026-12-29: The `signalbox` section
 
 A component reads its `signalbox:` section, and connects, with telegraph, so that roundhouse and pointsman do it the
