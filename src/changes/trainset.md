@@ -2,6 +2,11 @@
 
 What changed in trainset and why, newest first.
 
+## 2026-12-29: `yard` pushes the code
+
+trainset installs signalbox 0.2.0, so one `yard apply` takes a function from its `.wasm` file to running, without a
+separate push to goodshed. [Pull request](https://github.com/marshalyard/trainset/pull/6)
+
 ## 2026-12-29: signalbox is installed
 
 trainset installs [signalbox](signalbox.md) and connects roundhouse to it, so that a function can be declared with
