@@ -2,6 +2,17 @@
 
 What changed in trainset and why, newest first.
 
+## 2026-12-29: Subscriptions declared with yard reach functions
+
+trainset installs signalbox 0.3.0 and pointsman 0.8.0, and tells pointsman to take its destinations from
+[signalbox](../design/signalbox.md). A function and the events it gets can now both be declared with `yard`, on a
+platform whose `trainset.yaml` names neither.
+
+- What someone wrote stays in use. With `destinations`, `routes` or `tenants` for pointsman in `trainset.yaml`, it is
+  not told of signalbox, and `up` says that the subscriptions of `yard` do not deliver.
+- A new platform answers an event that matches nothing with `422`, as before, until a subscription matches it.
+  [Pull request](https://github.com/marshalyard/trainset/pull/7)
+
 ## 2026-12-29: `yard` pushes the code
 
 trainset installs signalbox 0.2.0, so one `yard apply` takes a function from its `.wasm` file to running, without a

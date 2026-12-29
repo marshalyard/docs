@@ -105,8 +105,9 @@ components:
 - **Secrets** go in an `env_file`, and `config` names them as `${NAME}`. trainset refuses such a file if others can
   read it.
 - signalbox is installed now. roundhouse takes its functions from it, unless `trainset.yaml` writes them.
-- Functions and routes are written here only until signalbox exists. They then move there, and `trainset.yaml`
-  keeps only what concerns the machine.
+- **Functions and subscriptions are declared with `yard`,** and [signalbox](signalbox.md) tells roundhouse and
+  pointsman of them. What is written here instead stays in use: a component with its own `functions` or
+  `destinations` in this file does not take them from signalbox, and `up` says so.
 
 ## What it sets up
 
