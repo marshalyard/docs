@@ -2,6 +2,11 @@
 
 What changed in roundhouse and why, newest first.
 
+## 2026-12-29: It says how it is
+
+The third step of the [health and usage design](../design/health-usage.md): roundhouse tells signalbox whether it is ready and
+which version it is. [Pull request](https://github.com/marshalyard/roundhouse/pull/16)
+
 ## 2026-12-29: The signalbox code that telegraph shares
 
 The `signalbox:` section, how signalbox is followed, and the stand-in for it in the tests now come from telegraph,
