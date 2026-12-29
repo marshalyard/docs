@@ -1,6 +1,6 @@
 # Health and usage
 
-Status: **being built**: steps 1 and 2 of the [delivery order](#delivery-order). Every number is a starting guess.
+Status: **being built**: steps 1 to 3 of the [delivery order](#delivery-order). Every number is a starting guess.
 
 It fills in [signalbox's short section](signalbox.md#health-and-usage) and is most of its delivery step 5.
 
@@ -62,6 +62,7 @@ The report gets three new fields. Older servers ignore them, and older component
 
 - A report carries only the totals that **changed since the last report that arrived**. That keeps it small, and a
   lost one loses nothing.
+- Health that changes is told with the next report, so `yard status` can be up to 15 s behind.
 - Reports already go out every 15 s. A crash loses what was used since the last one. That was
   [accepted](signalbox.md#decided-on-2026-12-28).
 - Totals are counted apart from `/metrics`, so that removing a function does not take back what it used.

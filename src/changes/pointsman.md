@@ -2,6 +2,11 @@
 
 What changed in pointsman and why, newest first.
 
+## 2026-12-29: It says how it is
+
+The third step of the [health and usage design](../design/health-usage.md): pointsman tells signalbox whether it is ready and
+which version it is. With this, `yard status` is complete. [Pull request](https://github.com/marshalyard/pointsman/pull/30)
+
 ## 2026-12-29: Subscriptions from signalbox
 
 pointsman can take its destinations and routes from [signalbox](../design/signalbox.md), one `subscription` each. It
