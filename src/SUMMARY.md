@@ -35,6 +35,7 @@
     - [trainset](design/trainset.md)
     - [signalbox](design/signalbox.md)
     - [Health and usage](design/health-usage.md)
+    - [Deleting a tenant](design/tenant-deletion.md)
     - [gatehouse](design/gatehouse.md)
     - [logbook](design/logbook.md)
     - [Contributor toolkit](design/toolkit.md)

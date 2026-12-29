@@ -13,7 +13,8 @@ components lives here, as `design/<topic>.md`, and is written before the code.
 | goodshed: the registry for function code (partly built) | [goodshed](goodshed.md) |
 | trainset: the platform on one machine (being built) | [trainset](trainset.md) |
 | signalbox: the control plane (being built) | [signalbox](signalbox.md) |
-| Health and usage in one view (designed) | [health and usage](health-usage.md) |
+| Health and usage in one view (built) | [health and usage](health-usage.md) |
+| Deleting a tenant (decided, not built) | [deleting a tenant](tenant-deletion.md) |
 | gatehouse: the API gateway (decided, not built) | [gatehouse](gatehouse.md) |
 | logbook: logs of functions and components (decided, not built) | [logbook](logbook.md) |
 | Resource names and the permissions model (proposed) | in [stationmaster](stationmaster.md) |
