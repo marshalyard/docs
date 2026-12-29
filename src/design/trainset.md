@@ -104,6 +104,7 @@ components:
 - **`enabled: false`** leaves a component out, and `version` picks another one than the tested, with a warning.
 - **Secrets** go in an `env_file`, and `config` names them as `${NAME}`. trainset refuses such a file if others can
   read it.
+- signalbox is installed now. roundhouse takes its functions from it, unless `trainset.yaml` writes them.
 - Functions and routes are written here only until signalbox exists. They then move there, and `trainset.yaml`
   keeps only what concerns the machine.
 

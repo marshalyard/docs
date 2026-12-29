@@ -2,6 +2,15 @@
 
 What changed in trainset and why, newest first.
 
+## 2026-12-29: signalbox is installed
+
+trainset installs [signalbox](signalbox.md) and connects roundhouse to it, so that a function can be declared with
+`yard`. It also moves to stationmaster 0.4.1, roundhouse 0.12.0 and pointsman 0.7.1.
+
+An installation whose `trainset.yaml` writes functions for roundhouse keeps running those, and none from `yard`, as
+roundhouse takes them from one place. Upgrading an installation with data in it has still not been tried.
+[Pull request](https://github.com/marshalyard/trainset/pull/5)
+
 ## 2026-12-28: Backup and restore
 
 `trainset backup` stops the components for a moment and copies what they store into one file. `trainset restore <file>`
