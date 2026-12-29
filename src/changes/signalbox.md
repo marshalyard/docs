@@ -2,6 +2,11 @@
 
 What changed in signalbox and why, newest first.
 
+## 2026-12-29: trainset installs it
+
+[trainset](trainset.md) v0.4.0 installs signalbox and connects roundhouse to it. The README says so.
+[Pull request](https://github.com/marshalyard/signalbox/pull/3)
+
 ## 2026-12-29: An image
 
 signalbox is released like the other components, as `ghcr.io/marshalyard/signalbox`, with `yard` in the same image.
