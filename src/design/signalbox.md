@@ -264,6 +264,8 @@ not be reachable from the internet.
 
 ## Health and usage
 
+The [design of health and usage](health-usage.md) says more.
+
 Components report both over the same connection, which settles an open question in
 [observability](../architecture/observability.md). Today's reports hold neither, so telegraph gets new fields for them.
 
