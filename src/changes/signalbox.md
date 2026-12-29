@@ -2,6 +2,12 @@
 
 What changed in signalbox and why, newest first.
 
+## 2026-12-29: `yard` pushes the code
+
+The second step of the [design](../design/signalbox.md#code): `code` can name a `.wasm` file or a tag. `yard` pushes
+the file to goodshed, or looks the tag up there, and sends signalbox the digest, so one `yard apply` takes a function
+from its file to running. signalbox itself never holds code. [Pull request](https://github.com/marshalyard/signalbox/pull/4)
+
 ## 2026-12-29: trainset installs it
 
 [trainset](trainset.md) v0.4.0 installs signalbox and connects roundhouse to it. The README says so.
