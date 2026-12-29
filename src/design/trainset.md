@@ -53,7 +53,7 @@ The script does two things: it puts the program `trainset` in place after compar
 | `trainset up` | make the platform as the file says; the same command installs, changes and repairs |
 | `trainset plan` | show what `up` would change, and change nothing |
 | `trainset status` | each component: version, health, connected to stationmaster, space used |
-| `trainset update` | get the newest trainset, which brings a newer tested set, back up, then `up` |
+| `trainset update` | get the newest trainset, which brings a newer tested set; if that changes something, back up, then `up` |
 | `trainset backup`, `trainset restore <file>` | all components together |
 | `trainset token --for goodshed` | a token of the owner, for `docker login` or ORAS |
 | `trainset stationmaster <arguments>` | its command line, such as `apply -f shop.yaml`, with the owner's key |
@@ -206,7 +206,8 @@ comes [behind the same proxy](gatehouse.md#tls).
 A release of trainset contains one [set](../adr/0006-versions-and-releases.md): a version and an image digest for
 each component, which have passed the end-to-end tests together. So the version of trainset is the version of the platform.
 
-`trainset update` replaces the program, makes a backup, and updates stationmaster first and then the others one by one.
+`trainset update` replaces the program, after comparing its checksum and checking that it says it is that version. The
+new program then makes a backup, if anything differs, and updates stationmaster first and then the others one by one.
 If one does not become ready, it stops there, shows that component's log, and leaves the others as they are.
 
 **It does not go back by itself.** An older version may not read what a newer one wrote, and restoring the backup would lose the
@@ -226,8 +227,8 @@ short stop. On file systems that can share blocks, such as Btrfs, the copy takes
 
 - A backup holds private keys. The file is readable only by root and is **not encrypted**, so take care where it is copied.
 - It is on the same disk. trainset says so, and copying it elsewhere is left to tools such as restic.
-- The backup before an update leaves out goodshed's files, which can be large and are never changed, only added and
-  deleted. A restore from it needs those on the disk.
+- The backup before an update holds everything, as any other. Leaving out goodshed's files, which are large and only
+  added and deleted, would save space, but such a backup could not be restored: a restore needs a place without data.
 - **A restore replaces nothing.** It puts data only where there is none.
 - **All components go back together,** so none has seen a newer state than stationmaster, and `stationmaster restored`
   and `accept` are not needed. The end-to-end test proves it: a permission changed after the backup is taken back in a
@@ -287,7 +288,7 @@ first. trainset calls the command `docker`, so it needs no library for that.
 2. **`up` and `plan`** on a machine that has Docker, reachable only from itself. The end-to-end test. Done.
 3. **`install.sh`**, installing Docker, `status`, `down`, `remove` and `token`. This meets the goal of stage 3c, together
    with [a page that leads to the first function](../first-function.md). Done, but `status` says nothing about sleeping yet.
-4. **Backup, restore and update.** Backup and restore are done.
+4. **Backup, restore and update.** Done.
 5. **`open`** with TLS, and what this needs in goodshed's documents.
 
 After step 4 the platform is used for something real, before more is built.

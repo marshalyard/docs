@@ -2,6 +2,17 @@
 
 What changed in trainset and why, newest first.
 
+## 2026-12-29: trainset update
+
+`sudo trainset update` gets the newest trainset and brings the platform to its set. It backs up first, so that there is
+a way back before the platform holds anything of value.
+
+- The backup holds everything. The [design](../design/trainset.md) had it leave out goodshed's files, but it could not
+  have been restored then, so the design is changed.
+- With nothing to change, nothing is backed up or restarted.
+- The end-to-end test updates an installation of v0.5.0 with a function in it.
+  [Pull request](https://github.com/marshalyard/trainset/pull/9)
+
 ## 2026-12-29: The first function is declared with yard
 
 The page [A first function](../first-function.md) declares the function and its subscription with `yard`, which pushes
