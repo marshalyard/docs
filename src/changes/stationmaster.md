@@ -2,6 +2,11 @@
 
 What changed in stationmaster and why, newest first.
 
+## 2026-12-30: A tenant's name is used only once
+
+The first step of [deleting a tenant](../design/tenant-deletion.md#delivery-order): a new tenant cannot have the name of
+a deleted one, so it cannot get what other components still keep under it. [Pull request](https://github.com/marshalyard/stationmaster/pull/6)
+
 ## 2026-12-28: Shared code moved to telegraph
 
 The code that talks to the API from the command line and the code that keeps the database are now in
