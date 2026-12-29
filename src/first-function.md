@@ -55,7 +55,7 @@ yard() {
   sudo docker run --rm --network host --user "$(id -u):$(id -g)" -v "$PWD:/work:ro" -w /work \
     -v "$HOME/.config/marshalyard/operator.key:/key:ro" -e STATIONMASTER_KEY=/key \
     -e STATIONMASTER_ACCOUNT=stationmaster::account/owner \
-    --entrypoint /usr/local/bin/yard ghcr.io/marshalyard/signalbox:0.3.0 "$@"
+    --entrypoint /usr/local/bin/yard ghcr.io/marshalyard/signalbox:0.5.0 "$@"
 }
 ```
 
@@ -115,6 +115,18 @@ moment later, roundhouse has counted two calls: yours, and the event.
 ```sh
 curl -s http://localhost:8090/metrics | grep roundhouse_calls_total
 ```
+
+## 7. See how it is
+
+The components tell signalbox every 15 s how they are and what was used, so give it half a minute.
+
+```sh
+yard status
+yard usage
+```
+
+`yard status` shows each component as `ready`, or says why not. `yard usage` shows what the tenant `default` used in the
+last 7 days: two calls of the function, one delivery, and one event received.
 
 ## What next
 

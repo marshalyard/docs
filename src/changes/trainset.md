@@ -2,6 +2,12 @@
 
 What changed in trainset and why, newest first.
 
+## 2026-12-29: `yard status` and `yard usage`
+
+The last step of the [health and usage design](../design/health-usage.md): a set with signalbox 0.5.0, roundhouse 0.14.0
+and pointsman 0.10.0. The end-to-end test checks that every component is ready and that a call and an event are counted,
+also the first of these after an update. [Pull request](https://github.com/marshalyard/trainset/pull/11)
+
 ## 2026-12-29: Room for more connections
 
 Running trainset on a laptop showed pointsman warning that it serves at most 480 connections, as Docker gives a

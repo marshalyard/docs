@@ -1,6 +1,6 @@
 # Health and usage
 
-Status: **being built**: steps 1 to 5 of the [delivery order](#delivery-order). Every number is a starting guess.
+Status: **built**, in the order [below](#delivery-order). Every number is a starting guess.
 
 It fills in [signalbox's short section](signalbox.md#health-and-usage) and is most of its delivery step 5.
 
@@ -46,7 +46,8 @@ How usage and health get to signalbox:
 **A**, as the signalbox design proposed. It settles the open question in [observability](../architecture/observability.md).
 
 stationmaster and goodshed are not told what to run, so they do not connect. signalbox **asks their `/readyz`** every
-15 s, at addresses in its file: that of stationmaster, which it has already, and `goodshed`. Connecting them only to report would give stationmaster, which
+15 s, at addresses in its file: that of stationmaster, which it has already, and `goodshed`, which is
+`http://goodshed:8070` unless it says another, as in trainset. Connecting them only to report would give stationmaster, which
 everything depends on, a dependency on signalbox. The price is that their version is not shown; `trainset status`
 shows it.
 
@@ -132,7 +133,7 @@ Each is a pull request of its own.
 3. **roundhouse** and **pointsman:** report their health. *`yard status` is complete.*
 4. **signalbox:** keep usage, and `yard usage`.
 5. **roundhouse** and **pointsman:** report their usage. *`yard usage` shows numbers.*
-6. **trainset:** the new versions, goodshed's address, and the end-to-end test.
+6. **trainset:** the new versions, and the end-to-end test.
 
 ## Decided on 2026-12-29
 
