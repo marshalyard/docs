@@ -2,6 +2,12 @@
 
 What changed in pointsman and why, newest first.
 
+## 2026-12-29: Subscriptions from signalbox
+
+pointsman can take its destinations and routes from [signalbox](../design/signalbox.md), one `subscription` each. It
+accepts nothing until it knows them all, and removing one delivers what waits first. A tenant is there while it has a
+subscription. signalbox does not send them yet. [Pull request](https://github.com/marshalyard/pointsman/pull/29)
+
 ## 2026-12-28: A retry never comes early
 
 A retry could come up to 1 ms sooner than its wait, or than the `Retry-After` of the receiver, said. The due time is now
