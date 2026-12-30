@@ -2,6 +2,10 @@
 
 What changed in stationmaster and why, newest first.
 
+## 2026-12-30: deleting a tenant waits for logbook
+
+See [deleting a tenant](../design/tenant-deletion.md). [Pull request](https://github.com/marshalyard/stationmaster/pull/9)
+
 ## 2026-12-30: developers may search logs, and logbook connects
 
 Part of step 4 of the [logbook design](../design/logbook.md#delivery-order). `admin` and `developer` of a new tenant have

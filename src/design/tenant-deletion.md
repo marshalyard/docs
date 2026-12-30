@@ -45,7 +45,7 @@ copy of the tenant's data.
    `confirm` it is refused. `stationmaster delete tenant` asks for it at the terminal.
 2. **Closed.** stationmaster removes the tenant's accounts, groups, roles, policies and limit, so none of them can
    sign in any more, and refuses to make anything in it. The tenant is `deleting`.
-3. **Told.** stationmaster sends signalbox, pointsman and goodshed one more item, `deletion/shop`, over the connection
+3. **Told.** stationmaster sends signalbox, pointsman, goodshed and logbook one more item, `deletion/shop`, over the connection
    that already brings them the permissions.
 4. **Removed.** Each removes its part and reports `working`, then done. These reports exist already.
 5. **Gone.** When every one that is registered has said done, the tenant is gone. Until then `GET` shows what it waits
@@ -56,6 +56,7 @@ copy of the tenant's data.
 | signalbox | subscriptions, then functions, as if each had been deleted, so roundhouse and pointsman let go of them; then usage |
 | pointsman | what waits for the tenant's destinations, their retries and dead letters, **without delivering**; then its destinations |
 | goodshed | the tenant's folder: images, files, uploads |
+| logbook | the lines of the tenant, and it takes no more of them |
 | roundhouse | nothing of its own. signalbox takes its functions, and what it had fetched expires |
 
 ## What stays

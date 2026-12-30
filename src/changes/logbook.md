@@ -2,6 +2,10 @@
 
 What changed in logbook and why, newest first.
 
+## 2026-12-30: a deleted tenant's lines are removed
+
+Part of step 6 of the [delivery order](../design/logbook.md#delivery-order). [Pull request](https://github.com/marshalyard/logbook/pull/7)
+
 ## 2026-12-30: each tenant has limits, and sees what it used
 
 Part of step 6 of the [delivery order](../design/logbook.md#delivery-order): an allowance a day, a number of things, a
