@@ -2,6 +2,12 @@
 
 What changed in logbook and why, newest first.
 
+## 2026-12-31: logbook and stationmaster have lines too
+
+Part of step 7 of the [delivery order](../design/logbook.md#delivery-order). logbook keeps what it says itself, and
+takes the lines of stationmaster, which it knows by the public key in its config.
+[Pull request](https://github.com/marshalyard/logbook/pull/9)
+
 ## 2026-12-30: Lines can be deleted
 
 The first piece of step 7 of the [logbook design](../design/logbook.md#delivery-order). Someone with
