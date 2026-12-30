@@ -2,6 +2,13 @@
 
 What changed in trainset and why, newest first.
 
+## 2026-12-30: A tenant can be deleted
+
+The last step of [deleting a tenant](../design/tenant-deletion.md#delivery-order): the set moves to stationmaster 0.5.0,
+goodshed 0.7.0, signalbox 0.6.0 and pointsman 0.11.0, and the end-to-end test deletes a tenant that has a function, a
+subscription and waiting events. `update` makes a backup first, as before; the older stationmaster cannot open the
+database that the new one has written. [Pull request](https://github.com/marshalyard/trainset/pull/12)
+
 ## 2026-12-29: `yard status` and `yard usage`
 
 The last step of the [health and usage design](../design/health-usage.md): a set with signalbox 0.5.0, roundhouse 0.14.0
