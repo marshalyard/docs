@@ -2,6 +2,11 @@
 
 What changed in signalbox and why, newest first.
 
+## 2026-12-30: yard logs --follow
+
+Step 5 of the [logbook design](../design/logbook.md#delivery-order): lines are shown as they are written, which meets
+the goal of the stage. [Pull request](https://github.com/marshalyard/signalbox/pull/10)
+
 ## 2026-12-30: yard logs
 
 Ends step 4 of the [logbook design](../design/logbook.md#delivery-order). `yard logs function/resize` shows what a
