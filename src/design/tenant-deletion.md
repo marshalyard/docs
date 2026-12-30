@@ -1,6 +1,6 @@
 # Deleting a tenant
 
-Status: **being built**; decided on 2026-12-30. Built: steps 1 to 5 of the [delivery order](#delivery-order).
+Status: **being built**; decided on 2026-12-30. Built: steps 1 to 6 of the [delivery order](#delivery-order).
 
 ## Purpose
 
@@ -10,13 +10,14 @@ new tenant of the same name gets all of it, with the secrets that roundhouse has
 
 ```
 $ stationmaster delete tenant shop
-This removes the tenant shop for good: its users and accounts, functions, subscriptions, code,
-waiting events, dead letters and usage. The name cannot be used again.
+This removes the tenant shop for good: its accounts, groups, roles and policies, functions,
+subscriptions, code, waiting events, dead letters and usage. The name cannot be used again.
 Type the name of the tenant to go on: shop
 waiting for  signalbox, pointsman, goodshed
 deleted      shop
 
-Still yours to remove: variables that start with TENANT_SHOP__ in the files of roundhouse.
+Still yours to remove: variables that start with TENANT_SHOP__ in the files of roundhouse,
+and functions or destinations of this tenant that are written in the config of roundhouse or pointsman.
 ```
 
 **Goals**
@@ -40,9 +41,9 @@ copy of the tenant's data.
 
 ## How it goes
 
-1. **Confirmed.** `DELETE /v1/tenants/shop?confirm=shop`, which takes `stationmaster:DeleteTenant`. Without the name in
+1. **Confirmed.** `DELETE /v1/tenant/shop?confirm=shop`, which takes `stationmaster:DeleteTenant`. Without the name in
    `confirm` it is refused. `stationmaster delete tenant` asks for it at the terminal.
-2. **Closed.** stationmaster removes the tenant's users, accounts, groups, roles, policies and limit, so none of them can
+2. **Closed.** stationmaster removes the tenant's accounts, groups, roles, policies and limit, so none of them can
    sign in any more, and refuses to make anything in it. The tenant is `deleting`.
 3. **Told.** stationmaster sends signalbox, pointsman and goodshed one more item, `deletion/shop`, over the connection
    that already brings them the permissions.
@@ -59,6 +60,7 @@ copy of the tenant's data.
 
 ## What stays
 
+- **Users,** who belong to the whole installation. They are no longer in any group of the tenant.
 - **The record of changes** in stationmaster and signalbox: who did what, including the deletion. It is how the name is
   known to have been used.
 - **Backups** made before, until they are thrown away.

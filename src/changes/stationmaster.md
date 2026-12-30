@@ -2,6 +2,14 @@
 
 What changed in stationmaster and why, newest first.
 
+## 2026-12-30: Deleting a tenant
+
+Step 6 of [deleting a tenant](../design/tenant-deletion.md#delivery-order): `stationmaster delete tenant`, which asks
+for the name, removes the tenant's accounts, groups, roles, policies and limit, tells signalbox, pointsman and goodshed,
+and waits until each has removed its part. A tenant that still had things of its own used to be refused; a confirmed
+deletion now takes them along. An older stationmaster cannot open the database once this one has. A component that is
+older than the deletion holds it up and says so. [Pull request](https://github.com/marshalyard/stationmaster/pull/7)
+
 ## 2026-12-30: A tenant's name is used only once
 
 The first step of [deleting a tenant](../design/tenant-deletion.md#delivery-order): a new tenant cannot have the name of
