@@ -1,6 +1,6 @@
 # logbook
 
-Status: **being built**: step 3 of the [delivery order](#delivery-order), the store is complete but for deleting lines; rewritten on 2026-12-30 around a store of our own. Every number is a starting guess, unless it says measured.
+Status: **being built**: step 4 of the [delivery order](#delivery-order), logbook takes lines in and answers for them; rewritten on 2026-12-30 around a store of our own. Every number is a starting guess, unless it says measured.
 
 ## Purpose
 
@@ -335,6 +335,9 @@ knows where each one is. That belongs to [several machines](../plan.md#m10-it-gr
 | `limit` | `200` | at most 1,000; more through the `Link` header |
 | `follow` | | keep the connection open for new lines |
 
+A time is such as `2026-12-30T15:04:05Z`, and `about` is the whole name or what follows the tenant. The headers
+`logbook-left-out` and `logbook-incomplete` say that something is not shown. Pages through `Link` are not built yet.
+
 The answer is one JSON object per line of text (`application/x-ndjson`). The rest follows the [API
 conventions](../architecture/api.md). There is no query language: a query from outside would have to be made
 safe, and the parameters cover what is needed.
@@ -443,7 +446,7 @@ trainset adds one container. logbook listens on port 8030, bound to this machine
 
 ## What the others need first
 
-- **telegraph:** the log call, the queue, the rule about who may write about what, and the record files that pointsman
+- **telegraph:** the log call, the queue, and the record files that pointsman
   has today, so that pointsman and the store share them.
 - **roundhouse:** an ID and a trace ID for every call, and the event's ID from the request.
 - **stationmaster:** the actions `logbook:ReadLines` and `logbook:DeleteLines`, in the ready-made policies `admin` and

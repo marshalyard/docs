@@ -2,6 +2,11 @@
 
 What changed in logbook and why, newest first.
 
+## 2026-12-30: logbook takes lines in and answers for them
+
+Part of step 4 of the [delivery order](../design/logbook.md#delivery-order): components send lines, each only about its
+own things, and those with `logbook:ReadLines` read them. Nothing sends yet. [Pull request](https://github.com/marshalyard/logbook/pull/3)
+
 ## 2026-12-30: Lines are sealed into compressed parts
 
 Step 3 of the [delivery order](../design/logbook.md#delivery-order): parts with a filter for each block, compressed with
