@@ -2,6 +2,12 @@
 
 What changed in signalbox and why, newest first.
 
+## 2026-12-30: What a deleted tenant had is removed
+
+Step 3 of [deleting a tenant](../design/tenant-deletion.md#delivery-order): signalbox removes the subscriptions of a
+deleted tenant, then its functions, then what was counted of it, and refuses to create anything in it. No released
+stationmaster tells of a deletion yet. [Pull request](https://github.com/marshalyard/signalbox/pull/8)
+
 ## 2026-12-29: Usage, and `yard usage`
 
 The fourth step of the [health and usage design](../design/health-usage.md): signalbox turns the running totals of
