@@ -2,6 +2,12 @@
 
 What changed in telegraph and why, newest first.
 
+## 2026-12-30: Log lines can be sent to logbook
+
+The first part of step 4 of [logbook](../design/logbook.md#sending): a queue that never makes a call wait, with a share
+for each thing, sending as OpenTelemetry logs, signed, and a `logbook` config section. No component sends yet.
+[Pull request](https://github.com/marshalyard/telegraph/pull/19)
+
 ## 2026-12-30: Files of records that survive a crash
 
 The start of step 2 of [logbook](../design/logbook.md#delivery-order): `records` is pointsman's record format and
