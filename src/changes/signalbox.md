@@ -2,6 +2,12 @@
 
 What changed in signalbox and why, newest first.
 
+## 2026-12-30: yard logs delete
+
+`yard logs delete function/resize --since 10m --until 0s` removes the lines of one function between two times, as
+the [logbook design](../design/logbook.md#secrets-in-logs) has it for a secret that was printed.
+[Pull request](https://github.com/marshalyard/signalbox/pull/12)
+
 ## 2026-12-30: yard status shows logbook
 
 One of the things the [logbook design](../design/logbook.md#what-the-others-need-first) needs from others. A new

@@ -408,7 +408,7 @@ A function can print a password. No program can find that reliably, so there is 
   thing and both times have to be said. The
   store first seals what is open, then writes the parts that have such lines anew, without them, so they are no longer
   on the disk, and they are not taken again if resent. A damaged part stops it, as it cannot be said to be without them. Each use is itself
-  written down, with who did it. The secret must still be changed, as someone may have read it, and it can be in
+  written down, with who did it. With `yard` it is `yard logs delete function/resize --since 10m --until 0s`. The secret must still be changed, as someone may have read it, and it can be in
   Docker's own log.
 
 ## When things fail
