@@ -2,6 +2,12 @@
 
 What changed in telegraph and why, newest first.
 
+## 2026-12-30: Files of records that survive a crash
+
+The start of step 2 of [logbook](../design/logbook.md#delivery-order): `records` is pointsman's record format and
+recovery, moved here so that pointsman and logbook's store share it. The format on disk is unchanged.
+[Pull request](https://github.com/marshalyard/telegraph/pull/18)
+
 ## 2026-12-30: Log lines with the time and the call
 
 The first part of step 1 of [logbook](../design/logbook.md#delivery-order): `log` writes a line with its time, what it
