@@ -2,6 +2,11 @@
 
 What changed in logbook and why, newest first.
 
+## 2026-12-30: Lines are sealed into compressed parts
+
+Step 3 of the [delivery order](../design/logbook.md#delivery-order): parts with a filter for each block, compressed with
+zstd. On a Mac, 200,000 lines take 8 MB, and a rare text in 7 million lines is found in 0.65 s. [Pull request](https://github.com/marshalyard/logbook/pull/2)
+
 ## 2026-12-30: The store writes and reads lines
 
 Step 2 of the [delivery order](../design/logbook.md#delivery-order): a folder for each tenant and day, recovery after a

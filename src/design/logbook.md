@@ -1,6 +1,6 @@
 # logbook
 
-Status: **being built**: step 2 of the [delivery order](#delivery-order), the store without compression; rewritten on 2026-12-30 around a store of our own. Every number is a starting guess, unless it says measured.
+Status: **being built**: step 3 of the [delivery order](#delivery-order), the store is complete but for deleting lines; rewritten on 2026-12-30 around a store of our own. Every number is a starting guess, unless it says measured.
 
 ## Purpose
 
@@ -164,8 +164,9 @@ last whole line. It goes from the newest day back, and stops as soon as it has e
 **Concurrency.** One task for each tenant writes. A part is never changed in place, so any number of readers need no lock; deleting lines
 writes it anew and renames it over the old one. Nothing is shared between tenants.
 
-**Memory.** logbook keeps the indexes of recent parts, without their filters, up to 32 MiB, and reads filters and blocks when asked. It does not keep
-lines.
+**Memory.** Indexes, filters and blocks are read when asked. Keeping the indexes of recent parts, up to 32 MiB, can
+be added if reading them turns out to cost much; so far it takes milliseconds.
+It does not keep lines.
 
 ### Store format
 
@@ -196,7 +197,7 @@ kept, the file is set aside as `.damaged`, and it is counted.
 
 | Piece | Content |
 |---|---|
-| Header, 16 bytes | magic `LGPART`, version (2), compression (1), 3 zero bytes, checksum (4) |
+| Header, 16 bytes | magic `LGPART`, version (2), compression (1, where 1 is zstd), 3 zero bytes, checksum (4) |
 | Blocks | each one's lines, compressed, one after another |
 | Filters | one for each block, one after another |
 | Index | see below |
@@ -298,6 +299,17 @@ the same 200,000 lines in 12 MB and used 177 MiB afterwards (measured on the Mac
 | A rare text in all of that 1 GiB | under 1 s |
 
 A measurement in the repository makes the same lines each time, so that a change that makes it slower or larger is seen.
+
+Measured on the Mac after step 3, with lines like a request log in ten functions:
+
+| | 200,000 lines, 12 MB of text | 7,000,000 lines, 425 MB of text |
+|---|---|---|
+| Lines taken in | 120,000 a second | 104,000 a second |
+| Disk, sealed | 8 MB | 287 MB |
+| One function's newest lines | 2 ms | 6 ms |
+| A rare text in all of them | 18 ms | 0.65 s |
+
+Memory is not measured yet, nor is anything on a Raspberry Pi.
 
 ### More than one machine
 
@@ -490,9 +502,9 @@ yardmaster reads the same API in stage 6.
 6. **Who reads by default:** `admin` and `developer` in a tenant; operators only lines about the installation.
 7. **Replacing known secret values in a function's output:** yes, in step 1, for values of at least 8 characters. The
    documentation must say that it is no protection against a function that prints them in another form.
+8. **Compression:** zstd at level 1, decided on 2026-12-30. On log lines it made parts a little over half the size
+   that LZ4 did, and higher levels were slower without making them smaller.
 
 ## Open questions
 
-- **Compression:** zstd, which is smaller, or LZ4, which is faster and written in Rust. Either is a new dependency.
-  Measured in step 3.
 - **Levels** inside a function's own text, such as JSON with a `level`: later, when a function of ours needs it.
