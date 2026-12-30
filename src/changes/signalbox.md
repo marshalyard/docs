@@ -2,6 +2,12 @@
 
 What changed in signalbox and why, newest first.
 
+## 2026-12-30: yard status shows logbook
+
+One of the things the [logbook design](../design/logbook.md#what-the-others-need-first) needs from others. A new
+setting, `logbook:`, says where it is, and signalbox asks its `/readyz` as it asks goodshed's. It has no default, as an
+installation without a logbook is not missing anything. [Pull request](https://github.com/marshalyard/signalbox/pull/11)
+
 ## 2026-12-30: yard logs --follow
 
 Step 5 of the [logbook design](../design/logbook.md#delivery-order): lines are shown as they are written, which meets

@@ -51,6 +51,8 @@ stationmaster and goodshed are not told what to run, so they do not connect. sig
 everything depends on, a dependency on signalbox. The price is that their version is not shown; `trainset status`
 shows it.
 
+[logbook](logbook.md) does not connect either. It is asked in the same way, where the config says where it is.
+
 ## What a component reports
 
 The report gets three new fields. Older servers ignore them, and older components leave them out.
