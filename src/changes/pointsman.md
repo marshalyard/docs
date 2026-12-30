@@ -2,6 +2,11 @@
 
 What changed in pointsman and why, newest first.
 
+## 2026-12-30: The log's records come from telegraph
+
+The record format and recovery of the log are now in telegraph, where [logbook](../design/logbook.md) uses them too.
+The files on disk are unchanged. [Pull request](https://github.com/marshalyard/pointsman/pull/33)
+
 ## 2026-12-30: What a deleted tenant had is thrown away
 
 Step 4 of [deleting a tenant](../design/tenant-deletion.md#delivery-order): pointsman removes what waits for a deleted
