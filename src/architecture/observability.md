@@ -39,8 +39,8 @@ One request or event can be followed through every component it passes.
 ## Logs
 
 **logbook** (planned, [stage 4b](../roadmap.md#stage-4b-logbook-logs)) keeps what functions and
-components write, so that a developer can read a function's output without access to the machine. An
-existing tool stores the lines. A tenant reads only its own, and has a limit on their size and age. Until
+components write, so that a developer can read a function's output without access to the machine.
+logbook stores the lines itself. A tenant reads only its own, and has a limit on their size and age. Until
 then, they go to each component's standard error. The [logbook design](../design/logbook.md) says what comes next.
 
 ## Usage

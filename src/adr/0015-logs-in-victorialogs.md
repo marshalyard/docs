@@ -1,6 +1,6 @@
 # 15. Logs are stored in VictoriaLogs, behind our own logbook
 
-Status: Accepted, 2026-12-28
+Status: Replaced by [ADR 17](0017-own-log-store.md) on 2026-12-30; accepted on 2026-12-28
 
 ## Context
 

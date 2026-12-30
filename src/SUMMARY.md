@@ -59,4 +59,5 @@
     - [14. Our own gateway, behind an existing TLS server](adr/0014-own-gateway-behind-caddy.md)
     - [15. Logs in VictoriaLogs, behind logbook](adr/0015-logs-in-victorialogs.md)
     - [16. A small helper holds the container engine](adr/0016-turntable-holds-the-engine.md)
+    - [17. logbook has its own store](adr/0017-own-log-store.md)
     - [Template](adr/template.md)

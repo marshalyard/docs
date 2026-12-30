@@ -155,14 +155,14 @@ versioning are written down too. Every resource belongs to a
 - **Done when:** a developer runs `yard logs function/resize --follow` and sees what that function wrote,
   with the time and the trace, and cannot see another tenant's lines.
 - **How:** roundhouse and the other components mark each line with its tenant, function, call and trace
-  ID, and telegraph sends them, as it does traces. Calls never wait for a log: if the store is down,
+  ID, and telegraph sends them, as it does traces. Calls never wait for a log: if logbook is down,
   lines are dropped and counted.
-- An existing tool stores and searches them. Ours is what surrounds it: tenants, permissions through
-  stationmaster, and the API that `yard` and yardmaster read from.
+- logbook stores and searches them itself, in compressed blocks, with tenants, permissions through
+  stationmaster, and the API that `yard` and yardmaster read from ([ADR 17](adr/0017-own-log-store.md)).
 - Each tenant has a limit on size and age, so that one noisy function cannot fill the disk.
 - stationmaster's record of changes stays separate, as it may never lose a line.
-- **To design:** which store (VictoriaLogs and Loki are the first to compare, also on ARM), and how to
-  search. Alarms come later, as events that a function can receive.
+- Alarms come later, as events that a function can receive.
+- **More:** [logbook design](design/logbook.md).
 
 ### Stage 5: gatehouse, API gateway
 
