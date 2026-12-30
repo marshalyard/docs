@@ -2,6 +2,12 @@
 
 What changed in roundhouse and why, newest first.
 
+## 2026-12-30: Log lines with the time and the call
+
+Step 1 of [logbook](../design/logbook.md#delivery-order). Each line that a function prints has the time, the function,
+the call, the trace and the event's ID, so `docker logs roundhouse | grep call=…` shows one call. Secret values that the
+function was given show as `***`. The lines look different from before. [Pull request](https://github.com/marshalyard/roundhouse/pull/18)
+
 ## 2026-12-29: It counts what is used
 
 The fifth step of the [health and usage design](../design/health-usage.md): roundhouse counts the calls of each function, those that failed or were turned away, and their run time.
