@@ -2,6 +2,12 @@
 
 What changed in telegraph and why, newest first.
 
+## 2026-12-30: Log lines with the time and the call
+
+The first part of step 1 of [logbook](../design/logbook.md#delivery-order): `log` writes a line with its time, what it
+is about, and the call, trace and event where known. Nothing that comes from outside can start a second line or fake a
+field. [Pull request](https://github.com/marshalyard/telegraph/pull/17)
+
 ## 2026-12-30: A component learns that a tenant was deleted
 
 Step 2 of [deleting a tenant](../design/tenant-deletion.md#delivery-order): `Deletions` tells a component what to remove
