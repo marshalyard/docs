@@ -2,6 +2,10 @@
 
 What changed in telegraph and why, newest first.
 
+## 2026-12-30: an answer comes with its headers
+
+For `yard logs`, which says when logbook left something out. [Pull request](https://github.com/marshalyard/telegraph/pull/20)
+
 ## 2026-12-30: Log lines can be sent to logbook
 
 The first part of step 4 of [logbook](../design/logbook.md#sending): a queue that never makes a call wait, with a share
