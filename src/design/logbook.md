@@ -1,6 +1,6 @@
 # logbook
 
-Status: **being built**: step 5 of the [delivery order](#delivery-order), `yard logs --follow` works; rewritten on 2026-12-30 around a store of our own. Every number is a starting guess, unless it says measured.
+Status: **being built**: step 6 of the [delivery order](#delivery-order), the limits are built; rewritten on 2026-12-30 around a store of our own. Every number is a starting guess, unless it says measured.
 
 ## Purpose
 
@@ -384,6 +384,8 @@ goes on. A line should arrive about 1 s after it was printed, most of it telegra
 | All logs on disk | 5 GiB | the oldest day of all goes first |
 | Things with lines, per tenant | 1,000 | further names are refused and counted |
 
+- **What was used** is at `lines/usage`, for those with `logbook:SearchLines` on `logbook:<tenant>:usage`. The bytes of
+  a day are read from its files after a restart; the counts of dropped lines start again.
 - **An operator sets** another age, size or allowance for a tenant in logbook's config.
 - **Above the allowance**, lines are dropped and counted until midnight UTC, and one line says so. Lines of level
   `error` have a tenth of the allowance kept for them, because they matter most when something goes wrong.

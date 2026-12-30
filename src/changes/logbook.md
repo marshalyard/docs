@@ -2,6 +2,11 @@
 
 What changed in logbook and why, newest first.
 
+## 2026-12-30: each tenant has limits, and sees what it used
+
+Part of step 6 of the [delivery order](../design/logbook.md#delivery-order): an allowance a day, a number of things, a
+size for everything, and `lines/usage`. [Pull request](https://github.com/marshalyard/logbook/pull/6)
+
 ## 2026-12-30: lines can be followed
 
 Step 5 of the [delivery order](../design/logbook.md#delivery-order): a request with `follow` goes on with each line as it
