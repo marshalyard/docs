@@ -2,6 +2,12 @@
 
 What changed in telegraph and why, newest first.
 
+## 2026-12-30: info!, warn! and error!
+
+The first piece of the components' own lines, step 7 of the [logbook design](../design/logbook.md#sending). They print
+what `eprintln!` printed, and send it to logbook as a line about the component, or about a thing that it looks after.
+[Pull request](https://github.com/marshalyard/telegraph/pull/22)
+
 ## 2026-12-30: an answer can be read as it comes
 
 For `yard logs --follow`. [Pull request](https://github.com/marshalyard/telegraph/pull/21)
