@@ -2,6 +2,11 @@
 
 What changed in trainset and why, newest first.
 
+## 2026-12-30: yard status shows logbook
+
+The set moves to signalbox 0.9.0, and signalbox is told where logbook is, so that it can ask how it is.
+[Pull request](https://github.com/marshalyard/trainset/pull/14)
+
 ## 2026-12-30: Logs
 
 Step 6 of the [logbook design](../design/logbook.md#delivery-order) ends with logbook in the set, as it now limits what
