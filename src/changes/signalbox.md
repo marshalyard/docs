@@ -2,6 +2,11 @@
 
 What changed in signalbox and why, newest first.
 
+## 2026-12-30: yard logs
+
+Ends step 4 of the [logbook design](../design/logbook.md#delivery-order). `yard logs function/resize` shows what a
+function printed. [Pull request](https://github.com/marshalyard/signalbox/pull/9)
+
 ## 2026-12-30: What a deleted tenant had is removed
 
 Step 3 of [deleting a tenant](../design/tenant-deletion.md#delivery-order): signalbox removes the subscriptions of a
