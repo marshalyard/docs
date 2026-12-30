@@ -2,6 +2,11 @@
 
 What changed in trainset and why, newest first.
 
+## 2026-12-30: Lines can be deleted
+
+The set moves to logbook 0.7.0 and signalbox 0.10.0, so `yard logs delete` removes the lines of a function. The
+end-to-end test deletes one and checks that it is gone. [Pull request](https://github.com/marshalyard/trainset/pull/15)
+
 ## 2026-12-30: yard status shows logbook
 
 The set moves to signalbox 0.9.0, and signalbox is told where logbook is, so that it can ask how it is.
