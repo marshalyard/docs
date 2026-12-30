@@ -24,6 +24,7 @@
 - [trainset changes](changes/trainset.md)
 - [telegraph changes](changes/telegraph.md)
 - [signalbox changes](changes/signalbox.md)
+- [logbook changes](changes/logbook.md)
 
 # Technical designs
 

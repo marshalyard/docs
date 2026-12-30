@@ -1,6 +1,6 @@
 # logbook
 
-Status: **decided, not built**; rewritten on 2026-12-30 around a store of our own. Every number is a starting guess, unless it says measured.
+Status: **being built**: step 2 of the [delivery order](#delivery-order), the store without compression; rewritten on 2026-12-30 around a store of our own. Every number is a starting guess, unless it says measured.
 
 ## Purpose
 
@@ -276,9 +276,8 @@ pub struct Found {
 }
 ```
 
-- **Writing:** `add` hands the batch to the writer of that owner through a queue of fixed length and waits for the
-  answer. A full queue makes `add` wait, and logbook then answers `503` after a time limit. The writer also seals, so
-  no two tasks ever write in one folder. Disk work runs on threads that may block.
+- **Writing:** each owner has one writer behind a lock, and `add` waits its turn. logbook answers `503` if that takes
+  too long. The writer also seals, so no two tasks ever write in one folder. Disk work runs on threads that may block.
 - **Reading:** `search` lists the files, skips an open file whose part is there, and lists again if a file it listed is
   gone. It stops at the query's time limit.
 - **Errors** are few: no room on the disk, damaged, and any other error from the system. Permissions, limits and
