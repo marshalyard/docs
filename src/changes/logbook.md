@@ -2,6 +2,11 @@
 
 What changed in logbook and why, newest first.
 
+## 2026-12-30: lines can be followed
+
+Step 5 of the [delivery order](../design/logbook.md#delivery-order): a request with `follow` goes on with each line as it
+is stored. [Pull request](https://github.com/marshalyard/logbook/pull/5)
+
 ## 2026-12-30: reading needs `logbook:SearchLines`
 
 It was `logbook:ReadLines`, which a viewer would have had through `*:Read*`. [Pull request](https://github.com/marshalyard/logbook/pull/4)

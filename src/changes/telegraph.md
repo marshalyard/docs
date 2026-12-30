@@ -2,6 +2,10 @@
 
 What changed in telegraph and why, newest first.
 
+## 2026-12-30: an answer can be read as it comes
+
+For `yard logs --follow`. [Pull request](https://github.com/marshalyard/telegraph/pull/21)
+
 ## 2026-12-30: an answer comes with its headers
 
 For `yard logs`, which says when logbook left something out. [Pull request](https://github.com/marshalyard/telegraph/pull/20)

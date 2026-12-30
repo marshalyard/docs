@@ -1,6 +1,6 @@
 # logbook
 
-Status: **being built**: step 4 of the [delivery order](#delivery-order), roundhouse sends what functions print, and `yard logs` shows it; rewritten on 2026-12-30 around a store of our own. Every number is a starting guess, unless it says measured.
+Status: **being built**: step 5 of the [delivery order](#delivery-order), logbook can be followed; rewritten on 2026-12-30 around a store of our own. Every number is a starting guess, unless it says measured.
 
 ## Purpose
 
