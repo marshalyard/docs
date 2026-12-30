@@ -349,13 +349,13 @@ $ yard logs function/resize --since 10m
 15:04:07.802        312 lines are missing here
 ```
 
-**Permission** is `logbook:ReadLines` on the thing itself, such as `roundhouse:shop:function/resize`. So a policy can
+**Permission** is `logbook:SearchLines` on the thing itself, such as `roundhouse:shop:function/resize`. So a policy can
 allow the logs of one function and not of another, and an explicit deny wins as everywhere.
 
 - **For several things at once**, logbook knows every name that has lines. It decides for each, and reads from the
   store only those that are allowed. A denied function is missing from the result and from `about`. The answer says that
   something was left out, not what.
-- **The ready-made policies** `admin` and `developer` get it. Being allowed to *call* a function does not include
+- **The ready-made policies** `admin` and `developer` get it. `viewer` does not, which is why it is not named `Read…`: a viewer may do every `*:Read*`. Being allowed to *call* a function does not include
   reading its logs.
 - **Operators** read lines about the installation. Inside a tenant they see nothing without being in one of its
   groups, as [stationmaster](stationmaster.md) has it. Whoever controls the machine can read everything.
@@ -449,7 +449,7 @@ trainset adds one container. logbook listens on port 8030, bound to this machine
 - **telegraph:** the log call, the queue, and the record files that pointsman
   has today, so that pointsman and the store share them.
 - **roundhouse:** an ID and a trace ID for every call, and the event's ID from the request.
-- **stationmaster:** the actions `logbook:ReadLines` and `logbook:DeleteLines`, in the ready-made policies `admin` and
+- **stationmaster:** the actions `logbook:SearchLines` and `logbook:DeleteLines`, in the ready-made policies `admin` and
   `developer`, and logbook among those that keep something of a tenant.
 - **signalbox:** asking logbook's `/readyz`, so that `yard status` shows it with the others.
 - **`yard`:** it asks logbook directly and not through signalbox, so logs can be read while signalbox is down.

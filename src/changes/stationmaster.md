@@ -2,6 +2,11 @@
 
 What changed in stationmaster and why, newest first.
 
+## 2026-12-30: developers may search logs, and logbook connects
+
+Part of step 4 of the [logbook design](../design/logbook.md#delivery-order). `admin` and `developer` of a new tenant have
+`logbook:SearchLines`, and `viewer` does not. A tenant from before adds it to `developer`. [Pull request](https://github.com/marshalyard/stationmaster/pull/8)
+
 ## 2026-12-30: Deleting a tenant
 
 Step 6 of [deleting a tenant](../design/tenant-deletion.md#delivery-order): `stationmaster delete tenant`, which asks

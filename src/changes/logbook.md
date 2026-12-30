@@ -2,6 +2,10 @@
 
 What changed in logbook and why, newest first.
 
+## 2026-12-30: reading needs `logbook:SearchLines`
+
+It was `logbook:ReadLines`, which a viewer would have had through `*:Read*`. [Pull request](https://github.com/marshalyard/logbook/pull/4)
+
 ## 2026-12-30: logbook takes lines in and answers for them
 
 Part of step 4 of the [delivery order](../design/logbook.md#delivery-order): components send lines, each only about its
