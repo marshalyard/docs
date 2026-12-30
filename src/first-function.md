@@ -18,12 +18,13 @@ You need Linux with `sudo` and systemd, and git, a C compiler and [Rust](https:/
 curl -fsSL https://github.com/marshalyard/trainset/releases/latest/download/install.sh | sh
 ```
 
-If Docker is missing, it shows how it would install it, and asks. Then it starts five components:
+If Docker is missing, it shows how it would install it, and asks. Then it starts six components:
 
 | | What it does | Port |
 |---|---|---|
 | **stationmaster** | knows who may do what | 8060 |
 | **goodshed** | stores the code of functions | 8070 |
+| **logbook** | keeps what functions print | 8030 |
 | **signalbox** | is told what should exist, and tells the others | 8050 |
 | **roundhouse** | runs functions | 8090 |
 | **pointsman** | receives events and hands them to functions | 8080 |
@@ -55,7 +56,7 @@ yard() {
   sudo docker run --rm --network host --user "$(id -u):$(id -g)" -v "$PWD:/work:ro" -w /work \
     -v "$HOME/.config/marshalyard/operator.key:/key:ro" -e STATIONMASTER_KEY=/key \
     -e STATIONMASTER_ACCOUNT=stationmaster::account/owner \
-    --entrypoint /usr/local/bin/yard ghcr.io/marshalyard/signalbox:0.6.0 "$@"
+    --entrypoint /usr/local/bin/yard ghcr.io/marshalyard/signalbox:0.8.0 "$@"
 }
 ```
 
@@ -123,10 +124,12 @@ The components tell signalbox every 15 s how they are and what was used, so give
 ```sh
 yard status
 yard usage
+yard logs function/order-total
 ```
 
 `yard status` shows each component as `ready`, or says why not. `yard usage` shows what the tenant `default` used in the
-last 7 days: two calls of the function, one delivery, and one event received.
+last 7 days: two calls of the function, one delivery, and one event received. `yard logs` shows what the function
+wrote in the last hour. This one writes nothing, so there is nothing to show until you add a `println!` to it.
 
 ## What next
 

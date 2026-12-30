@@ -132,6 +132,8 @@ components:
 ~/.config/marshalyard/operator.key        who you are to the platform
 ```
 
+[logbook](logbook.md#on-one-machine) is in the set too, and roundhouse sends it the lines of functions.
+
 **Docker Compose** runs the containers ([ADR 13](../adr/0013-trainset-uses-compose.md)). The generated
 files are JSON, which is YAML too, so writing them needs no library. `compose.yaml` is an ordinary one, so Docker's own commands show and explain everything, and the platform does not depend
 on trainset to keep running.

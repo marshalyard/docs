@@ -2,6 +2,14 @@
 
 What changed in trainset and why, newest first.
 
+## 2026-12-30: Logs
+
+Step 6 of the [logbook design](../design/logbook.md#delivery-order) ends with logbook in the set, as it now limits what
+a flood can fill. roundhouse sends it what functions print, and `yard logs` reads it. Backups leave the lines out unless
+`backup: { logs: true }`. The set moves to stationmaster 0.7.0, signalbox 0.8.0, roundhouse 0.16.0 and pointsman
+0.11.1. The end-to-end test reads the line of a failed call, and checks that it is gone after its tenant is deleted.
+[Pull request](https://github.com/marshalyard/trainset/pull/13)
+
 ## 2026-12-30: A tenant can be deleted
 
 The last step of [deleting a tenant](../design/tenant-deletion.md#delivery-order): the set moves to stationmaster 0.5.0,

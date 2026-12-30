@@ -1,6 +1,6 @@
 # logbook
 
-Status: **being built**: step 6 of the [delivery order](#delivery-order), the limits and the deletion of tenants are built; rewritten on 2026-12-30 around a store of our own. Every number is a starting guess, unless it says measured.
+Status: **being built**: steps 1 to 6 of the [delivery order](#delivery-order) are built, and logbook is in trainset's set; rewritten on 2026-12-30 around a store of our own. Every number is a starting guess, unless it says measured.
 
 ## Purpose
 
