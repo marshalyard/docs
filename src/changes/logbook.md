@@ -2,6 +2,12 @@
 
 What changed in logbook and why, newest first.
 
+## 2026-12-30: Lines can be deleted
+
+The first piece of step 7 of the [logbook design](../design/logbook.md#delivery-order). Someone with
+`logbook:DeleteLines` removes the lines about one thing between two times, for the day a function prints a password.
+[Pull request](https://github.com/marshalyard/logbook/pull/8)
+
 ## 2026-12-30: a deleted tenant's lines are removed
 
 Part of step 6 of the [delivery order](../design/logbook.md#delivery-order). [Pull request](https://github.com/marshalyard/logbook/pull/7)
