@@ -1,6 +1,6 @@
 # Deleting a tenant
 
-Status: **being built**; decided on 2026-12-30. Built: steps 1 to 4 of the [delivery order](#delivery-order).
+Status: **being built**; decided on 2026-12-30. Built: steps 1 to 5 of the [delivery order](#delivery-order).
 
 ## Purpose
 

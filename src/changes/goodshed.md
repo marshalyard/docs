@@ -2,6 +2,12 @@
 
 What changed in goodshed and why, newest first.
 
+## 2026-12-30: A deleted tenant's folder is removed
+
+Step 5 of [deleting a tenant](../design/tenant-deletion.md#delivery-order): goodshed refuses every request for a deleted
+tenant, waits for those still running, and removes its folder with images, files and uploads. No released stationmaster
+tells of a deletion yet. [Pull request](https://github.com/marshalyard/goodshed/pull/8)
+
 ## 2026-12-28: TLS and backups
 
 goodshed now comes with two examples that its tests use, for the last step of the
