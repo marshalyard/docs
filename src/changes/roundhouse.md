@@ -2,6 +2,11 @@
 
 What changed in roundhouse and why, newest first.
 
+## 2026-12-30: the lines of functions go to logbook
+
+Part of step 4 of the [logbook design](../design/logbook.md#delivery-order). With a `logbook` section in the config,
+what a function prints can be searched there. [Pull request](https://github.com/marshalyard/roundhouse/pull/19)
+
 ## 2026-12-30: Log lines with the time and the call
 
 Step 1 of [logbook](../design/logbook.md#delivery-order). Each line that a function prints has the time, the function,
