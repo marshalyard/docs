@@ -2,6 +2,13 @@
 
 What changed in pointsman and why, newest first.
 
+## 2026-12-30: What a deleted tenant had is thrown away
+
+Step 4 of [deleting a tenant](../design/tenant-deletion.md#delivery-order): pointsman removes what waits for a deleted
+tenant's destinations, their retries and dead letters, without delivering, then the destinations, and takes no more
+events for it, also when its own config file still names them. No released stationmaster tells of a deletion yet.
+[Pull request](https://github.com/marshalyard/pointsman/pull/32)
+
 ## 2026-12-29: It counts what is used
 
 The fifth step of the [health and usage design](../design/health-usage.md): pointsman counts the events each tenant had accepted, and the deliveries, failed attempts and dead letters of each subscription. With this, `yard usage` shows numbers.
