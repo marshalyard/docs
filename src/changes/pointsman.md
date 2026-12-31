@@ -2,6 +2,10 @@
 
 What changed in pointsman and why, newest first.
 
+## 2026-12-31: lines wait until logbook knows pointsman
+
+Lines that logbook turned away for this are sent again instead of being dropped. [Pull request](https://github.com/marshalyard/pointsman/pull/35)
+
 ## 2026-12-31: pointsman's own lines go to logbook
 
 New `logbook:` setting. A line about a delivery is about its destination, so a tenant can read why one is failing.
