@@ -2,6 +2,10 @@
 
 What changed in logbook and why, newest first.
 
+## 2026-12-31: lines wait until logbook knows logbook
+
+Lines that logbook turned away for this are sent again instead of being dropped. [Pull request](https://github.com/marshalyard/logbook/pull/10)
+
 ## 2026-12-31: logbook and stationmaster have lines too
 
 Part of step 7 of the [delivery order](../design/logbook.md#delivery-order). logbook keeps what it says itself, and
