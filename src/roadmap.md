@@ -25,6 +25,7 @@ Technical details below are the intended direction. Each stage's design may chan
 | 8 | **depot** | object storage | not designed |
 | 9 | **lockers** | key-value tables (NoSQL) | not designed |
 | 10 | **ledger** | SQL databases on demand | not designed |
+| 11 | **ticketoffice** | user pools: the users of the applications built on the platform | not designed |
 
 ## Order from here
 
@@ -204,9 +205,24 @@ Each is useful on its own, and the order may change.
 | 9. **lockers**, NoSQL | a user creates a key-value table that only permitted callers can use | an API with tenants, permissions and expiry around an embedded store |
 | 10. **ledger**, SQL | a user creates a database on demand and connects to it | creates, isolates and backs up SQLite or PostgreSQL databases |
 
-They are built in the order lockers, depot, siding, ledger, after functions can prove who they are to the platform
+### Stage 11: ticketoffice, user pools
+
+- **Done when:** someone signs up for an application that a tenant built on the platform, signs in, and calls a route of
+  it that gatehouse refuses to anyone else.
+- **Like** Amazon Cognito user pools. A tenant makes a pool, and the pool holds its application's users: sign-up,
+  sign-in, resetting a password, and tokens that the application and gatehouse can check.
+- **Not stationmaster.** stationmaster says who may run and manage the platform. These users never get into it, and a
+  tenant has as many as its application has customers. AWS separates IAM and Cognito for the same reason.
+- **How, as first thoughts:** an OpenID Connect provider for each pool, so that ordinary libraries work with it.
+  gatehouse checks its tokens on the routes that ask for them.
+- **After gatehouse,** as signing in happens in a browser, over TLS, at a fixed address.
+- **To design:** what is built and what is reused, as a mistake here hands out other people's accounts
+  ([ADR 3](adr/0003-existing-security-components.md)); how mail is sent for sign-up and password resets; and where the
+  pools are kept.
+
+Stages 7 to 10 are built in the order lockers, depot, siding, ledger, after functions can prove who they are to the platform
 ([why](plan.md#changes-to-the-order)). For lockers and ledger, the work is the service around an existing database engine, not a new
-engine. First thoughts on each are in the [plan](plan.md#briefs).
+engine. First thoughts on each are in the [plan](plan.md#briefs). Where ticketoffice comes among them is not decided.
 
 ## Not yet scheduled
 
