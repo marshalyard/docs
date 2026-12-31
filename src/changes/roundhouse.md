@@ -2,6 +2,11 @@
 
 What changed in roundhouse and why, newest first.
 
+## 2026-12-31: roundhouse's own lines go to logbook
+
+With `logbook:` set, what roundhouse says itself is kept there too, and what it says about one function is among that
+function's lines. [Pull request](https://github.com/marshalyard/roundhouse/pull/20)
+
 ## 2026-12-30: the lines of functions go to logbook
 
 Part of step 4 of the [logbook design](../design/logbook.md#delivery-order). With a `logbook` section in the config,
