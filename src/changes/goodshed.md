@@ -2,6 +2,11 @@
 
 What changed in goodshed and why, newest first.
 
+## 2026-12-31: goodshed's own lines go to logbook
+
+New `logbook:` setting. A push or delete is a line about its repository, so a tenant can read who did it.
+[Pull request](https://github.com/marshalyard/goodshed/pull/9)
+
 ## 2026-12-30: A deleted tenant's folder is removed
 
 Step 5 of [deleting a tenant](../design/tenant-deletion.md#delivery-order): goodshed refuses every request for a deleted
