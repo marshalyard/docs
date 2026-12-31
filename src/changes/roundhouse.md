@@ -2,6 +2,10 @@
 
 What changed in roundhouse and why, newest first.
 
+## 2026-12-31: lines wait until logbook knows roundhouse
+
+Lines that logbook turned away for this are sent again instead of being dropped. [Pull request](https://github.com/marshalyard/roundhouse/pull/21)
+
 ## 2026-12-31: roundhouse's own lines go to logbook
 
 With `logbook:` set, what roundhouse says itself is kept there too, and what it says about one function is among that
