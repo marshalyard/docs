@@ -2,6 +2,10 @@
 
 What changed in signalbox and why, newest first.
 
+## 2026-12-31: lines wait until logbook knows signalbox
+
+Lines that logbook turned away for this are sent again instead of being dropped. [Pull request](https://github.com/marshalyard/signalbox/pull/15)
+
 ## 2026-12-31: yard shows the installation's lines
 
 `yard logs --installation` shows what the components say themselves, to operators.
