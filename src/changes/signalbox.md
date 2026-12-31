@@ -2,6 +2,10 @@
 
 What changed in signalbox and why, newest first.
 
+## 2026-12-31: signalbox's own lines go to logbook
+
+With `logbook:` in its config, what signalbox says is kept there too. [Pull request](https://github.com/marshalyard/signalbox/pull/13)
+
 ## 2026-12-30: yard logs delete
 
 `yard logs delete function/resize --since 10m --until 0s` removes the lines of one function between two times, as
