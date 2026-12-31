@@ -2,6 +2,11 @@
 
 What changed in signalbox and why, newest first.
 
+## 2026-12-31: yard shows the installation's lines
+
+`yard logs --installation` shows what the components say themselves, to operators.
+[Pull request](https://github.com/marshalyard/signalbox/pull/14)
+
 ## 2026-12-31: signalbox's own lines go to logbook
 
 With `logbook:` in its config, what signalbox says is kept there too. [Pull request](https://github.com/marshalyard/signalbox/pull/13)
