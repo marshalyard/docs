@@ -38,6 +38,7 @@
     - [Health and usage](design/health-usage.md)
     - [Deleting a tenant](design/tenant-deletion.md)
     - [gatehouse](design/gatehouse.md)
+        - [Strategy](design/gatehouse-strategy.md)
     - [logbook](design/logbook.md)
     - [Contributor toolkit](design/toolkit.md)
 
@@ -61,4 +62,6 @@
     - [15. Logs in VictoriaLogs, behind logbook](adr/0015-logs-in-victorialogs.md)
     - [16. A small helper holds the container engine](adr/0016-turntable-holds-the-engine.md)
     - [17. logbook has its own store](adr/0017-own-log-store.md)
+    - [18. gatehouse reads OpenAPI itself](adr/0018-openapi-read-by-gatehouse.md)
+    - [19. gatehouse holds WebSockets](adr/0019-gatehouse-holds-websockets.md)
     - [Template](adr/template.md)

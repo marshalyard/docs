@@ -12,13 +12,13 @@ Technical details below are the intended direction. Each stage's design may chan
 |---|---|---|---|
 | 1 | **pointsman** | event router | released |
 | 2a | **roundhouse** | functions in WebAssembly | built, not tested on a Raspberry Pi |
-| 2b | **roundhouse** | functions in containers | outlined in the same design; see the [order](#order-from-here) |
-| 3 | **stationmaster** | identity and permissions | decides for pointsman, roundhouse and goodshed; people cannot sign in yet |
+| 2b | **roundhouse** | functions in containers | [designed](design/containers.md), not built; see the [order](#order-from-here) |
+| 3 | **stationmaster** | identity and permissions | decides for every component that is built; people cannot sign in yet |
 | 3b | **goodshed** | registry for the code of functions | built; roundhouse runs functions from it |
-| 3c | **trainset** | the whole platform on one machine, with one command | being built |
-| 4 | **signalbox** and the `yard` CLI | control plane | being built |
-| 4b | **logbook** | logs of functions and components | built for functions; components' own lines still to come |
-| 5 | **gatehouse** | API gateway | designed, not built |
+| 3c | **trainset** | the whole platform on one machine, with one command | built, but it cannot be opened to other machines yet |
+| 4 | **signalbox** and the `yard` CLI | control plane | functions, subscriptions, health and usage work; destinations outside, `import` and quotas still to come |
+| 4b | **logbook** | logs of functions and components | built |
+| 5 | **gatehouse** | API gateway | [designed](design/gatehouse.md), not built |
 | | | **version 1: a small, working cloud** | |
 | 6 | **yardmaster** | control panel in the browser, for operators and tenants | not designed |
 | 7 | **siding** | queue | not designed |
@@ -171,7 +171,13 @@ versioning are written down too. Every resource belongs to a
 - **How:** a normal HTTP API from outside. gatehouse matches routes, checks identity, adds the event headers and calls
   roundhouse directly. It is ours, and Caddy ends TLS in front of it ([ADR 14](adr/0014-own-gateway-behind-caddy.md)).
 - Limits for each client, route and tenant. Routes that answer later go through pointsman.
-- **More:** [gatehouse design](design/gatehouse.md).
+- **APIs from a document:** a tenant describes its API in OpenAPI 3.1. gatehouse makes the routes, checks requests
+  against it, and refuses a document that it cannot enforce ([ADR 18](adr/0018-openapi-read-by-gatehouse.md)).
+- **In small steps,** each usable alone. Steps 1 to 3 meet the goal above, and 4 to 7 complete it for version 1.
+- **After version 1:** answers bit by bit, users of an application, a cache, WebSockets, events to the browser, API
+  keys and static websites. TLS of its own is last, and may never come.
+- **What it is for,** next to existing gateways: [strategy](design/gatehouse-strategy.md).
+- **More:** [gatehouse design](design/gatehouse.md), decided on 2027-01-01.
 
 ## After version 1
 

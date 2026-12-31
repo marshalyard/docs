@@ -289,8 +289,8 @@ design.
    `start_timeout`. If all instances are busy, answer `429`.
 3. Create or choose an instance and start the clock.
 4. Run it, and hold the response until it is complete. If roundhouse streamed, pointsman could
-   read a `200` and count the event as delivered before the function failed. Normal requests could
-   be streamed later.
+   read a `200` and count the event as delivered before the function failed. Normal requests can
+   be streamed later, if [the caller asks](gatehouse.md#answers-bit-by-bit).
 5. Answer, discard the instance, record the usage.
 
 If the caller disconnects, the call is stopped.

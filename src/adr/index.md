@@ -23,3 +23,5 @@ mark the old one `Superseded by NNNN`.
 | [0015](0015-logs-in-victorialogs.md) | Logs are stored in VictoriaLogs, behind our own logbook | Replaced by 0017 |
 | [0016](0016-turntable-holds-the-engine.md) | A small helper holds the container engine | Accepted |
 | [0017](0017-own-log-store.md) | logbook has its own store | Accepted |
+| [0018](0018-openapi-read-by-gatehouse.md) | gatehouse reads OpenAPI itself, and refuses what it does not enforce | Accepted |
+| [0019](0019-gatehouse-holds-websockets.md) | gatehouse holds WebSockets, and calls a function for each message | Accepted |

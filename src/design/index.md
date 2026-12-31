@@ -15,8 +15,8 @@ components lives here, as `design/<topic>.md`, and is written before the code.
 | signalbox: the control plane (being built) | [signalbox](signalbox.md) |
 | Health and usage in one view (built) | [health and usage](health-usage.md) |
 | Deleting a tenant (built) | [deleting a tenant](tenant-deletion.md) |
-| gatehouse: the API gateway (decided, not built) | [gatehouse](gatehouse.md) |
-| logbook: logs of functions and components (decided, not built) | [logbook](logbook.md) |
+| gatehouse: the API gateway (decided, not built) | [gatehouse](gatehouse.md), with its [strategy](gatehouse-strategy.md) |
+| logbook: logs of functions and components (built) | [logbook](logbook.md) |
 | Resource names and the permissions model (proposed) | in [stationmaster](stationmaster.md) |
 | API conventions and versioning | [API conventions](../architecture/api.md) |
 | Contributor toolkit for AI coding tools (first stage built) | [toolkit](toolkit.md) |

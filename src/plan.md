@@ -42,7 +42,7 @@ correct it at each milestone.
 ```
 
 An arrow leads to what needs it. What has no arrow between it can be built in either order. gatehouse needs signalbox only for
-its last step.
+managing routes with `yard`.
 
 **The order was changed on 2026-12-28** as a result of writing this down. The main ones are here, all of them
 with their reasons [below](#changes-to-the-order):
@@ -173,15 +173,21 @@ Goal: [roadmap](roadmap.md#stage-4b-logbook-logs). The [design](design/logbook.m
 | 3. Signing for routes, `access: stationmaster`, tenants | stationmaster, gatehouse |
 | 4. Rates, `cors`, `/hosts` | gatehouse |
 | 5. Caddy in front, end to end | trainset |
-| 6. Answer later | gatehouse |
-| 7. `Route` and `Host` as resources | signalbox, gatehouse |
+| 6. APIs from an OpenAPI document: routes, access, parameters | gatehouse |
+| 7. JSON bodies checked by their schema | gatehouse |
+| 8. `Route`, `Host` and `Api` as resources | signalbox, gatehouse |
+| 9. Answer later | telegraph, gatehouse |
 
-- **Parallel:** 2 to 4 beside M4. Only step 7 needs signalbox.
+- **M5 is reached after 5;** 6 to 9 make it complete for version 1. What follows after version 1 is in the
+  [design](design/gatehouse.md#delivery-order).
+- **Parallel:** 2 to 4 beside M4. Only step 8 needs signalbox. Step 5 needs [trainset's `open`](#m1-it-runs), which is not built yet.
 - **Decision:** a machine at home has to be reached from the internet by an open port, or by a server outside that
   passes traffic on. Or it is not reached at all, and M5 is shown inside a private network.
 - **Risk:** this is the first part that strangers can talk to. A [security review](#work-across-all-stages) comes
   before it is opened.
-- **Proven by:** a browser, a slow client, a flood, and requests made to confuse a proxy.
+- **Risk:** the checker for schemas takes longer than it is worth. A library is the [way
+  back](adr/0018-openapi-read-by-gatehouse.md).
+- **Proven by:** a browser, a slow client, a flood, requests made to confuse a proxy, and the official tests for JSON Schema.
 
 ## M6: It runs anything
 
