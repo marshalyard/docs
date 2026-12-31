@@ -2,6 +2,11 @@
 
 What changed in telegraph and why, newest first.
 
+## 2026-12-31: lines are kept until logbook knows the sender
+
+logbook turns away a component whose key it does not have yet. Its lines now wait and are sent again, instead of being
+dropped. [Pull request](https://github.com/marshalyard/telegraph/pull/23)
+
 ## 2026-12-30: info!, warn! and error!
 
 The first piece of the components' own lines, step 7 of the [logbook design](../design/logbook.md#sending). They print
