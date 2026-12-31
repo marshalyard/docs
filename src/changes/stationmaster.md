@@ -2,6 +2,10 @@
 
 What changed in stationmaster and why, newest first.
 
+## 2026-12-31: lines wait until logbook knows stationmaster
+
+Lines that logbook turned away for this are sent again instead of being dropped. [Pull request](https://github.com/marshalyard/stationmaster/pull/11)
+
 ## 2026-12-31: stationmaster's own lines go to logbook
 
 New `logbook:` setting. logbook knows the lines by stationmaster's public key. [Pull request](https://github.com/marshalyard/stationmaster/pull/10)
