@@ -2,6 +2,10 @@
 
 What changed in stationmaster and why, newest first.
 
+## 2026-12-31: stationmaster's own lines go to logbook
+
+New `logbook:` setting. logbook knows the lines by stationmaster's public key. [Pull request](https://github.com/marshalyard/stationmaster/pull/10)
+
 ## 2026-12-30: deleting a tenant waits for logbook
 
 See [deleting a tenant](../design/tenant-deletion.md). [Pull request](https://github.com/marshalyard/stationmaster/pull/9)
