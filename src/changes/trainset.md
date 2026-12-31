@@ -2,6 +2,10 @@
 
 What changed in trainset and why, newest first.
 
+## 2026-12-31: every component's lines are kept
+
+trainset tells each component where logbook is, so what they say can be searched too. [Pull request](https://github.com/marshalyard/trainset/pull/16)
+
 ## 2026-12-30: Lines can be deleted
 
 The set moves to logbook 0.7.0 and signalbox 0.10.0, so `yard logs delete` removes the lines of a function. The
