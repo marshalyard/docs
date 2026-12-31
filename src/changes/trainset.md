@@ -2,6 +2,10 @@
 
 What changed in trainset and why, newest first.
 
+## 2026-12-31: fewer lines are lost at the start
+
+The set has the releases that keep their lines until logbook knows them. [Pull request](https://github.com/marshalyard/trainset/pull/17)
+
 ## 2026-12-31: every component's lines are kept
 
 trainset tells each component where logbook is, so what they say can be searched too. [Pull request](https://github.com/marshalyard/trainset/pull/16)
