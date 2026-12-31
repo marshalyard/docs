@@ -2,6 +2,10 @@
 
 What changed in goodshed and why, newest first.
 
+## 2026-12-31: lines wait until logbook knows goodshed
+
+Lines that logbook turned away for this are sent again instead of being dropped. [Pull request](https://github.com/marshalyard/goodshed/pull/10)
+
 ## 2026-12-31: goodshed's own lines go to logbook
 
 New `logbook:` setting. A push or delete is a line about its repository, so a tenant can read who did it.
