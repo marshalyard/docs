@@ -2,6 +2,12 @@
 
 What changed in gatehouse and why, newest first.
 
+## 2027-01-01: ready for strangers, but for TLS
+
+gatehouse's part of step 3 of the [design](../design/gatehouse.md#delivery-order): rates for each client and route,
+`allow_from`, CORS, and `/hosts` for a proxy that gets certificates on demand. The proxy itself comes with trainset.
+[Pull request](https://github.com/marshalyard/gatehouse/pull/3)
+
 ## 2027-01-01: routes that only some may call
 
 Step 2 of the [design](../design/gatehouse.md#delivery-order). A route with `access: stationmaster` needs a token and
