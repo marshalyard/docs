@@ -1,6 +1,6 @@
 # gatehouse
 
-Status: **decided on 2027-01-01. Steps 1 to 3 are built.** [What changed](#what-changed-on-2027-01-01) and [what was
+Status: **decided on 2027-01-01. Steps 1 to 3 and 7a are built.** [What changed](#what-changed-on-2027-01-01) and [what was
 decided](#decided-on-2027-01-01) are at the end. Every number is a starting guess.
 
 ## Purpose
@@ -406,7 +406,8 @@ The target function reads them as `ce-user` and `ce-context`, and `ce-userissuer
   was ended still works until the time is over. Only `2xx`, `401` and `403` are kept, at most 100,000 of them.
 - **Order:** `allow_from` and the client's rate first, then the browser's `OPTIONS`, which no authorizer sees, then
   the authorizer, then the route's rate. Asking the authorizer has a budget of its own, as large as the route's `all`,
-  so that strangers cannot start it without end or use up what the route has for those who may call.
+  and as many may be asked at once as the route's `concurrency`, so that strangers cannot start it without end or use
+  up what the route has for those who may call.
 - **No new permission:** the route signs the call, and a route may call a function of its own tenant already.
 - **What it costs:** a second call for each request that is not answered from memory. Both are counted in usage.
 - **A signature over the body,** as most webhooks have, cannot be checked here. The target function does that.

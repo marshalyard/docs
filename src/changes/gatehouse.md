@@ -2,6 +2,13 @@
 
 What changed in gatehouse and why, newest first.
 
+## 2027-01-01: a function can decide who may call
+
+Step 7a of the [design](../design/gatehouse.md#a-function-that-decides), built ahead of steps 4 to 7: with
+`access: { authorizer: … }` one function guards many routes, for session cookies, keys of the application's own and
+signed headers. It can name the caller, and its answers can be kept for a short time.
+[Pull request](https://github.com/marshalyard/gatehouse/pull/5)
+
 ## 2027-01-01: two ways past the rules of a route are closed
 
 A review found that `/%61dmin` or `//admin` matched a public `/*` route although a function reads both as `/admin`,
