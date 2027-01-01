@@ -2,6 +2,12 @@
 
 What changed in gatehouse and why, newest first.
 
+## 2027-01-01: reading a document has a memory limit
+
+The process that first reads the document of an API from signalbox gets at most 256 MiB. The largest documents that are
+accepted need less than 64 MiB. Needs the crate `rustix`, as goodshed and trainset do.
+[Pull request](https://github.com/marshalyard/gatehouse/pull/11)
+
 ## 2027-01-01: routes, hosts and APIs from signalbox
 
 The first part of [step 6](../design/gatehouse.md#managed-by-signalbox): with a `signalbox` section, gatehouse takes

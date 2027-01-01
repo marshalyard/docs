@@ -163,7 +163,7 @@ spec: ./catalog.yaml          # `yard` sends its contents
 
 - signalbox makes the functions first and the route after them, and deletes in the other order.
 - **gatehouse keeps tenants apart when one of them deploys.** Each item is taken or refused alone, without a restart.
-  An API's document is first read by another process with a time limit, one for each tenant at a time. If that hangs or
+  An API's document is first read by another process with five seconds and 256 MiB, one for each tenant at a time. If that hangs or
   crashes, the document is refused, and gatehouse goes on.
 - **A route on a host that its tenant does not have** is refused, and taken as soon as the tenant gets that host. A name
   right below `domain` can only go to the tenant that is called so.
