@@ -2,6 +2,13 @@
 
 What changed in gatehouse and why, newest first.
 
+## 2027-01-01: an API from an OpenAPI document
+
+Step 4 of the [design](../design/gatehouse.md#apis-from-an-openapi-document): each operation of an OpenAPI 3.1 document
+becomes a route, and its parameters are checked. Bodies with a schema come with step 5. Routes are now matched on the
+path as a function reads it, so `%40` fits a route written with `@`.
+[Pull request](https://github.com/marshalyard/gatehouse/pull/6)
+
 ## 2027-01-01: a function can decide who may call
 
 Step 7a of the [design](../design/gatehouse.md#a-function-that-decides), built ahead of steps 4 to 7: with

@@ -18,7 +18,7 @@ Technical details below are the intended direction. Each stage's design may chan
 | 3c | **trainset** | the whole platform on one machine, with one command | built, and can be opened to other machines with TLS |
 | 4 | **signalbox** and the `yard` CLI | control plane | functions, subscriptions, health and usage work; destinations outside, `import` and quotas still to come |
 | 4b | **logbook** | logs of functions and components | built |
-| 5 | **gatehouse** | API gateway | [designed](design/gatehouse.md); the first three steps are built, and no security review yet |
+| 5 | **gatehouse** | API gateway | [designed](design/gatehouse.md); steps 1 to 4 and authorizers are built, and no full security review yet |
 | | **security review** | every component, in depth | [planned](#security-review-of-every-component); only gatehouse's request handling has been looked at |
 | | | **version 1: a small, working cloud** | |
 | 6 | **yardmaster** | control panel in the browser, for operators and tenants | not designed |

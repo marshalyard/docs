@@ -1,6 +1,6 @@
 # gatehouse
 
-Status: **decided on 2027-01-01. Steps 1 to 3 and 7a are built.** [What changed](#what-changed-on-2027-01-01) and [what was
+Status: **decided on 2027-01-01. Steps 1 to 4 and 7a are built.** [What changed](#what-changed-on-2027-01-01) and [what was
 decided](#decided-on-2027-01-01) are at the end. Every number is a starting guess.
 
 ## Purpose
@@ -120,7 +120,8 @@ nothing.
 **Paths are not guessed at.** Two programs that read a path differently are a classic way around a rule for `/admin`.
 So gatehouse compares the path as it is, and answers `400` to one with `.` or `..` as a part, with a `\`, with `//`,
 with an encoded `/`, `\` or zero byte, or with an encoded letter, digit or `-._~`, which [mean the same as not
-encoded](https://www.rfc-editor.org/rfc/rfc3986#section-2.3). Otherwise `/%61dmin` would pass a rule for `/*` and be
+encoded](https://www.rfc-editor.org/rfc/rfc3986#section-2.3). Routes are matched with other encoded characters, such
+as `%40`, read as what they stand for, and the function still gets the path as it came. Otherwise `/%61dmin` would pass a rule for `/*` and be
 read as `/admin` by the function. Headers from which some frameworks take the path or method, such as
 `X-Original-URL`, are not passed on. This also keeps a request inside the function that it was sent to, as the path is
 put after `/functions/<name>`.
@@ -214,6 +215,19 @@ the whole API names `route/catalog.*`. `operationId` is therefore required, uniq
 wins over a parameter, so `/items/new` is never taken for an `id`. The standard leaves [other
 cases](https://spec.openapis.org/oas/v3.1.2.html#path-templating) to the tool. A path or method that is not in the
 document is `404` or `405`, and no function sees it.
+
+**An API owns what is below its `path`.** A `/*` route above it does not take what the document lacks, so a web
+application at `/*` and an API at `/api` live beside each other. Without a `path`, the API owns only the paths that it
+lists.
+
+**Step 4, as built:**
+
+- A parameter's schema takes `type` (one value or a list of them), `enum`, `const`, `minLength`, `maxLength`,
+  `pattern`, `minimum`, `maximum`, `exclusiveMinimum`, `exclusiveMaximum`, `multipleOf`, `items`, `minItems`,
+  `maxItems`, `uniqueItems` and `$ref` to `components.schemas`. `allOf`, `anyOf`, `oneOf` and `not` come with the
+  checker of step 5.
+- A refusal names the place in the document, such as `paths./items.get.parameters[0]`, not the line.
+- `+` in a query is a space, as web frameworks read it, and `x_version` counts as the header `x-version`.
 
 ### Used, only described, or refused
 
@@ -775,8 +789,7 @@ Each needs the owner's approval, when its step begins. Looked up on 2027-01-01.
 
 | Crate | Licence | Step | For | Instead |
 |---|---|---|---|---|
-| [regex](https://github.com/rust-lang/regex) 1.13 | MIT or Apache-2.0 | 4 | `pattern`. Compiled in already, as Cedar uses it | none |
-| [serde-saphyr](https://crates.io/crates/serde-saphyr) 3.2 | MIT or Apache-2.0 | 4 | YAML. telegraph has it already | none |
+| [regex](https://github.com/rust-lang/regex) 1.13 | MIT or Apache-2.0 | 4 | `pattern`. Compiled in already, as Cedar uses it. Added in step 4; YAML is read by telegraph | none |
 | [jsonschema](https://github.com/Stranger6667/jsonschema) 0.68, **only in tests** | MIT | 5 | a second opinion on random schemas and bodies | the official tests alone |
 | [tokio-tungstenite](https://github.com/snapview/tokio-tungstenite) 0.30 | MIT | 11 | WebSocket frames | our own, about 500 lines that face strangers |
 | tokio-rustls 0.26, h2 0.4, instant-acme 0.8 | see [TLS](#tls) | 15 | TLS of our own | Caddy |
