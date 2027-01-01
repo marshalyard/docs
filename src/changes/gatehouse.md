@@ -2,6 +2,12 @@
 
 What changed in gatehouse and why, newest first.
 
+## 2027-01-02: documents are read as signalbox reads them
+
+gatehouse now uses [telegraph's reader](telegraph.md) for OpenAPI documents. A document with YAML aliases (`*name`) is
+refused; `$ref` does the same.
+[Pull request](https://github.com/marshalyard/gatehouse/pull/12)
+
 ## 2027-01-01: reading a document has a memory limit
 
 The process that first reads the document of an API from signalbox gets at most 256 MiB. The largest documents that are

@@ -2,6 +2,14 @@
 
 What changed in signalbox and why, newest first.
 
+## 2027-01-02: APIs from OpenAPI documents
+
+`kind: Api` declares many routes at once by a document, which `yard` sends from its file. signalbox reads which functions
+it calls and what it opens, with [the reader that gatehouse uses](telegraph.md), and asks for the permissions of each.
+It sends gatehouse what it read, and not the text. This is all of signalbox's part in [gatehouse's step
+6](../design/gatehouse.md#managed-by-signalbox).
+[Pull request](https://github.com/marshalyard/signalbox/pull/17)
+
 ## 2027-01-01: routes and hosts
 
 The second part of [gatehouse's step 6](../design/gatehouse.md#managed-by-signalbox): `kind: Route` and `kind: Host`,
