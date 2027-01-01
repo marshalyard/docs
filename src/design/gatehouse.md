@@ -1,6 +1,6 @@
 # gatehouse
 
-Status: **decided on 2027-01-01. Step 1 is built.** [What changed](#what-changed-on-2027-01-01) and [what was
+Status: **decided on 2027-01-01. Steps 1 and 2 are built.** [What changed](#what-changed-on-2027-01-01) and [what was
 decided](#decided-on-2027-01-01) are at the end. Every number is a starting guess.
 
 ## Purpose
@@ -670,7 +670,8 @@ route does not exist.
 - **Traces:** gatehouse starts the trace, with a span for the request, and roundhouse's call below it.
 - **From an answer to its reason.** `Gatehouse-Trace` is the trace's ID, and it is there without a trace collector
   too. Each refusal and each `5xx` is a line about `gatehouse:shop:route/orders` in [logbook](logbook.md), with that
-  ID, and so is what the function printed. `yard logs --trace 4bf9…`, which exists, shows both to whoever may read
+  ID, and so is what the function printed. At most 60 a minute are written about a route, so that a stranger cannot
+  use up a tenant's allowance. `yard logs --trace 4bf9…`, which exists, shows both to whoever may read
   them. For a `403`, the line names what stationmaster's `explain` can be asked.
 - The lines have the route, the status and the trace, never the query or a value from a body, which often hold
   secrets. A line for every request is a setting for each route, off by default.

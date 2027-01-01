@@ -2,6 +2,15 @@
 
 What changed in gatehouse and why, newest first.
 
+## 2027-01-01: routes that only some may call
+
+Step 2 of the [design](../design/gatehouse.md#delivery-order). A route with `access: stationmaster` needs a token and
+`gatehouse:CallRoute`, and roundhouse is called in the name of the route. Refusals are lines about the route in
+logbook, with the trace ID of the answer. [Pull request](https://github.com/marshalyard/gatehouse/pull/2)
+
+One thing differs from the design: at most 60 lines a minute are written about a route, and the next one says how many
+were left out. Without a limit, a stranger could use up a tenant's allowance in logbook.
+
 ## 2027-01-01: a public route to a function
 
 Step 1 of the [design](../design/gatehouse.md#delivery-order). A route that is open to anyone takes a request to a
