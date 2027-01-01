@@ -2,6 +2,11 @@
 
 What changed in telegraph and why, newest first.
 
+## 2027-01-01: who is at the other end
+
+A handler now gets the address of the connection's other end, which `serve` dropped before. [gatehouse](../design/gatehouse.md)
+needs it to tell a function where a request came from. [Pull request](https://github.com/marshalyard/telegraph/pull/24)
+
 ## 2026-12-31: lines are kept until logbook knows the sender
 
 logbook turns away a component whose key it does not have yet. Its lines now wait and are sent again, instead of being
