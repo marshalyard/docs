@@ -1,6 +1,6 @@
 # gatehouse
 
-Status: **decided on 2027-01-01, not built.** [What changed](#what-changed-on-2027-01-01) and [what was
+Status: **decided on 2027-01-01. Step 1 is built.** [What changed](#what-changed-on-2027-01-01) and [what was
 decided](#decided-on-2027-01-01) are at the end. Every number is a starting guess.
 
 ## Purpose
@@ -695,7 +695,7 @@ Checked against their code on 2027-01-01.
 | | 8 | the answer bit by bit. Its inner `Function::call` returns a whole answer and waits for the function's end; both change. Usage and the trace end with the stream |
 | **stationmaster** | 2 | [built](../changes/stationmaster.md): gatehouse as a component that signs for a `route`; the actions `CallRoute`, `PutRoute`, `OpenRoute`, `ReadRoute`, `DeleteRoute`, `PutHost`, `ReadHost`, `DeleteHost`; `CallRoute` in `developer` |
 | | 12, 13 | new actions `gatehouse:SendToConnection`, and `PutKey`, `ReadKey`, `DeleteKey` |
-| **telegraph** | 1 | the client's address for each connection in `serve`, which drops it today; a client that passes a body on, as today's sends only whole ones |
+| **telegraph** | 1 | [built](../changes/telegraph.md): the client's address for each connection in `serve`. A client that passes a body on is gatehouse's own |
 | | 2 | nothing: the rule that lets a route call its function is there |
 | | 7 | a route may do `pointsman:SendEvent` as its delivery |
 | | 9 | checking `RS256` and `ES256`; it knows only Ed25519 |

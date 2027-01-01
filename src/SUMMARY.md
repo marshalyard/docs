@@ -25,6 +25,7 @@
 - [telegraph changes](changes/telegraph.md)
 - [signalbox changes](changes/signalbox.md)
 - [logbook changes](changes/logbook.md)
+- [gatehouse changes](changes/gatehouse.md)
 
 # Technical designs
 
