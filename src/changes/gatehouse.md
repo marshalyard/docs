@@ -2,6 +2,12 @@
 
 What changed in gatehouse and why, newest first.
 
+## 2027-01-01: words in a document are words
+
+An OpenAPI document with a parameter named `n`, or a value `yes` or `on`, was refused: these were read as true and
+false, as YAML 1.1 did. OpenAPI means YAML 1.2, where only `true` and `false` are. Found by trainset's end-to-end test.
+[Pull request](https://github.com/marshalyard/gatehouse/pull/7)
+
 ## 2027-01-01: an API from an OpenAPI document
 
 Step 4 of the [design](../design/gatehouse.md#apis-from-an-openapi-document): each operation of an OpenAPI 3.1 document
