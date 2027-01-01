@@ -177,8 +177,10 @@ restarts, as with any HTTP service.
 Every port is bound to `127.0.0.1` at first. That matters more than usual, because ports that Docker publishes
 [pass by the `ufw` firewall](https://docs.docker.com/engine/network/packet-filtering-firewalls/).
 
-`open` starts a proxy, [Caddy](https://caddyserver.com), which adds TLS on ports of its own: 443 for pointsman and 8443 for
-goodshed. The components stay bound to this machine. In stage 5, gatehouse
+`open` starts a proxy, [Caddy](https://caddyserver.com), which adds TLS on ports of its own: 443 for pointsman, 8443 for
+goodshed and 8444 for stationmaster. The components stay bound to this machine. Of each, only the paths that others
+need get through: `/events` and `/tenants/<tenant>/events`, `/v2/`, and `/v1/`. `/metrics` and the health pages stay
+on this machine. The proxy speaks HTTP/1.1 and HTTP/2, as HTTP/3 would need UDP ports too. In stage 5, gatehouse
 comes [behind the same proxy](gatehouse.md#tls).
 
 | `tls` | For | What it needs |
@@ -187,7 +189,9 @@ comes [behind the same proxy](gatehouse.md#tls).
 | `acme` | a server with a public name | port 443 reachable from the internet; nothing to do on other machines |
 | `cert`, `key` | certificates from elsewhere, such as a private network like [Tailscale](https://tailscale.com/kb/1153/enabling-https) | renewing them; trainset only watches the files |
 
-- `up` prints the command that makes another machine trust an `own` certificate.
+- `up` prints the command that makes another machine trust an `own` certificate. It copies the certificate to
+  `ca.crt` for that, and copies nothing that is not a certificate: the proxy can write where it comes from, and `up`
+  runs as root.
 - **goodshed and pointsman** are opened unless `components` says otherwise. stationmaster is worth opening only to manage it from
   elsewhere. roundhouse need not be: events reach it through pointsman.
 - The proxy must let large layers through, and pass them on as they arrive. That is part of the tests.

@@ -2,6 +2,13 @@
 
 What changed in trainset and why, newest first.
 
+## 2027-01-01: the platform can be opened to other machines
+
+`open` starts Caddy in front of goodshed and pointsman, and stationmaster if named, with TLS: certificates of its own,
+from Let's Encrypt, or from elsewhere. Only the paths that others need get through. Trying it with the real Docker
+showed that `up` waited for the proxy to connect to stationmaster, which it never does.
+[Pull request](https://github.com/marshalyard/trainset/pull/18)
+
 ## 2026-12-31: fewer lines are lost at the start
 
 The set has the releases that keep their lines until logbook knows them. [Pull request](https://github.com/marshalyard/trainset/pull/17)

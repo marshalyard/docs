@@ -15,7 +15,7 @@ Technical details below are the intended direction. Each stage's design may chan
 | 2b | **roundhouse** | functions in containers | [designed](design/containers.md), not built; see the [order](#order-from-here) |
 | 3 | **stationmaster** | identity and permissions | decides for every component that is built; people cannot sign in yet |
 | 3b | **goodshed** | registry for the code of functions | built; roundhouse runs functions from it |
-| 3c | **trainset** | the whole platform on one machine, with one command | built, but it cannot be opened to other machines yet |
+| 3c | **trainset** | the whole platform on one machine, with one command | built, and can be opened to other machines with TLS |
 | 4 | **signalbox** and the `yard` CLI | control plane | functions, subscriptions, health and usage work; destinations outside, `import` and quotas still to come |
 | 4b | **logbook** | logs of functions and components | built |
 | 5 | **gatehouse** | API gateway | [designed](design/gatehouse.md); the first two steps are built |

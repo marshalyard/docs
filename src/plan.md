@@ -180,7 +180,7 @@ Goal: [roadmap](roadmap.md#stage-4b-logbook-logs). The [design](design/logbook.m
 
 - **M5 is reached after 5;** 6 to 9 make it complete for version 1. What follows after version 1 is in the
   [design](design/gatehouse.md#delivery-order).
-- **Parallel:** 2 to 4 beside M4. Only step 8 needs signalbox. Step 5 needs [trainset's `open`](#m1-it-runs), which is not built yet.
+- **Parallel:** 2 to 4 beside M4. Only step 8 needs signalbox. Step 5 builds on [trainset's `open`](#m1-it-runs).
 - **Decision:** a machine at home has to be reached from the internet by an open port, or by a server outside that
   passes traffic on. Or it is not reached at all, and M5 is shown inside a private network.
 - **Risk:** this is the first part that strangers can talk to. A [security review](#work-across-all-stages) comes

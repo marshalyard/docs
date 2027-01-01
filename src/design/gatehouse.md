@@ -1,6 +1,6 @@
 # gatehouse
 
-Status: **decided on 2027-01-01. Steps 1 and 2 are built, and gatehouse's part of step 3.** [What changed](#what-changed-on-2027-01-01) and [what was
+Status: **decided on 2027-01-01. Steps 1 and 2 are built, gatehouse's part of step 3, and trainset's `open`.** [What changed](#what-changed-on-2027-01-01) and [what was
 decided](#decided-on-2027-01-01) are at the end. Every number is a starting guess.
 
 ## Purpose
