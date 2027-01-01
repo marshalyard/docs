@@ -2,6 +2,13 @@
 
 What changed in trainset and why, newest first.
 
+## 2027-01-01: APIs from a document
+
+trainset installs gatehouse 0.5.1, which makes the routes of an API from an [OpenAPI
+document](../design/gatehouse.md#apis-from-an-openapi-document). `spec` in `trainset.yaml` names a file of the machine.
+gatehouse gets a copy, as its container sees nothing else of the machine, and the next `up` restarts it when the file has
+changed. [Pull request](https://github.com/marshalyard/trainset/pull/21)
+
 ## 2027-01-01: gatehouse with authorizers
 
 trainset installs gatehouse 0.4.0, in which a [function can decide who may call a route](gatehouse.md).
