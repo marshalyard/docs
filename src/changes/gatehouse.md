@@ -2,6 +2,13 @@
 
 What changed in gatehouse and why, newest first.
 
+## 2027-01-01: a mistake stays with its route or API
+
+A reload was taken whole or not at all, so a bad document of one tenant held back the changes of all, and after a
+restart nothing was served. Now [only that route or API](../design/gatehouse.md#config) stays as it was. A reload
+also keeps the answers of authorizers, unless the authorizer's own settings changed.
+[Pull request](https://github.com/marshalyard/gatehouse/pull/9)
+
 ## 2027-01-01: JSON bodies are checked
 
 Step 5 of the [design](../design/gatehouse.md#what-is-checked): a JSON body is checked against its schema before the

@@ -98,8 +98,19 @@ tenants:
 | `Api` | an OpenAPI document. Each of its operations becomes a route | step 4, step 6 |
 | `Key` | a customer's API key | step 13 |
 
-`gatehouse check` reads everything and prints the resulting table of routes, with their access. `SIGHUP` reloads all or
-nothing.
+`gatehouse check` reads everything and prints the resulting table of routes, with their access. `SIGHUP` reads it
+again while requests go on.
+
+**One tenant's mistake does not reach the others.** A route or an API that is wrong stays as it was when the config is
+read again, and everything else changes. If it was not there before, also after a restart, its path answers `503`, so
+that its requests fall to no other route. If two of a tenant's fit the same requests, all of that tenant stays as it
+was. Only a mistake outside of routes and APIs refuses the whole file. `gatehouse check` refuses any, so that whoever
+changes the file learns of it, and `gatehouse_reloads_total` counts reloads as `whole`, `partly` or `refused`.
+
+What does not change keeps its state: rates, and the answers of authorizers, go on over a reload.
+
+**What tenants still share** is the process: if gatehouse crashes, all of them wait until it is back. Several gatehouses
+beside each other change that.
 
 ## Routes
 
