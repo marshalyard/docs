@@ -2,6 +2,14 @@
 
 What changed in signalbox and why, newest first.
 
+## 2027-01-01: routes and hosts
+
+The second part of [gatehouse's step 6](../design/gatehouse.md#managed-by-signalbox): `kind: Route` and `kind: Host`,
+which signalbox hands to gatehouse. A route waits for its functions, and they cannot be deleted before it. Opening one
+to anyone takes its own permission. `kind: Api` comes next. gatehouse is shown by `yard status` once there is something
+of it, as an installation may be without one.
+[Pull request](https://github.com/marshalyard/signalbox/pull/16)
+
 ## 2026-12-31: lines wait until logbook knows signalbox
 
 Lines that logbook turned away for this are sent again instead of being dropped. [Pull request](https://github.com/marshalyard/signalbox/pull/15)
