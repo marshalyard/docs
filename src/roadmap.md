@@ -21,6 +21,8 @@ Technical details below are the intended direction. Each stage's design may chan
 | 5 | **gatehouse** | API gateway | [designed](design/gatehouse.md); the first three steps are built, and no security review yet |
 | | | **version 1: a small, working cloud** | |
 | 6 | **yardmaster** | control panel in the browser, for operators and tenants | not designed |
+| 6b | Terraform provider | the platform's resources as code | not designed |
+| 6c | MCP server | AI assistants look after the platform | not designed |
 | 7 | **siding** | queue | not designed |
 | 8 | **depot** | object storage | not designed |
 | 9 | **lockers** | key-value tables (NoSQL) | not designed |
@@ -201,6 +203,26 @@ Each is useful on its own, and the order may change.
   each component in its own way, and be written twice.
 - trainset installs it with the rest, so a new platform has it from the first start.
 - An operator does not see inside a tenant without being in one of its groups, as in stationmaster.
+
+### Stage 6b: Terraform provider
+
+- **Done when:** `terraform apply` creates a tenant's functions, subscriptions, routes and permissions, a second run
+  changes nothing, and `terraform destroy` removes them.
+- **How:** a provider that uses only the public APIs, as `yard` does. It works with OpenTofu too.
+- **To design:** it is written in Go, as HashiCorp's [framework](https://developer.hashicorp.com/terraform/plugin/framework)
+  is, which is a new language here, in a repository of its own; and which resources have an API that can be read,
+  changed and deleted, which a provider needs. Routes are in gatehouse's config file until signalbox has them
+  ([gatehouse step 6](design/gatehouse.md#delivery-order)).
+
+### Stage 6c: MCP server
+
+- **Done when:** an AI assistant can be asked why a function failed, and answers from its logs, and can deploy a fix
+  after its user agrees.
+- **How:** a [Model Context Protocol](https://modelcontextprotocol.io) server that offers what `yard` does as tools.
+  It uses only the public APIs.
+- **To design:** it signs in as an account of its own, so that stationmaster decides what an assistant may do;
+  reading only by default, and nothing is deleted without a person agreeing; logs hold text from strangers, which an
+  assistant must not take for instructions.
 
 ### Later stages
 
