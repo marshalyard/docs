@@ -2,6 +2,14 @@
 
 What changed in trainset and why, newest first.
 
+## 2027-01-02: routes are declared with yard
+
+gatehouse now takes hosts, routes and APIs from [signalbox](../design/gatehouse.md#managed-by-signalbox), unless
+`trainset.yaml` has `hosts` or `tenants` for it, which stay in use with a warning. So a tenant puts an API online with
+`yard apply`, as it does a function, and nobody else notices, even if it is wrong. This ends step 6 of the [delivery
+order](../design/gatehouse.md#delivery-order). trainset installs signalbox 0.14.0 and gatehouse 0.8.2. The update
+restarts gatehouse once. [Pull request](https://github.com/marshalyard/trainset/pull/23)
+
 ## 2027-01-01: one tenant's API does not interrupt the others
 
 Each change of a route or an API document restarted gatehouse, and for a moment nobody was served. Now it [reads them

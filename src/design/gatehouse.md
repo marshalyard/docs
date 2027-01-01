@@ -1,6 +1,6 @@
 # gatehouse
 
-Status: **decided on 2027-01-01. Steps 1 to 5 and 7a are built.** [What changed](#what-changed-on-2027-01-01) and [what was
+Status: **decided on 2027-01-01. Steps 1 to 6 and 7a are built.** [What changed](#what-changed-on-2027-01-01) and [what was
 decided](#decided-on-2027-01-01) are at the end. Every number is a starting guess.
 
 ## Purpose

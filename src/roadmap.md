@@ -18,7 +18,7 @@ Technical details below are the intended direction. Each stage's design may chan
 | 3c | **trainset** | the whole platform on one machine, with one command | built, and can be opened to other machines with TLS |
 | 4 | **signalbox** and the `yard` CLI | control plane | functions, subscriptions, health and usage work; destinations outside, `import` and quotas still to come |
 | 4b | **logbook** | logs of functions and components | built |
-| 5 | **gatehouse** | API gateway | [designed](design/gatehouse.md); steps 1 to 5 and authorizers are built, and no full security review yet |
+| 5 | **gatehouse** | API gateway | [designed](design/gatehouse.md); steps 1 to 6 and authorizers are built, and no full security review yet |
 | | **security review** | every component, in depth | [planned](#security-review-of-every-component); only gatehouse's request handling has been looked at |
 | | | **version 1: a small, working cloud** | |
 | 6 | **yardmaster** | control panel in the browser, for operators and tenants | not designed |
@@ -236,8 +236,7 @@ Each is useful on its own, and the order may change.
 - **How:** a provider that uses only the public APIs, as `yard` does. It works with OpenTofu too.
 - **To design:** it is written in Go, as HashiCorp's [framework](https://developer.hashicorp.com/terraform/plugin/framework)
   is, which is a new language here, in a repository of its own; and which resources have an API that can be read,
-  changed and deleted, which a provider needs. Routes are in gatehouse's config file until signalbox has them
-  ([gatehouse step 6](design/gatehouse.md#delivery-order)).
+  changed and deleted, which a provider needs. Routes have one in signalbox.
 
 ### Stage 6c: MCP server
 
