@@ -355,11 +355,12 @@ the function can notice.
 | `public` | anyone | nothing | 1 |
 | `function` | anyone, as far as gatehouse is concerned. It says that the function checks, for example `Authorization` | nothing | 2 |
 | `stationmaster` | who has `gatehouse:CallRoute` on `gatehouse:shop:route/orders`, with a token for `gatehouse` in `Marshalyard-Token` | the caller's name in `ce-caller` | 2 |
+| `{ authorizer: … }` | whom a function of the tenant lets in | `ce-user`, `ce-userissuer`, `ce-context`, as the authorizer says | 7a |
 | `{ jwt: … }` | a user of the application | `ce-user`, `ce-userissuer` | 9 |
 | `{ key: true }` | who has an API key of the tenant | its name in `ce-apikey` | 13 |
 
-`public` and `function` both need `gatehouse:OpenRoute`. The difference is for the reader, and for the `check` of a
-document.
+`public`, `function` and `authorizer` need `gatehouse:OpenRoute`, as stationmaster has no say in who calls. The
+difference is for the reader, and for the `check` of a document.
 
 **roundhouse is called by the route,** not by the caller: gatehouse signs a token for `gatehouse:shop:route/orders`,
 valid for 60 s. A route may call its own target without a policy, a deny still applies, and a function of another
@@ -368,6 +369,47 @@ names gatehouse already.
 
 So whoever may call the route needs no permission for the function, and one who has it can go around the route only
 if roundhouse can be reached, which it cannot from outside.
+
+### A function that decides
+
+Not every caller has a token that gatehouse can check: a session cookie, a key that the application made itself, a
+signature in a header. With `access: function` each function checks these for itself, and gatehouse refuses nobody. An
+**authorizer** is one function that decides for many routes, before they run. AWS calls it a [Lambda
+authorizer](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-lambda-authorizer.html).
+
+```yaml
+        access:
+          authorizer:
+            function: check-session   # of the same tenant
+            identity: [authorization] # headers that say who calls; a request without them gets 401 at once
+            keep: 30s                 # default 0: asked every time
+            timeout: 5s               # the default
+```
+
+**What it gets** is the request as [an event](#from-a-request-to-an-event), with the same headers, method and path, but
+`ce-type: http.authorize` and no body. It may be the target function of no route, or the same one, which tells the two
+apart by the type.
+
+| It answers | Then |
+|---|---|
+| `2xx` | the request goes on |
+| `401` or `403` | the client gets that status, with gatehouse's own text |
+| anything else, nothing in time, or it crashes | `503`. **Nobody is let in because a check failed** |
+
+With a `2xx` it may name the caller in the header `Gatehouse-User`, and pass on up to 4 KiB in `Gatehouse-Context`.
+The target function reads them as `ce-user` and `ce-context`, and `ce-userissuer` is
+`gatehouse:shop:authorizer/check-session`. A client cannot write these, as every `ce-*` of its own is removed.
+
+- **Kept answers** are off unless `keep` is set, for at most 5 minutes, and need `identity`. An answer is kept under
+  a hash of the route, the method, the path with its query, and the values of the `identity` headers. Whoever sets
+  `keep` says that nothing else decides: not a header outside the list, and not the caller's address. A session that
+  was ended still works until the time is over. Only `2xx`, `401` and `403` are kept, at most 100,000 of them.
+- **Order:** `allow_from` and the client's rate first, then the browser's `OPTIONS`, which no authorizer sees, then
+  the authorizer, then the route's rate. Asking the authorizer has a budget of its own, as large as the route's `all`,
+  so that strangers cannot start it without end or use up what the route has for those who may call.
+- **No new permission:** the route signs the call, and a route may call a function of its own tenant already.
+- **What it costs:** a second call for each request that is not answered from memory. Both are counted in usage.
+- **A signature over the body,** as most webhooks have, cannot be checked here. The target function does that.
 
 ### Users of an application
 
@@ -392,6 +434,14 @@ the function is called, and keeps the keys. So does gatehouse then:
 - It works with any OpenID Connect provider, and later with
   [ticketoffice](../roadmap.md#stage-11-ticketoffice-user-pools).
 - gatehouse only checks tokens. Login pages, sessions and cookies belong to the application or ticketoffice.
+- **A route can ask for claims** beyond the scopes, such as a group:
+
+  ```yaml
+          access: { jwt: { issuer: "https://login.example", audience: shop-api, require: { groups: [admins] } } }
+  ```
+
+  Each claim under `require` has to be in the token and hold one of the listed values, as a text or among a list.
+  Otherwise the answer is `403`. Rules that need more than that belong in the function, or in an authorizer.
 
 **API keys** name a customer's program, not a person. gatehouse makes a key of 256 random bits, shows it once, and
 stores only its SHA-256. A key has its own rate and may have a quota for each month, which is counted in usage and
@@ -555,6 +605,8 @@ useful too, as a page and its API then share one address and need no `cors`.
 | Time for the body, and between two parts of it | 30 s, 10 s | `408` |
 | Bodies held to be checked, together | 64 MiB | they wait, then `503` |
 | Whole request | 30 s | `504` |
+| An authorizer's time, and what it passes on | 5 s, 4 KiB | `503` |
+| Kept answers of authorizers | off; at most 5 min, 100,000 | the longest unused one is forgotten |
 | Answer | 10 MiB | cut off, and counted |
 | A client that takes nothing of its answer | 30 s | disconnected |
 | Requests at once: a route, a tenant, everything | 32, half of all, 256 | `503` with `Retry-After` |
@@ -643,6 +695,8 @@ It is a C library, so the image builds have to be tried, above all pointsman's f
 | Token missing or wrong; not allowed | `401`, `403`, before anything is said about the function |
 | No permissions received from stationmaster yet | `503` for routes with `access: stationmaster`; open ones work |
 | No keys from a JWT's issuer yet | `503` |
+| An authorizer refuses | its `401` or `403` |
+| An authorizer is slow, crashes or answers something else | `503`, and the reason in the log |
 | The request does not fit the document | `400` or `415`, with the place and the rule |
 | roundhouse cannot be reached | tried again for up to 3 s, then `503`. Only while nothing of the request was sent |
 | roundhouse does not accept the route, or does not know the function | `502`, and the reason in the log: it is our mistake, not the client's |
@@ -743,6 +797,8 @@ Each needs the owner's approval, when its step begins. Looked up on 2027-01-01.
 | A poisoned cache | the function sees only headers that are in the key |
 | A page of another site opens a WebSocket | `origins` is required |
 | gatehouse is made to call an inner address, through an issuer | public addresses and `https` only |
+| A kept answer of an authorizer lets the wrong request in | kept only when asked; route, method, path, query and the named headers are in the key |
+| A failing authorizer lets everyone in | only `2xx` lets a request in |
 | Too many requests or connections | limits for each client, route and tenant; still, one machine can be overwhelmed |
 | Slow clients | time limits, and no place is taken at the function before the body is there |
 | A stranger reaches a component through gatehouse | it calls only roundhouse, pointsman and goodshed, at the addresses in its own file. A route names a function, never a URL |
@@ -758,6 +814,8 @@ Each needs the owner's approval, when its step begins. Looked up on 2027-01-01.
 - **Paths:** a list of known tricks against a route for `/admin/*` beside a public `/*`.
 - **Smuggling:** raw bytes on a socket, with the known cases.
 - **Access:** each row of the tables, with and without permission, across tenants, and with stationmaster down.
+- **Authorizers:** every kind of answer, a timeout and a crash; no `identity` header; with `keep`, the same request with
+  another token, method, path or query must ask again; a required claim that is missing, or of another type.
 - **Documents:** the official schema tests; random schemas and bodies compared with a second checker; one document for
   each thing that is refused; published documents of real APIs, to learn what people need that we refuse.
 - **Fuzzing** of the reader of documents, the checker and the path, in CI for a short time and longer before a release.
@@ -786,6 +844,7 @@ Each step can be used without the next. Work may stop after any of them.
 | 6 | **Managed by signalbox.** `Route`, `Host` and `Api` | *One `yard apply` makes functions and their API; a mistake is shown and changes nothing* |
 | 7 | **Answer later,** through pointsman | *A webhook from outside becomes an event that is not lost* |
 | | **version 1 ends here** | |
+| 7a | **Authorizers.** A function decides who may call. Needs no new dependency | *One function guards many routes* |
 | 8 | **Answers bit by bit** | *A page shows text as a function writes it* |
 | 9 | **Users of an application,** by JWT | *A function no longer checks tokens* |
 | 10 | **Cache** | *A popular page costs one call a minute* |
@@ -795,7 +854,7 @@ Each step can be used without the next. Work may stop after any of them.
 | 14 | **Static websites** | *Page and API from one `apply`* |
 | 15 | **TLS of its own,** if wanted | *gatehouse alone on the internet* |
 
-- **What needs what:** 5 needs 4; 6 needs 4 for `Api`; 12 needs 7 and 8, and 11 for WebSockets. The others from 8 on
+- **What needs what:** 7a needs only 3, and can come sooner if wanted. 5 needs 4; 6 needs 4 for `Api`; 12 needs 7 and 8, and 11 for WebSockets. The others from 8 on
   can change places. If streaming is wanted sooner, 8 needs only 1.
 - **Before step 3 is used from the internet** comes the [security review](../plan.md#work-across-all-stages), and
   again after 5, 9 and 11.
@@ -823,7 +882,7 @@ Each step can be used without the next. Work may stop after any of them.
 |---|---|---|
 | Routes have no parameters | they have in OpenAPI documents; plain routes stay as they were | the owner wants APIs from a document |
 | Bodies pass through and are never collected | those with a schema are held, within 64 MiB | they cannot be checked otherwise |
-| `access` is `public` or `stationmaster` | also `function`, and later a JWT or a key | a document must not promise what nobody checks |
+| `access` is `public` or `stationmaster` | also `function`, and later an authorizer, a JWT or a key | a document must not promise what nobody checks |
 | signalbox "before or after" answer later | before | one `apply` is the point of the document |
 | `tls` from files comes with signalbox | last, with the rest of TLS | nobody has asked for gatehouse alone yet |
 | WebSockets, streaming and caching: no plan, or one line | designed, after version 1 | the owner wants a full gateway, step by step |
