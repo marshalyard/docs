@@ -19,6 +19,7 @@ Technical details below are the intended direction. Each stage's design may chan
 | 4 | **signalbox** and the `yard` CLI | control plane | functions, subscriptions, health and usage work; destinations outside, `import` and quotas still to come |
 | 4b | **logbook** | logs of functions and components | built |
 | 5 | **gatehouse** | API gateway | [designed](design/gatehouse.md); the first three steps are built, and no security review yet |
+| | **security review** | every component, in depth | [planned](#security-review-of-every-component); only gatehouse's request handling has been looked at |
 | | | **version 1: a small, working cloud** | |
 | 6 | **yardmaster** | control panel in the browser, for operators and tenants | not designed |
 | 6b | Terraform provider | the platform's resources as code | not designed |
@@ -180,6 +181,30 @@ versioning are written down too. Every resource belongs to a
   keys and static websites. TLS of its own is last, and may never come.
 - **What it is for,** next to existing gateways: [strategy](design/gatehouse-strategy.md).
 - **More:** [gatehouse design](design/gatehouse.md), decided on 2027-01-01.
+
+### Security review of every component
+
+- **Done when:** each part below has been reviewed by reading and by attacking it, every finding is fixed or written
+  down with why it is accepted, and each fix has a test that tries to get around it.
+- **When:** before version 1 is called done, and before anyone but the owner can reach the platform. It is repeated
+  for what has changed at the later points in the [plan](plan.md#work-across-all-stages).
+- **How:** one component at a time, each with its list of who can reach it, what they may do, and what they must not.
+  The review is done by someone who did not write the code, or in a fresh session that only sees the code and the
+  design. Inputs from strangers are fuzzed. A weakness is not written down in public before it is fixed.
+
+| Part | Above all |
+|---|---|
+| **telegraph** | tokens and signatures, permission checks, what every server does with hostile requests |
+| **stationmaster** | who may change permissions, tenants kept apart, revoked keys, the record of changes |
+| **roundhouse** | a function that tries to leave its sandbox, reach the network or other tenants, or use up the machine |
+| **pointsman** | forged and replayed events, where deliveries may be sent, limits per tenant |
+| **goodshed** | access across tenants, digests, uploads that break off or never end, space |
+| **signalbox** and `yard` | making what one may not, what a resource can hide in it, keys on the user's machine |
+| **logbook** | reading another tenant's lines, forged lines, secrets in logs, space |
+| **gatehouse** | request handling, paths, slow clients, authorizers, what is sent on to functions |
+| **trainset** | the install script, file permissions, keys and backups, what is opened to other machines, the proxy |
+| **Releases and dependencies** | CI permissions, who can publish, pinned and checked downloads, known weaknesses |
+| **The whole** | one part taken over: what it can do to the others |
 
 ## After version 1
 

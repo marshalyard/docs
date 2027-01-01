@@ -451,7 +451,7 @@ repository. Each gets a design with measurements before anything is chosen.
 | Work | When |
 |---|---|
 | **A Raspberry Pi**, overdue since stage 2a | with M1: someone who has one runs the end-to-end test. Tests on ARM servers say nothing about its memory and SD card |
-| **Security review** of the whole, by reading and by attacking | before M5 is opened, before M7, and before M10 |
+| **[Security review](roadmap.md#security-review-of-every-component)** of every component and of the whole, by reading and by attacking | before M5 is opened and version 1 is done, before M7, and before M10 |
 | **Updates:** each release starts with the data of the one before | from M1, in trainset's test |
 | **Old and new together:** telegraph's protocol between releases | from M3, for the last released version |
 | **Backup and restore** of each new component | part of its stage, never after it |
