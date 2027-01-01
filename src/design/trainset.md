@@ -170,7 +170,12 @@ and the owner could push.
    does not run yet, roundhouse is checked just before it starts, and the components before it have changed by then.
 2. Only that component is restarted, and `up` waits until it is ready, for up to 60 s.
 
-A restart is simpler than a reload, which some settings do not allow. pointsman stores events before it answers, and
+**gatehouse reads its settings again instead,** if only `hosts`, `domain`, `defaults`, `tenants` or a document of an API
+changed. These are the tenants', and one tenant's change must not cut off the others. `up` sends it `SIGHUP` and waits
+until `gatehouse_reloads_total` says that it took them all. Its files are in a folder of their own, because a
+container keeps seeing the old file where a single one is mounted and then replaced.
+
+For the others a restart is simpler than a reload, which some settings do not allow. pointsman stores events before it answers, and
 tries deliveries again, so a short stop of another component loses none. A sender must try again while pointsman itself
 restarts, as with any HTTP service.
 
@@ -288,7 +293,7 @@ first. trainset calls the command `docker`, so it needs no library for that.
 - **End to end**, on fresh GitHub machines for x86_64 and ARM: install, push a function, send an event, see the answer. Then restart
   Docker, and see it again. This also tests every new set before its release.
 - **Twice:** a second `up` changes nothing. An `up` stopped after each step is finished by the next.
-- **Changes:** one setting restarts one component. A bad one changes nothing.
+- **Changes:** one setting restarts one component, and one of gatehouse's tenants none. A bad one changes nothing.
 - **Updates:** from the previous release, with data and events in it.
 - **Backup:** restore on another machine, and the function still answers.
 - **Installing Docker** on Arch, Debian and Fedora. What GitHub cannot show, a real restart, sleep and a changing address,

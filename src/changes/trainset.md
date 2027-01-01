@@ -2,6 +2,13 @@
 
 What changed in trainset and why, newest first.
 
+## 2027-01-01: one tenant's API does not interrupt the others
+
+Each change of a route or an API document restarted gatehouse, and for a moment nobody was served. Now it [reads them
+again while it runs](../design/trainset.md#changing-something). trainset installs gatehouse 0.7.0, which also checks
+[JSON bodies](gatehouse.md). The update to this version restarts gatehouse once.
+[Pull request](https://github.com/marshalyard/trainset/pull/22)
+
 ## 2027-01-01: APIs from a document
 
 trainset installs gatehouse 0.5.1, which makes the routes of an API from an [OpenAPI
