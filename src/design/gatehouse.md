@@ -1,6 +1,6 @@
 # gatehouse
 
-Status: **decided on 2027-01-01. Steps 1 and 2 are built, gatehouse's part of step 3, and trainset's `open`.** [What changed](#what-changed-on-2027-01-01) and [what was
+Status: **decided on 2027-01-01. Steps 1 to 3 are built.** [What changed](#what-changed-on-2027-01-01) and [what was
 decided](#decided-on-2027-01-01) are at the end. Every number is a starting guess.
 
 ## Purpose
@@ -582,8 +582,8 @@ that.
 ## TLS
 
 Something has to hold certificates, get and renew them, and speak HTTP/2 to browsers. trainset brings Caddy for this
-with its command `open`, for goodshed and pointsman. That command is
-[designed](trainset.md#opening-it-to-other-machines), and not built yet. Three ways:
+with its command [`open`](trainset.md#opening-it-to-other-machines), for goodshed, pointsman and gatehouse. Three ways
+were weighed:
 
 | | For | Against |
 |---|---|---|
@@ -708,7 +708,7 @@ Checked against their code on 2027-01-01.
 | | 14 | a route may do `goodshed:PullImage`; fetching from a registry moves here from roundhouse |
 | **signalbox** | 6 | `Route`, `Host` and `Api`; it has `Function` and `Subscription` today |
 | | 12 | a channel as the target of a subscription |
-| **trainset** | 3 | first its own [step 5](trainset.md#delivery-order), `open` with Caddy, which is not built. Then gatehouse in the set, and Caddy's names from `/hosts` |
+| **trainset** | 3 | [built](../changes/trainset.md): `open` with Caddy, gatehouse in the set, and Caddy's names from `/hosts` |
 | **pointsman** | | nothing |
 
 Reading a config, tokens, policies, traces, limits on the time of a connection and stopping come from telegraph. The

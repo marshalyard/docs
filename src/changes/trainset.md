@@ -2,6 +2,13 @@
 
 What changed in trainset and why, newest first.
 
+## 2027-01-01: the API gateway is part of the platform
+
+trainset installs gatehouse, and `open` can put it behind the proxy, so a browser reaches a function over TLS at its
+own name. It is opened only when named. Trying it with the real Docker found that settings of gatehouse and of the proxy
+could not be checked while they ran, because the check asked for the same fixed address. The stand-in Docker of the
+tests knows about that now. [Pull request](https://github.com/marshalyard/trainset/pull/19)
+
 ## 2027-01-01: the platform can be opened to other machines
 
 `open` starts Caddy in front of goodshed and pointsman, and stationmaster if named, with TLS: certificates of its own,

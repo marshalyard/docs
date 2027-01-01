@@ -132,7 +132,9 @@ components:
 ~/.config/marshalyard/operator.key        who you are to the platform
 ```
 
-[logbook](logbook.md#on-one-machine) is in the set too, and roundhouse sends it the lines of functions.
+[logbook](logbook.md#on-one-machine) is in the set too, and roundhouse sends it the lines of functions. So is
+[gatehouse](gatehouse.md), on port 8040, with 8041 for what only this machine may ask. With it, roundhouse takes requests
+of 1 MiB and gives answers of 10 MiB.
 
 **Docker Compose** runs the containers ([ADR 13](../adr/0013-trainset-uses-compose.md)). The generated
 files are JSON, which is YAML too, so writing them needs no library. `compose.yaml` is an ordinary one, so Docker's own commands show and explain everything, and the platform does not depend
@@ -192,6 +194,12 @@ comes [behind the same proxy](gatehouse.md#tls).
 - `up` prints the command that makes another machine trust an `own` certificate. It copies the certificate to
   `ca.crt` for that, and copies nothing that is not a certificate: the proxy can write where it comes from, and `up`
   runs as root.
+- **gatehouse** is opened only if `components` names it, so an update opens nothing new. It shares port 443 with
+  pointsman, which keeps the installation's own name there. Certificates for its names are made [when a name is first
+  used](gatehouse.md#tls), and only for names that it serves.
+- **gatehouse has to know who calls,** for rates and `allow_from`. The proxy reaches it over a network of their own,
+  and that one address is all that gatehouse believes about `X-Forwarded-For`. Trusting all of Docker's addresses would
+  let anyone on the machine name themselves.
 - **goodshed and pointsman** are opened unless `components` says otherwise. stationmaster is worth opening only to manage it from
   elsewhere. roundhouse need not be: events reach it through pointsman.
 - The proxy must let large layers through, and pass them on as they arrive. That is part of the tests.
