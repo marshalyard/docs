@@ -1,6 +1,6 @@
 # gatehouse
 
-Status: **decided on 2027-01-01. Steps 1 to 4 and 7a are built.** [What changed](#what-changed-on-2027-01-01) and [what was
+Status: **decided on 2027-01-01. Steps 1 to 5 and 7a are built.** [What changed](#what-changed-on-2027-01-01) and [what was
 decided](#decided-on-2027-01-01) are at the end. Every number is a starting guess.
 
 ## Purpose
@@ -224,8 +224,8 @@ lists.
 
 - A parameter's schema takes `type` (one value or a list of them), `enum`, `const`, `minLength`, `maxLength`,
   `pattern`, `minimum`, `maximum`, `exclusiveMinimum`, `exclusiveMaximum`, `multipleOf`, `items`, `minItems`,
-  `maxItems`, `uniqueItems` and `$ref` to `components.schemas`. `allOf`, `anyOf`, `oneOf` and `not` come with the
-  checker of step 5.
+  `maxItems`, `uniqueItems` and `$ref` to `components.schemas`. Since step 5, a single value may have `allOf`,
+  `anyOf`, `oneOf` and `not` too, as [the same checker](#our-own-checker-for-schemas) is used.
 - A refusal names the place in the document, such as `paths./items.get.parameters[0]`, not the line.
 - `+` in a query is a space, as web frameworks read it, and `x_version` counts as the header `x-version`.
 
@@ -269,8 +269,10 @@ nothing is skipped in silence:
   changes a number.
 - **The answer says where and what,** one line of text as [everywhere](../architecture/api.md#status-codes):
   `body /price: must be at least 0`. It never repeats the value, which may be a secret or a script.
-- **A checked body is held in memory,** unlike others. All of them together may take 64 MiB; beyond that, requests
-  wait, and then get `503`.
+- **A checked body is held in memory,** unlike others. All of them together may take 64 MiB, and those of one tenant
+  16 MiB; beyond that, requests wait, and then get `503`. While it is read, a request counts as running on its route.
+- **The schemas of a document have a largest size** once they are loaded, 100,000 schemas and listed values together,
+  as all tenants' documents are in the same memory. Each operation has its own copy of what it refers to.
 
 ### Our own checker for schemas
 
@@ -618,7 +620,7 @@ useful too, as a page and its API then share one address and need no `cors`.
 | Time for the headers to arrive | 10 s | disconnected |
 | Body | 1 MiB | `413`, at once if `Content-Length` says so |
 | Time for the body, and between two parts of it | 30 s, 10 s | `408` |
-| Bodies held to be checked, together | 64 MiB | they wait, then `503` |
+| Bodies held to be checked, together and for one tenant | 64 MiB, 16 MiB | they wait, then `503` |
 | Whole request | 30 s | `504` |
 | An authorizer's time, and what it passes on | 5 s, 4 KiB | `503` |
 | Kept answers of authorizers | off; at most 5 min, 100,000 | the longest unused one is forgotten |

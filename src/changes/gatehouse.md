@@ -2,6 +2,15 @@
 
 What changed in gatehouse and why, newest first.
 
+## 2027-01-01: JSON bodies are checked
+
+Step 5 of the [design](../design/gatehouse.md#what-is-checked): a JSON body is checked against its schema before the
+function gets it, by [a checker of our own](../design/gatehouse.md#our-own-checker-for-schemas). The official tests of
+JSON Schema run against it, and so does a comparison with the crate `jsonschema`. `publish` gives an API's document to
+anyone, without what only gatehouse is to know. Each tenant has its own share of the memory for bodies being checked,
+so that the slow uploads of one do not stop the others.
+[Pull request](https://github.com/marshalyard/gatehouse/pull/8)
+
 ## 2027-01-01: words in a document are words
 
 An OpenAPI document with a parameter named `n`, or a value `yes` or `on`, was refused: these were read as true and
