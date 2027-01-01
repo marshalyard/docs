@@ -2,6 +2,12 @@
 
 What changed in gatehouse and why, newest first.
 
+## 2027-01-01: two ways past the rules of a route are closed
+
+A review found that `/%61dmin` or `//admin` matched a public `/*` route although a function reads both as `/admin`,
+which another route guarded. Such paths are refused now, and headers that change the path or method are not passed on.
+[Pull request](https://github.com/marshalyard/gatehouse/pull/4)
+
 ## 2027-01-01: ready for strangers, but for TLS
 
 gatehouse's part of step 3 of the [design](../design/gatehouse.md#delivery-order): rates for each client and route,

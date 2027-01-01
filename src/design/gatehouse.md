@@ -118,8 +118,11 @@ nothing.
   `Roundhouse-Token`, if one is configured.
 
 **Paths are not guessed at.** Two programs that read a path differently are a classic way around a rule for `/admin`.
-So gatehouse compares the path as it is, and answers `400` to one with `.` or `..` as a part, with a `\`, or with an
-encoded `/`, `\`, `.` or zero byte. This also keeps a request inside the function that it was sent to, as the path is
+So gatehouse compares the path as it is, and answers `400` to one with `.` or `..` as a part, with a `\`, with `//`,
+with an encoded `/`, `\` or zero byte, or with an encoded letter, digit or `-._~`, which [mean the same as not
+encoded](https://www.rfc-editor.org/rfc/rfc3986#section-2.3). Otherwise `/%61dmin` would pass a rule for `/*` and be
+read as `/admin` by the function. Headers from which some frameworks take the path or method, such as
+`X-Original-URL`, are not passed on. This also keeps a request inside the function that it was sent to, as the path is
 put after `/functions/<name>`.
 
 ### Managed by signalbox
