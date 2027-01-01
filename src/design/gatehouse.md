@@ -162,6 +162,13 @@ spec: ./catalog.yaml          # `yard` sends its contents
 | give a host to a tenant | `gatehouse:PutHost`, for operators |
 
 - signalbox makes the functions first and the route after them, and deletes in the other order.
+- **gatehouse keeps tenants apart when one of them deploys.** Each item is taken or refused alone, without a restart.
+  An API's document is first read by another process with a time limit, one for each tenant at a time. If that hangs or
+  crashes, the document is refused, and gatehouse goes on.
+- **A route on a host that its tenant does not have** is refused, and taken as soon as the tenant gets that host. A name
+  right below `domain` can only go to the tenant that is called so.
+- **Until all is known, gatehouse answers `503`.** A request could otherwise fall to a wider route, or look as if its
+  own were gone.
 - **An API is one item,** right or wrong as a whole. gatehouse says why it refuses one, `yard apply` shows it, and the
   previous version stays. telegraph sends items of up to 1 MiB, so a document
   may have 512 KiB.

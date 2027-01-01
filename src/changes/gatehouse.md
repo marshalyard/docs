@@ -2,6 +2,14 @@
 
 What changed in gatehouse and why, newest first.
 
+## 2027-01-01: routes, hosts and APIs from signalbox
+
+The first part of [step 6](../design/gatehouse.md#managed-by-signalbox): with a `signalbox` section, gatehouse takes
+them one by one while it runs, and says which it refuses and why. A process of its own reads each API's document first,
+so that a document which hangs or crashes that reader does not reach the other tenants. signalbox gets the matching
+resources next.
+[Pull request](https://github.com/marshalyard/gatehouse/pull/10)
+
 ## 2027-01-01: a mistake stays with its route or API
 
 A reload was taken whole or not at all, so a bad document of one tenant held back the changes of all, and after a
