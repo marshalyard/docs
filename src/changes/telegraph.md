@@ -2,6 +2,13 @@
 
 What changed in telegraph and why, newest first.
 
+## 2027-01-02: one reader for the documents of APIs
+
+`openapi` reads a document, and what `x-marshalyard` says about each operation. signalbox is to decide by it who may
+declare an API, and [gatehouse](../design/gatehouse.md#managed-by-signalbox) serves it, so both have to read the same.
+YAML aliases are refused, as `$ref` is there for what is used twice.
+[Pull request](https://github.com/marshalyard/telegraph/pull/25)
+
 ## 2027-01-01: who is at the other end
 
 A handler now gets the address of the connection's other end, which `serve` dropped before. [gatehouse](../design/gatehouse.md)

@@ -172,8 +172,9 @@ spec: ./catalog.yaml          # `yard` sends its contents
 - **An API is one item,** right or wrong as a whole. gatehouse says why it refuses one, `yard apply` shows it, and the
   previous version stays. telegraph sends items of up to 1 MiB, so a document
   may have 512 KiB.
-- signalbox reads targets and access from the document to check permissions. That reader then moves to telegraph, so
-  that there is only one.
+- signalbox reads targets and access from the document to check permissions, with the same reader as gatehouse, which is
+  in telegraph. It then sends gatehouse what it read, as JSON, so that the two cannot understand a document differently.
+- **YAML aliases (`*name`) are refused,** as a few of them can stand for a huge document. OpenAPI has `$ref`.
 
 ## APIs from an OpenAPI document
 
