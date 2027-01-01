@@ -2,6 +2,11 @@
 
 What changed in trainset and why, newest first.
 
+## 2027-01-01: gatehouse with authorizers
+
+trainset installs gatehouse 0.4.0, in which a [function can decide who may call a route](gatehouse.md).
+[Pull request](https://github.com/marshalyard/trainset/pull/20)
+
 ## 2027-01-01: the API gateway is part of the platform
 
 trainset installs gatehouse, and `open` can put it behind the proxy, so a browser reaches a function over TLS at its
