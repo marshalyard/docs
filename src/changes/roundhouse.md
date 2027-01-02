@@ -2,6 +2,25 @@
 
 What changed in roundhouse and why, newest first.
 
+## 2027-01-02: an image can be a function
+
+Step 3 of [functions in containers](../design/containers.md#delivery-order). An image that answers HTTP is a function with
+`runtime: container`, called like any other. [turntable](../design/containers.md#turntable) starts it with the first
+call, and the calls go through its gate. There is one instance, which runs until the function is changed or roundhouse
+stops. Stopping it when nobody calls is the next step.
+
+- **`check` starts nothing.** To begin a session at turntable would end the instances of the roundhouse that runs. So
+  `check` asks the registry for the image, and turntable only whether it is ready.
+- **A roundhouse starts without turntable,** and fetches the images once it is there. The WebAssembly functions should
+  not wait for it.
+- **`max_memory` is only for WebAssembly,** which reserves that much for each call. What a container may have is
+  turntable's `memory_per_instance`.
+- **New refusals:** `503` with `not-started`, and `429` also when too many calls wait. The time that a call waits does not
+  count as running, neither for its `timeout` nor in what its tenant used.
+- **The log does not say which instance** a line is from, as there is only one. It is added with the next step.
+
+[Pull request](https://github.com/marshalyard/roundhouse/pull/22)
+
 ## 2026-12-31: lines wait until logbook knows roundhouse
 
 Lines that logbook turned away for this are sent again instead of being dropped. [Pull request](https://github.com/marshalyard/roundhouse/pull/21)

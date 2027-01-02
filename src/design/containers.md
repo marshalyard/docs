@@ -1,6 +1,6 @@
 # Functions in containers
 
-Status: **steps 1 and 2 of the [delivery order](#delivery-order) are built**, and of step 3 the gate, which passes calls in. This is the design for [stage
+Status: **steps 1 to 3 of the [delivery order](#delivery-order) are built**. This is the design for [stage
 2b](../roadmap.md#stage-2b-roundhouse-functions-in-containers). The [experiment](#what-the-experiment-showed) of step 1
 showed that it holds, with a few corrections. Numbers that are not from there are starting guesses.
 
@@ -485,7 +485,7 @@ If both together remain impossible, gVisor in the ordinary engine is recommended
    whether this design holds before building it.*
 2. **turntable alone.** *Built on 2027-01-02.* Its requests, fixed settings, limits, labels and leftovers. *With `curl`, one restricted
    container starts and stops.*
-3. **One function in a container.** roundhouse's runtime with one instance, calls in through the gate, `check`,
+3. **One function in a container.** *Built on 2027-01-02.* roundhouse's runtime with one instance, calls in through the gate, `check`,
    output, errors. A function with `allow_http` is still refused. *An ordinary image is a function; `curl` and
    pointsman can call it.*
 4. **Warm and idle.** Several instances, the queue, stopping, reload, restart, metrics. *It uses nothing when nobody
