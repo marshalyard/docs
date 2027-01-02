@@ -2,6 +2,14 @@
 
 What changed in trainset and why, newest first.
 
+## 2027-01-02: webhooks are answered at once
+
+gatehouse now hands requests over to pointsman, for routes with `event` in place of `to`. So a webhook gets its answer at once, and a
+[function gets the event](../design/gatehouse.md#requests-that-are-answered-later) as soon as it can, also if it is down for a
+while. pointsman takes events up to 1 MiB, as a request can be larger than an event was so far. This ends step 7 of the [delivery
+order](../design/gatehouse.md#delivery-order), and with it gatehouse's version 1. trainset installs pointsman 0.13.0, signalbox
+0.15.0 and gatehouse 0.9.1. [Pull request](https://github.com/marshalyard/trainset/pull/24)
+
 ## 2027-01-02: routes are declared with yard
 
 gatehouse now takes hosts, routes and APIs from [signalbox](../design/gatehouse.md#managed-by-signalbox), unless
