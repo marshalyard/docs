@@ -2,6 +2,13 @@
 
 What changed in telegraph and why, newest first.
 
+## 2027-01-02: one request over an open connection
+
+`client::once` sends a request over a connection that the caller opened, such as to a file, and closes it with the
+answer. [turntable](../design/containers.md#turntable) is asked this way, and its gate passes calls on over such
+connections. Until now each program that did this had its own copy. [Pull
+request](https://github.com/marshalyard/telegraph/pull/28)
+
 ## 2027-01-02: served on a file, too
 
 `serve` also takes a socket in a folder, with the same limits as on a port. Only programs that can open the file reach
