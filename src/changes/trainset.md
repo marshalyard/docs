@@ -6,7 +6,7 @@ What changed in trainset and why, newest first.
 
 With `components.turntable.config.engine.runtime: runsc`, functions in containers talk to [gVisor](https://gvisor.dev/) and not to
 the machine's kernel. The [README](https://github.com/marshalyard/trainset#functions-in-containers) says how to install it. runc stays the
-default, as [step 7](../design/containers.md#what-is-open) is not decided. trainset installs turntable 0.3.1.
+default, as [step 7](../design/containers.md#why-gvisor-in-the-ordinary-engine) is not decided. trainset installs turntable 0.3.1.
 [Pull request](https://github.com/marshalyard/trainset/pull/26)
 
 ## 2027-01-02: functions in containers, if you ask for them

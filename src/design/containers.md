@@ -112,16 +112,16 @@ Three more were looked at:
 
 ### Recommendation
 
-**D, with 1 at first, and 2 and 3 as steps that follow.** ([ADR 16](../adr/0016-turntable-holds-the-engine.md).)
+**D, with 1 at first, and 3 as the step that follows.** ([ADR 16](../adr/0016-turntable-holds-the-engine.md).)
 
 - turntable speaks [Docker's API](https://docs.docker.com/reference/api/engine/) on a socket named in its config.
   Which engine is behind that socket, and whether it uses runc or gVisor's `runsc`, are two lines for the owner.
   Nothing else changes, not even in roundhouse.
 - With 1, a break-out gives the machine. That is acceptable only for **code that the owner trusts**, which is what
   version 1 promises. The documents and `turntable check` say so.
-- **Before tenants who do not trust each other share a machine**, 2 and 3 together are the least, and the tests below
-  have to pass. This keeps the promise of [tenancy](../architecture/tenancy.md). The experiment could not combine them
-  with working limits yet, so this is [open](#what-is-open).
+- **Before tenants who do not trust each other share a machine**, 3 is the least, and the tests below have to pass. This
+  keeps the promise of [tenancy](../architecture/tenancy.md). 2 and 3 together would be stronger, but the experiment could
+  not combine them with working limits, [so it is 3 alone](#why-gvisor-in-the-ordinary-engine).
 - Docker can also [map users for the whole engine](https://docs.docker.com/engine/security/userns-remap/). It is not
   recommended here, as it changes who owns the files of every other container on the machine, including the platform's
   data.
@@ -410,7 +410,7 @@ little:
 
 | Someone | Tries to | What stops them |
 |---|---|---|
-| with a function | break out of the container | no rights, no root, a read-only disk, seccomp; then a user without root, and gVisor. With the first step alone, a mistake in the kernel is enough |
+| with a function | break out of the container | no rights, no root, a read-only disk, seccomp; then gVisor. Without gVisor, a mistake in the kernel is enough |
 | with a function | read the platform's data after breaking out as its user | the user is not the platform's |
 | with a function | reach another function, the platform, the machine or the local network | its own network without a way out; the gate refuses internal addresses |
 | with a function | send data to a host that is not allowed | the gate; no DNS. What remains is another site behind an allowed host |
@@ -473,18 +473,21 @@ seccomp profile. turntable refuses both.
 - **A second engine costs about 220 MiB** before it runs anything.
 - **Stopping** takes 0.1 s with `init`, and 10 s without it if the program does not handle `SIGTERM`.
 
-### What is open
+### Why gVisor in the ordinary engine
 
-**gVisor in an engine without root has no limits yet.** There, `runsc` could not set up its cgroup, as systemd refused
+**gVisor in an engine without root has no limits.** There, `runsc` could not set up its cgroup, as systemd refused
 it. Told to ignore cgroups, it started, and all attempts to get out failed. But no limit on memory was left, and the
-test that uses up memory took the whole machine down. Before step 7 one of these has to be chosen:
+test that uses up memory took the whole machine down. So one of these had to be chosen:
 
-- **Find a way for both,** such as another cgroup driver for this engine. It is tried first.
-- **gVisor in the ordinary engine.** A mistake in gVisor and another in the kernel are needed to get the machine.
-  Limits hold, and there is no second engine to run. An instance needs 64 MiB or more, as gVisor itself takes about 30.
+- **gVisor in the ordinary engine.** *Chosen on 2027-01-02.* A mistake in gVisor and another in the kernel are needed to
+  get the machine. Limits hold, and there is no second engine to run. An instance needs 64 MiB or more, as gVisor itself
+  takes about 30.
+- **A way for both,** such as another cgroup driver. Nobody knows whether there is one, and it would also need the second
+  engine, with its 220 MiB. It is not tried for now. If it works one day, turntable only needs another socket in its
+  config.
 - **runc without root.** One mistake is enough to become an ordinary user without data.
 
-If both together remain impossible, gVisor in the ordinary engine is recommended.
+What this gives up: whoever gets through gVisor and the kernel has the machine, and not only a user without data.
 
 ### Faster first calls
 
@@ -508,7 +511,7 @@ from there. AWS calls this [SnapStart](https://docs.aws.amazon.com/lambda/latest
   experimental and need CRIU. gVisor has [its own](https://gvisor.dev/docs/user_guide/checkpoint_restore/). Whether one
   snapshot can start several instances by Docker's API, and on ARM, has to be tried.
 
-It comes after step 7, which decides about gVisor, and begins with an experiment: is going on from a snapshot faster than
+It comes after step 7, as gVisor can make snapshots itself, and begins with an experiment: is going on from a snapshot faster than
 starting?
 
 ## Delivery order
@@ -528,16 +531,18 @@ starting?
    addresses for WebAssembly comes with it.
 6. **From goodshed, in trainset.** *Built on 2027-01-02.* Tokens, lists for several processors, cleaning up; `trainset` sets up turntable,
    and only turntable gets the socket. *`docker push`, then call it.*
-7. **Harder walls.** An engine without root and gVisor, set up by trainset, with all escape attempts. *A mistake in
-   runc no longer gives the machine.* This comes before tenants who do not trust each other.
+7. **Harder walls.** gVisor in the ordinary engine, set up by trainset, with all escape attempts. *A mistake in
+   the kernel alone no longer gives the machine.* This comes before tenants who do not trust each other. *Built so far:*
+   trainset and turntable work with gVisor if the owner has installed it, and both are tested with it.
 8. After version 1: microVMs, adopting instances, other protocols out, and [faster first calls](#faster-first-calls).
 
 ## Decided on 2026-12-28
 
 1. **turntable alone holds the engine** ([ADR 16](../adr/0016-turntable-holds-the-engine.md)). roundhouse never gets the
    socket.
-2. **runc first, with all settings above, only for code the owner trusts.** An engine without root and gVisor follow in
-   step 7, before tenants who do not trust each other share a platform.
+2. **runc first, with all settings above, only for code the owner trusts.** gVisor follows in step 7, before
+   tenants who do not trust each other share a platform. *An engine without root was part of this until
+   2027-01-02; see [why](#why-gvisor-in-the-ordinary-engine).*
 3. **turntable has its own repository** and version, and stays small enough to review easily.
 4. **A function may not reach internal addresses, even if it lists them.** Only the owner can allow single ones, in
    turntable's config. The same rule then holds for WebAssembly, which changes what works today.

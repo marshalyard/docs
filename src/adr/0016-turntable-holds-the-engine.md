@@ -30,7 +30,8 @@ go through it.
 - turntable itself is worth as much as the engine. It stays small, has no network port, and reads nothing from functions except their output.
 - With runc and an engine that runs as root, a mistake in the kernel or in runc is still enough for a function to get the machine. So until
   the stronger walls are built and tested, container functions are for code that the owner trusts.
-- Tenants who do not trust each other need at least an engine without root and gVisor.
+- Tenants who do not trust each other need at least gVisor. (Until 2027-01-02 this also said an engine without root;
+  [why that changed](../design/containers.md#why-gvisor-in-the-ordinary-engine).)
 - Without turntable, roundhouse runs WebAssembly functions as before.
 - Outgoing calls can be limited to HTTP and to allowed hosts, but programs have to use the proxy variables.
 - microVMs stay possible behind turntable, without a change to roundhouse.
