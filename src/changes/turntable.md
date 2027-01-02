@@ -2,6 +2,13 @@
 
 What changed in turntable and why, newest first.
 
+## 2027-01-02: gVisor needs memory of its own
+
+All tests against a real engine now run with gVisor too, in the ordinary engine. They found that an instance with 32 MiB
+was ended before it had started, as gVisor's own kernel is within the limit. With `runtime: runsc`, turntable now refuses less
+than 64 MiB and says why. This prepares step 7 of [containers](../design/containers.md#delivery-order), and does not
+decide it. [Pull request](https://github.com/marshalyard/turntable/pull/4)
+
 ## 2027-01-02: functions can call what they are allowed to
 
 The gate is now also the [proxy of every function](../design/containers.md#network). It lets a function call what is in

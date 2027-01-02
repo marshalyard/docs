@@ -481,7 +481,7 @@ test that uses up memory took the whole machine down. Before step 7 one of these
 
 - **Find a way for both,** such as another cgroup driver for this engine. It is tried first.
 - **gVisor in the ordinary engine.** A mistake in gVisor and another in the kernel are needed to get the machine.
-  Limits hold, and there is no second engine to run.
+  Limits hold, and there is no second engine to run. An instance needs 64 MiB or more, as gVisor itself takes about 30.
 - **runc without root.** One mistake is enough to become an ordinary user without data.
 
 If both together remain impossible, gVisor in the ordinary engine is recommended.
