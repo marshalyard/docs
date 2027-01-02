@@ -2,6 +2,11 @@
 
 What changed in turntable and why, newest first.
 
+## 2027-01-02: a steadier test
+
+The tests share one engine, and one could fail because another had just removed the image that both use. It now fetches the
+image again. turntable itself did not change. [Pull request](https://github.com/marshalyard/turntable/pull/6)
+
 ## 2027-01-02: it is not denied that memory ran out
 
 If an instance was killed and Docker gives no reason, the last line of its output now has `"out_of_memory": null`, which
