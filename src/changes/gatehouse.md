@@ -2,6 +2,11 @@
 
 What changed in gatehouse and why, newest first.
 
+## 2027-01-02: defaults that change during a check
+
+An API whose document was being checked while the file was read again kept the `defaults` from before, such as an old
+rate. It now gets those that count when it goes in. [Pull request](https://github.com/marshalyard/gatehouse/pull/14)
+
 ## 2027-01-02: requests that are answered later
 
 A route can hand a request [to pointsman](../design/gatehouse.md#requests-that-are-answered-later) with `event` in place
