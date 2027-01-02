@@ -2,6 +2,15 @@
 
 What changed in signalbox and why, newest first.
 
+## 2027-01-02: functions in containers
+
+`kind: Function` takes `runtime: container`, which says [what a container needs](../design/functions.md#what-a-container-function-says):
+its port, calls at once, times and command. signalbox checks it as roundhouse does, so that whoever declares one hears of
+a mistake at once. `code` is what `docker push` put into goodshed. `yard` refuses a file, as it would store that as
+WebAssembly. A roundhouse without turntable refuses such a function, says so in `yard get function`, and goes on with the
+others. Part of step 6 of [containers](../design/containers.md#delivery-order).
+[Pull request](https://github.com/marshalyard/signalbox/pull/19)
+
 ## 2027-01-02: routes that are answered later
 
 `kind: Route` takes `event` in place of `to`, so that a webhook [becomes an
