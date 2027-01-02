@@ -2,6 +2,14 @@
 
 What changed in roundhouse and why, newest first.
 
+## 2027-01-02: WebAssembly functions call only the public internet
+
+`allow_http` no longer lets a WebAssembly function call this machine or its network, [as for
+containers](../design/containers.md#network). Who writes a function through signalbox may not be who owns the machine.
+**A function that calls an internal address needs an exception** in `server.allow_internal`, which only the owner can
+write. The request goes to the address that was checked, so a name that changes in between does not help. `https` now
+trusts the authorities of the system. [Pull request](https://github.com/marshalyard/roundhouse/pull/25)
+
 ## 2027-01-02: functions in containers can call others
 
 `allow_http` now works for [functions in containers](../design/containers.md#network), and needs turntable 0.3.0.

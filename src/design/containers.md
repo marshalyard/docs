@@ -313,10 +313,8 @@ takes a thread for as long as the name's server does not answer, and that can be
 | Another site behind the same address | with `https`, a function can name an allowed host to the gate and ask for another one inside the encrypted connection, if one provider serves both. Only opening the encryption would prevent that, and this is not worth it |
 | Calling another function or the platform | by its public address through gatehouse, if that is public. Inside the platform it is refused; the owner can allow single addresses in turntable's config, but a function's description cannot |
 
-**A finding for WebAssembly:** `allow_http` there compares only scheme, host and port. A name that points to an
-internal address is not refused. As long as the owner writes the file, that is their choice. Once tenants write
-functions through signalbox, it is a way to reach the platform, so the check of the address should be the same for
-both. It belongs in telegraph.
+**The same holds for WebAssembly.** Before step 5, `allow_http` there compared only scheme, host and port. Now roundhouse
+checks the address too, with the same code from telegraph. Its owner makes exceptions in `server.allow_internal`.
 
 ## Images
 
