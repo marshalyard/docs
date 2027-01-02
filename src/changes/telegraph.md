@@ -2,6 +2,17 @@
 
 What changed in telegraph and why, newest first.
 
+## 2027-01-02: where functions may send requests
+
+`outside` looks up the host of an address such as `https://api.example.com`, and refuses it if it is not on the public
+internet: this machine, its network, Docker's networks, and where rented servers hand out keys. The caller connects to
+the address that was checked, so a name that changes in between does not help. The owner can allow single internal
+addresses. This is for [calls out of containers](../design/containers.md#network), and then for functions in
+WebAssembly, which until now are not checked in this way. It cannot tell that a public address belongs to a machine of
+one's own.
+
+`server::remove_hops` removes the headers that are about one connection only, for whoever passes requests on. [Pull request](https://github.com/marshalyard/telegraph/pull/29)
+
 ## 2027-01-02: one request over an open connection
 
 `client::once` sends a request over a connection that the caller opened, such as to a file, and closes it with the
