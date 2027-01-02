@@ -2,6 +2,12 @@
 
 What changed in signalbox and why, newest first.
 
+## 2027-01-02: routes that are answered later
+
+`kind: Route` takes `event` in place of `to`, so that a webhook [becomes an
+event](../design/gatehouse.md#requests-that-are-answered-later). Whoever declares one has to be allowed to send that very
+event, or a route could send what its maker may not. [Pull request](https://github.com/marshalyard/signalbox/pull/18)
+
 ## 2027-01-02: APIs from OpenAPI documents
 
 `kind: Api` declares many routes at once by a document, which `yard` sends from its file. signalbox reads which functions

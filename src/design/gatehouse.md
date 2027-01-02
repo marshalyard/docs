@@ -156,6 +156,7 @@ spec: ./catalog.yaml          # `yard` sends its contents
 |---|---|
 | make a route | `gatehouse:PutRoute` on it, **and** `roundhouse:CallFunction` on its target and its authorizer, as with a subscription |
 | make a route that is open, so not `access: stationmaster` | also `gatehouse:OpenRoute` on it, which the ready-made policy `admin` has and `developer` has not |
+| make a route with `event` | `pointsman:SendEvent` for events of this type from this route, in place of `CallFunction` on a target |
 | make an API | the same, for every operation in it; `OpenRoute` also for `publish` |
 | read or delete one | `gatehouse:ReadRoute`, `DeleteRoute` |
 | call one with `access: stationmaster` | `gatehouse:CallRoute` |

@@ -2,6 +2,12 @@
 
 What changed in pointsman and why, newest first.
 
+## 2027-01-02: events from gatehouse's routes
+
+pointsman takes events from a route of gatehouse without a policy, if they are for the route's own tenant. This is for
+[requests that are answered later](../design/gatehouse.md#requests-that-are-answered-later).
+[Pull request](https://github.com/marshalyard/pointsman/pull/36)
+
 ## 2026-12-31: lines wait until logbook knows pointsman
 
 Lines that logbook turned away for this are sent again instead of being dropped. [Pull request](https://github.com/marshalyard/pointsman/pull/35)
