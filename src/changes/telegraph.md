@@ -2,6 +2,12 @@
 
 What changed in telegraph and why, newest first.
 
+## 2027-01-02: served on a file, too
+
+`serve` also takes a socket in a folder, with the same limits as on a port. Only programs that can open the file reach
+it, which is how [turntable](../design/containers.md#turntable) is asked, without a port or a token. There is no address
+at the other end, so a handler gets no `Peer`. [Pull request](https://github.com/marshalyard/telegraph/pull/27)
+
 ## 2027-01-02: a route may send events
 
 A route of gatehouse may send events to its own tenant without a policy, as it may already call its function. This is for
