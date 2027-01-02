@@ -1,7 +1,8 @@
 # Functions in containers
 
-Status: **decided, not built**. This is the design for [stage
-2b](../roadmap.md#stage-2b-roundhouse-functions-in-containers). Every number is a starting guess.
+Status: **decided, step 1 done, not built**. This is the design for [stage
+2b](../roadmap.md#stage-2b-roundhouse-functions-in-containers). The [experiment](#what-the-experiment-showed) of step 1
+showed that it holds, with a few corrections. Numbers that are not from there are starting guesses.
 
 ## Purpose
 
@@ -96,7 +97,7 @@ nothing to forget.
 | | Breaking out needs | It then gets | Runs on | Costs | Licence |
 |---|---|---|---|---|---|
 | **1. runc**, Docker's default | a mistake in the kernel or in runc. They happen: [three in November 2025](https://github.com/opencontainers/runc/security/advisories) alone were rated high | the machine as root, or as an ordinary user with 2 | everything Docker runs on | nothing more | Apache 2.0 |
-| **2. A second engine without root** ([rootless Docker](https://docs.docker.com/engine/security/rootless/)), only for functions | the same mistake, where being in a user namespace often stops it: runc's authors [strongly recommend one](https://github.com/opencontainers/runc/security/advisories/GHSA-9493-h29p-rfm2) | one ordinary user without data; to get further, another mistake | cgroup v2 with systemd, else [limits do not work](https://docs.docker.com/engine/security/rootless/troubleshoot/) | a second Docker service in memory, to be measured; [no AppArmor](https://docs.docker.com/engine/security/rootless/troubleshoot/) | Apache 2.0 |
+| **2. A second engine without root** ([rootless Docker](https://docs.docker.com/engine/security/rootless/)), only for functions | the same mistake, where being in a user namespace often stops it: runc's authors [strongly recommend one](https://github.com/opencontainers/runc/security/advisories/GHSA-9493-h29p-rfm2) | one ordinary user without data; to get further, another mistake | cgroup v2 with systemd, else [limits do not work](https://docs.docker.com/engine/security/rootless/troubleshoot/) | a second Docker service, [about 220 MiB](#what-the-experiment-showed); [no AppArmor](https://docs.docker.com/engine/security/rootless/troubleshoot/) | Apache 2.0 |
 | **3. [gVisor](https://gvisor.dev/docs/)**, a kernel in a program, between the code and the real kernel | a mistake in gVisor, and then one in the few things it may still ask the kernel for | as with 1 or 2 | x86-64 and ARM64, [also without virtualization](https://gvisor.dev/docs/architecture_guide/platforms/) | [memory for each instance, slower system calls and network](https://gvisor.dev/docs/architecture_guide/performance/); [not every program works](https://gvisor.dev/docs/user_guide/compatibility/) | Apache 2.0 |
 | 4. **[Firecracker](https://github.com/firecracker-microvm/firecracker)**, a small virtual machine for each instance | a mistake in KVM or Firecracker | an ordinary user in Firecracker's own cage | `/dev/kvm`; the [tested machines](https://github.com/firecracker-microvm/firecracker#tested-platforms) are servers at AWS, none is a laptop or a Raspberry Pi | [at most 5 MiB](https://github.com/firecracker-microvm/firecracker/blob/main/SPECIFICATION.md) and a second kernel for each; making images start, their kernel and network are ours to build | Apache 2.0 |
 
@@ -119,7 +120,8 @@ Three more were looked at:
 - With 1, a break-out gives the machine. That is acceptable only for **code that the owner trusts**, which is what
   version 1 promises. The documents and `turntable check` say so.
 - **Before tenants who do not trust each other share a machine**, 2 and 3 together are the least, and the tests below
-  have to pass. This keeps the promise of [tenancy](../architecture/tenancy.md).
+  have to pass. This keeps the promise of [tenancy](../architecture/tenancy.md). The experiment could not combine them
+  with working limits yet, so this is [open](#what-is-open).
 - Docker can also [map users for the whole engine](https://docs.docker.com/engine/security/userns-remap/). It is not
   recommended here, as it changes who owns the files of every other container on the machine, including the platform's
   data.
@@ -155,14 +157,15 @@ Everything else is fixed in turntable, for every instance:
 
 | | Setting | Why |
 |---|---|---|
-| Rights | no capabilities, no new privileges, Docker's own [seccomp profile](https://docs.docker.com/engine/security/seccomp/) and AppArmor | the less the code may ask of the kernel, the fewer mistakes it can use |
+| Rights | no capabilities, no new privileges, Docker's own [seccomp profile](https://docs.docker.com/engine/security/seccomp/) and AppArmor | the less the code may ask of the kernel, the fewer mistakes it can use. Some engines run without a profile, so turntable asks the engine and refuses one that reports `unconfined` |
 | User | a number from a range of its own, a different one for each function | **never 65532**, which the platform's own containers use and which owns their data |
 | Files | read-only; `/tmp` in memory, up to 64 MiB, which counts as the instance's memory | nothing lasts, and nothing fills the disk |
 | Memory | `memory`, and [no swap](https://docs.docker.com/engine/containers/resource_constraints/#--memory-swap-details) | swapping would slow down the whole machine |
 | Processor | 1 core, set by the owner | |
+| First process | Docker's small `init`, which starts the application | as the first process of a container, a program that does not handle `SIGTERM` never sees it, and each stop would take the full 10 s |
 | Processes | 256 | stops a program that only starts copies of itself |
 | Network | the function's own, and only that | [below](#network) |
-| Output | Docker's `local` log driver, 1 MiB for each instance | the disk; output survives a restart of turntable |
+| Output | Docker's `local` log driver, one file of 1 MiB for each instance, not compressed, as Docker refuses to compress a single file | the disk; output survives a restart of turntable |
 | Restart | never by the engine | only roundhouse knows whether it is needed |
 | Labels | that it is ours, tenant, function and session | to [find leftovers](#reload-and-restart) |
 
@@ -255,7 +258,10 @@ starting --> ready --> leaving --> gone
   see it and starts another one.
 - Only then is the instance stopped: `SIGTERM`, 10 s, `SIGKILL`, as in [Cloud
   Run](https://cloud.google.com/run/docs/container-contract#instance-shutdown). As it has no calls, nothing is lost.
-- An instance can still end by itself. Its calls get `500`, and pointsman tries its events again.
+- An instance can still end by itself. Its calls get `500`, and pointsman tries its events again. **roundhouse learns
+  this from turntable, not from the connection.** With gVisor the connection belongs to the instance's own kernel. When
+  that is killed, nobody closes it, and the caller would wait for the whole `timeout`. So roundhouse follows the output
+  of each instance, whose last line says how it ended, and then ends its calls.
 
 ## Network
 
@@ -263,7 +269,8 @@ starting --> ready --> leaving --> gone
 one](https://docs.docker.com/reference/cli/docker/network/create/#internal) in the mode
 [`isolated`](https://docs.docker.com/engine/network/port-publishing/#gateway-modes): it has no route out, and the
 machine itself has no address on it. Without that mode, an instance could reach whatever listens on all addresses of
-the machine. Only the function's own instances and the gate are on it.
+the machine. Only the function's own instances and the gate are on it. The mode needs Docker 28, so turntable refuses an
+older engine.
 
 **Calls in.** roundhouse opens the gate's socket and names an instance. The gate connects, and passes bytes from then
 on. It does not read the request. roundhouse is on none of these networks, so a function cannot even try to reach it.
@@ -287,7 +294,7 @@ function is calling by the network the call came in on, which the caller cannot 
 | What follows from it | |
 |---|---|
 | A program that ignores the proxy variables | reaches nothing. That is safe, but has to be explained; the log cannot show it. If it is common, the gate can later take connections directly |
-| DNS | instances have none, as the gate looks up names. Docker's own DNS would otherwise be a way out: [older versions passed questions on](https://github.com/moby/moby/security/advisories/GHSA-mq39-4gv4-mvpx) even from internal networks, so turntable requires a version with the correction |
+| DNS | instances have none, as the gate looks up names. A program that asks anyway may wait 5 s for the error, as an image based on Alpine did. Docker's own DNS would otherwise be a way out: [older versions passed questions on](https://github.com/moby/moby/security/advisories/GHSA-mq39-4gv4-mvpx) even from internal networks, so turntable requires a version with the correction |
 | Other protocols, such as a database | not possible in version 1 |
 | Another site behind the same address | with `https`, a function can name an allowed host to the gate and ask for another one inside the encrypted connection, if one provider serves both. Only opening the encryption would prevent that, and this is not worth it |
 | Calling another function or the platform | by its public address through gatehouse, if that is public. Inside the platform it is refused; the owner can allow single addresses in turntable's config, but a function's description cannot |
@@ -425,13 +432,51 @@ little:
 - **Ordinary images,** one each in Node.js, Python and Go, and one that is well known, to see that they work
   unchanged.
 
-**To be measured** on a laptop and a Raspberry Pi, before numbers are promised: time to start with runc, without root
-and with gVisor; memory of turntable, the gate, a second engine and gVisor; the time the gate adds to a call; and how
-many networks one machine can take.
+**Still to be measured,** before numbers are promised: all of [the experiment's numbers](#what-the-experiment-showed) on a Raspberry Pi,
+and the memory of turntable and the real gate.
+
+## What the experiment showed
+
+On 2027-01-02, with a small HTTP server in Python and a gate of 100 lines, by Docker's API. It ran on GitHub's machines
+with Docker 29.10 on x86-64 and ARM64, and in part on a Mac with Docker 26.1. A Raspberry Pi is still to be measured.
+
+**The walls hold.** 25 attempts to get out failed with runc, with runc without root, and with gVisor, on both
+processors: everything in the list under [testing](#testing), except stationmaster, which was not there. To see
+that the image really tries, it also ran in an open container. There, 21 of the 22 attempts that do not go through the
+gate succeeded with runc. The other one is for an address that only the function's own network has. gVisor and an engine
+without root prevent some of them even in an open container. On the Mac, two got through: its Docker is too old for an `isolated` network, and runs without a
+seccomp profile. turntable refuses both.
+
+| | runc | runc without root | gVisor |
+|---|---|---|---|
+| From nothing to ready, in ms; most of it is Python starting | 310 to 490 | 500 to 510 | 750 to 1430 |
+| of which the engine's part | 60 to 115 | 135 to 140 | 80 to 120 |
+| Memory of an idle instance | 14 MiB | 14 MiB | 34 MiB |
+| What the gate adds to a call, in ms | 0.1 to 0.3 | not measured | 0.3 to 0.5 |
+| Limits on `/tmp`, memory and processes | hold | hold | hold |
+| More processes than allowed | starting one fails | starting one fails | starting one fails, or the whole instance ends |
+
+- **A network for each function is affordable.** Making one and connecting the gate takes 20 to 45 ms. With 500
+  networks it took 70 to 130 ms, and the gate needed no more memory than with one.
+- **A second engine costs about 220 MiB** before it runs anything.
+- **Stopping** takes 0.1 s with `init`, and 10 s without it if the program does not handle `SIGTERM`.
+
+### What is open
+
+**gVisor in an engine without root has no limits yet.** There, `runsc` could not set up its cgroup, as systemd refused
+it. Told to ignore cgroups, it started, and all attempts to get out failed. But no limit on memory was left, and the
+test that uses up memory took the whole machine down. Before step 7 one of these has to be chosen:
+
+- **Find a way for both,** such as another cgroup driver for this engine. It is tried first.
+- **gVisor in the ordinary engine.** A mistake in gVisor and another in the kernel are needed to get the machine.
+  Limits hold, and there is no second engine to run.
+- **runc without root.** One mistake is enough to become an ordinary user without data.
+
+If both together remain impossible, gVisor in the ordinary engine is recommended.
 
 ## Delivery order
 
-1. **An experiment, thrown away.** Start, call and stop one image by Docker's API with all settings above, on the
+1. **An experiment, thrown away.** *Done on 2027-01-02, see [above](#what-the-experiment-showed).* Start, call and stop one image by Docker's API with all settings above, on the
    internal network and through a small gate. Try it with runc, without root and with gVisor, and measure. *We know
    whether this design holds before building it.*
 2. **turntable alone.** Its requests, fixed settings, limits, labels and leftovers. *With `curl`, one restricted
