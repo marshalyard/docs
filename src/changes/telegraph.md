@@ -2,6 +2,12 @@
 
 What changed in telegraph and why, newest first.
 
+## 2027-01-02: TLS settings on their own
+
+`client::tls` gives the settings that `client::http` uses, for a connection that is opened in another way. roundhouse needs
+this to send a function's request to the very address that [was checked](../design/containers.md#network). [Pull
+request](https://github.com/marshalyard/telegraph/pull/30)
+
 ## 2027-01-02: where functions may send requests
 
 `outside` looks up the host of an address such as `https://api.example.com`, and refuses it if it is not on the public
