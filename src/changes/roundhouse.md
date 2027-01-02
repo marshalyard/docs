@@ -2,6 +2,13 @@
 
 What changed in roundhouse and why, newest first.
 
+## 2027-01-02: functions in containers can call others
+
+`allow_http` now works for [functions in containers](../design/containers.md#network), and needs turntable 0.3.0.
+roundhouse hands the list over, and turntable's gate lets those calls out and no others. What the gate refuses is in the
+log of the function, so its owner sees which address is missing. [Pull
+request](https://github.com/marshalyard/roundhouse/pull/24)
+
 ## 2027-01-02: as many containers as the calls need
 
 Step 4 of [functions in containers](../design/containers.md#delivery-order). A function gets more instances when calls
