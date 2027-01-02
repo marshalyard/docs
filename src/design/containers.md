@@ -1,6 +1,6 @@
 # Functions in containers
 
-Status: **decided, step 1 done, not built**. This is the design for [stage
+Status: **steps 1 and 2 of the [delivery order](#delivery-order) are built**, which is turntable without the gate. This is the design for [stage
 2b](../roadmap.md#stage-2b-roundhouse-functions-in-containers). The [experiment](#what-the-experiment-showed) of step 1
 showed that it holds, with a few corrections. Numbers that are not from there are starting guesses.
 
@@ -136,12 +136,15 @@ roundhouse's container has it.
 | Request | Does |
 |---|---|
 | `POST /v1/session` | begins a [session](#reload-and-restart); answers with architecture, engine, runtime and limits |
-| `PUT /v1/images` | fetch this image by digest with this token; answers with how far it is |
-| `POST /v1/instances` | start one instance; answers with its ID as soon as the container runs |
+| `PUT /v1/images` | fetch this image by digest with this token; answers `fetching`, `ready` or `failed`, and is asked again until it is done |
+| `POST /v1/instances` | start one instance; answers with its ID and its address for the gate, as soon as the container runs |
 | `GET /v1/instances` | all instances with state, memory and processor time |
 | `GET /v1/instances/{id}/output` | its output as it comes; the last line says how it ended, such as exit code or out of memory |
 | `DELETE /v1/instances/{id}` | stop it: ask first, end it after 10 s |
 | `DELETE /v1/images/{digest}` | remove an image that nothing uses |
+
+Every request about images and instances names its session in the header `Session`. turntable keeps nothing else in
+memory: what an instance is for is in the labels of its container. So it has nothing to lose when it is restarted.
 
 Starting an instance says only this:
 
@@ -180,7 +183,7 @@ listen: /run/turntable/turntable.sock
 engine:
   socket: /var/run/docker.sock
   runtime: runc                    # or runsc
-registries: [goodshed:8070]        # images from elsewhere are refused
+registries: { "goodshed:8070": "127.0.0.1:8070" }  # where the engine finds each; images from elsewhere are refused
 limits: { memory: 2GiB, instances: 32, memory_per_instance: 1GiB, processors: 1, image: 1GiB, images: 10GiB }
 users: 20000-29999                 # not used by anyone on the machine; below 65536, as an engine without root has no more
 networks: 10.213.0.0/16            # one small part of it for each function
@@ -479,7 +482,7 @@ If both together remain impossible, gVisor in the ordinary engine is recommended
 1. **An experiment, thrown away.** *Done on 2027-01-02, see [above](#what-the-experiment-showed).* Start, call and stop one image by Docker's API with all settings above, on the
    internal network and through a small gate. Try it with runc, without root and with gVisor, and measure. *We know
    whether this design holds before building it.*
-2. **turntable alone.** Its requests, fixed settings, limits, labels and leftovers. *With `curl`, one restricted
+2. **turntable alone.** *Built on 2027-01-02.* Its requests, fixed settings, limits, labels and leftovers. *With `curl`, one restricted
    container starts and stops.*
 3. **One function in a container.** roundhouse's runtime with one instance, calls in through the gate, `check`,
    output, errors. A function with `allow_http` is still refused. *An ordinary image is a function; `curl` and

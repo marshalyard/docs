@@ -26,6 +26,7 @@
 - [signalbox changes](changes/signalbox.md)
 - [logbook changes](changes/logbook.md)
 - [gatehouse changes](changes/gatehouse.md)
+- [turntable changes](changes/turntable.md)
 
 # Technical designs
 
