@@ -1,6 +1,6 @@
 # Functions in containers
 
-Status: **steps 1 to 3 of the [delivery order](#delivery-order) are built**. This is the design for [stage
+Status: **steps 1 to 4 of the [delivery order](#delivery-order) are built**. This is the design for [stage
 2b](../roadmap.md#stage-2b-roundhouse-functions-in-containers). The [experiment](#what-the-experiment-showed) of step 1
 showed that it holds, with a few corrections. Numbers that are not from there are starting guesses.
 
@@ -478,6 +478,31 @@ test that uses up memory took the whole machine down. Before step 7 one of these
 
 If both together remain impossible, gVisor in the ordinary engine is recommended.
 
+### Faster first calls
+
+A call to an instance that runs takes about 1 ms, and one that has to wait for a start takes 80 ms and more. Both of these
+make fewer calls wait. Neither is on unless a function asks for it.
+
+**Always warm:** `min_instances: 1` keeps one instance running. It helps applications in every language and costs the
+memory of one instance all the time. It is small to build now that instances are managed.
+
+**Snapshots:** `snapshot: true` keeps the memory of an application that has finished starting, and later instances go on
+from there. AWS calls this [SnapStart](https://docs.aws.amazon.com/lambda/latest/dg/snapstart.html).
+
+- **It only saves the application's own start,** not the engine's 60 to 115 ms. Python needed 240 to 370 ms in the
+  [experiment](#what-the-experiment-showed), so it may gain. A small program in Go or Rust hardly does.
+- **A snapshot holds the function's secrets.** It has to be as well protected as they are, belongs to one version of one
+  function of one tenant, and is removed with it.
+- **Every copy wakes up the same:** with the same random numbers ahead, the same IDs and connections that are long closed.
+  AWS [asks authors to handle this](https://docs.aws.amazon.com/lambda/latest/dg/snapstart-uniqueness.html). So it can
+  never be on by itself.
+- **What makes them is open.** [Docker's checkpoints](https://docs.docker.com/reference/cli/docker/checkpoint) are
+  experimental and need CRIU. gVisor has [its own](https://gvisor.dev/docs/user_guide/checkpoint_restore/). Whether one
+  snapshot can start several instances by Docker's API, and on ARM, has to be tried.
+
+It comes after step 7, which decides about gVisor, and begins with an experiment: is going on from a snapshot faster than
+starting?
+
 ## Delivery order
 
 1. **An experiment, thrown away.** *Done on 2027-01-02, see [above](#what-the-experiment-showed).* Start, call and stop one image by Docker's API with all settings above, on the
@@ -488,7 +513,8 @@ If both together remain impossible, gVisor in the ordinary engine is recommended
 3. **One function in a container.** *Built on 2027-01-02.* roundhouse's runtime with one instance, calls in through the gate, `check`,
    output, errors. A function with `allow_http` is still refused. *An ordinary image is a function; `curl` and
    pointsman can call it.*
-4. **Warm and idle.** Several instances, the queue, stopping, reload, restart, metrics. *It uses nothing when nobody
+4. **Warm and idle.** *Built on 2027-01-02,* except that a log line does not name its instance, a trace has no span for
+   the wait, and what idle instances cost is not counted for the tenant yet. Several instances, the queue, stopping, reload, restart, metrics. *It uses nothing when nobody
    calls it.* This meets the goal of stage 2b.
 5. **Calls out.** `allow_http` through the gate. *A function can call an API, and nothing else.* The check of
    addresses for WebAssembly comes with it.
@@ -496,7 +522,7 @@ If both together remain impossible, gVisor in the ordinary engine is recommended
    and only turntable gets the socket. *`docker push`, then call it.*
 7. **Harder walls.** An engine without root and gVisor, set up by trainset, with all escape attempts. *A mistake in
    runc no longer gives the machine.* This comes before tenants who do not trust each other.
-8. After version 1: microVMs, adopting instances, instances that are always warm, other protocols out.
+8. After version 1: microVMs, adopting instances, other protocols out, and [faster first calls](#faster-first-calls).
 
 ## Decided on 2026-12-28
 

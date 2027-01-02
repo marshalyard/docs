@@ -2,6 +2,20 @@
 
 What changed in roundhouse and why, newest first.
 
+## 2027-01-02: as many containers as the calls need
+
+Step 4 of [functions in containers](../design/containers.md#delivery-order). A function gets more instances when calls
+wait, and one that had no call for `idle_after` is stopped. So a function that nobody calls uses no memory.
+
+- **One place decides** which call goes where and which instance is let go, so a call never goes to one that is being
+  stopped. A test tries this in 2,000 random orders.
+- **An instance has to take a connection before it gets calls,** and the first call uses that same connection.
+- **When turntable has no room,** the instance that has been idle for the longest is stopped, also one of another
+  tenant. It had no calls, so that tenant's next call is slower, and nothing fails.
+- **New metrics** for instances, starts and waiting.
+
+[Pull request](https://github.com/marshalyard/roundhouse/pull/23)
+
 ## 2027-01-02: an image can be a function
 
 Step 3 of [functions in containers](../design/containers.md#delivery-order). An image that answers HTTP is a function with
