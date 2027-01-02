@@ -2,6 +2,13 @@
 
 What changed in trainset and why, newest first.
 
+## 2027-01-02: nothing restarts because of an order
+
+trainset restarts a component when its settings or its container differ, and it compared them as text. The same things
+in another order then looked like a change. With 0.21.0 this restarted components that had not changed. Names are now
+sorted before they are compared. **The first update to this version restarts every component once,** as the old
+comparison was made without that. [Pull request](https://github.com/marshalyard/trainset/pull/27)
+
 ## 2027-01-02: functions behind gVisor, where it is installed
 
 With `components.turntable.config.engine.runtime: runsc`, functions in containers talk to [gVisor](https://gvisor.dev/) and not to
