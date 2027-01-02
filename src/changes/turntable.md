@@ -2,6 +2,12 @@
 
 What changed in turntable and why, newest first.
 
+## 2027-01-02: the gate passes calls in
+
+A function's network has no way in or out, so calls come [through the gate](../design/containers.md#network): a second program from
+the same image, without the engine. turntable puts it on each function's network. It only connects to instances, and waits for one
+that does not listen yet. Calls out come later. [Pull request](https://github.com/marshalyard/turntable/pull/2)
+
 ## 2027-01-02: restricted containers start and stop
 
 Step 2 of the [delivery order](../design/containers.md#delivery-order). turntable alone holds the container engine, and can only

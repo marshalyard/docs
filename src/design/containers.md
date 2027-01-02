@@ -1,6 +1,6 @@
 # Functions in containers
 
-Status: **steps 1 and 2 of the [delivery order](#delivery-order) are built**, which is turntable without the gate. This is the design for [stage
+Status: **steps 1 and 2 of the [delivery order](#delivery-order) are built**, and of step 3 the gate, which passes calls in. This is the design for [stage
 2b](../roadmap.md#stage-2b-roundhouse-functions-in-containers). The [experiment](#what-the-experiment-showed) of step 1
 showed that it holds, with a few corrections. Numbers that are not from there are starting guesses.
 
@@ -277,7 +277,8 @@ older engine.
 
 **Calls in.** roundhouse opens the gate's socket and names an instance. The gate connects, and passes bytes from then
 on. It does not read the request. roundhouse is on none of these networks, so a function cannot even try to reach it.
-The gate accepts only addresses in functions' networks, so this is no way to anywhere else.
+The gate accepts only addresses in functions' networks, so this is no way to anywhere else. As it is on the networks of all
+functions, it refuses to start where the kernel would pass packets between them, which containers often have from the machine.
 
 **Calls out.** For these the gate has one more network, with a way out, on which nothing else is. The platform's own
 network is not connected to it, so even a mistake in the gate's checks does not lead there directly.
