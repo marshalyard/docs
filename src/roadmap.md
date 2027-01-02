@@ -12,7 +12,7 @@ Technical details below are the intended direction. Each stage's design may chan
 |---|---|---|---|
 | 1 | **pointsman** | event router | released |
 | 2a | **roundhouse** | functions in WebAssembly | built, not tested on a Raspberry Pi |
-| 2b | **roundhouse** | functions in containers | [designed](design/containers.md) and [tried out](design/containers.md#what-the-experiment-showed); an image runs as a function, with as many instances as its calls need and none when nobody calls; calls out are next; see the [order](#order-from-here) |
+| 2b | **roundhouse** | functions in containers | [built](design/containers.md), off until the owner asks for it; only for code that the owner trusts until [step 7](design/containers.md#delivery-order) |
 | 3 | **stationmaster** | identity and permissions | decides for every component that is built; people cannot sign in yet |
 | 3b | **goodshed** | registry for the code of functions | built; roundhouse runs functions from it |
 | 3c | **trainset** | the whole platform on one machine, with one command | built, and can be opened to other machines with TLS |

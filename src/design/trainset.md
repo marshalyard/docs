@@ -144,6 +144,31 @@ Each container runs as user 65532, without capabilities and with a read-only fil
 image tests do. Images are named by digest. Logs use Docker's `local` driver, because the default one
 [never deletes anything](https://docs.docker.com/engine/logging/configure/).
 
+### Functions in containers
+
+[turntable](containers.md) starts them, for which it needs Docker. Whoever has Docker has the machine, so trainset sets it
+up only if `components.turntable.enabled` is `true`, and each `up` then warns.
+
+```
+                     one Docker network            a network of its own
+  roundhouse ----------------------------          with a way out
+      |                                                 |
+      |  files in /var/lib/marshalyard/run/             |
+      +-----------> turntable-gate ---------------------+---> what functions may call
+      |                   |
+      +-----> turntable   +--- each function's network, without a way out
+                  |
+            Docker's socket
+```
+
+- **turntable has Docker and no network. Its gate has networks and no Docker.** The network with a way out has nothing else on
+  it, least of all the platform. Neither has a port.
+- **A folder in place of ports.** Only the components' user can open it. roundhouse gets it, and no other component.
+- **Both start before roundhouse,** which is not ready without them. turntable checks its settings and Docker's version
+  before anything is changed.
+- **What functions leave behind** is ended by `down`, `remove` and when it is turned off, as nobody else would then do it. It is found by the
+  label with this installation's name.
+
 ### Keys without going back and forth
 
 By hand, connecting a component takes five steps: start stationmaster, copy its key from the log, start the component, copy
@@ -166,8 +191,8 @@ and the owner could push.
 `up` compares the new files with those that run. If a component's file or version differs, then:
 
 1. The component's own `check` reads the new file. If it refuses, nothing is changed anywhere. There is one exception:
-   roundhouse's check fetches its functions from goodshed, which must run and know roundhouse by then. If one of the two
-   does not run yet, roundhouse is checked just before it starts, and the components before it have changed by then.
+   roundhouse's check fetches its functions from goodshed, which must run and know roundhouse by then, and turntable
+   if it is enabled. If one of them does not run yet, roundhouse is checked just before it starts, and the components before it have changed by then.
 2. Only that component is restarted, and `up` waits until it is ready, for up to 60 s.
 
 **gatehouse reads its settings again instead,** if only `hosts`, `domain`, `defaults`, `tenants` or a document of an API

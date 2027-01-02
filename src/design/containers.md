@@ -519,14 +519,14 @@ starting?
 2. **turntable alone.** *Built on 2027-01-02.* Its requests, fixed settings, limits, labels and leftovers. *With `curl`, one restricted
    container starts and stops.*
 3. **One function in a container.** *Built on 2027-01-02.* roundhouse's runtime with one instance, calls in through the gate, `check`,
-   output, errors. A function with `allow_http` is still refused. *An ordinary image is a function; `curl` and
+   output, errors. *An ordinary image is a function; `curl` and
    pointsman can call it.*
 4. **Warm and idle.** *Built on 2027-01-02,* except that a log line does not name its instance, a trace has no span for
    the wait, and what idle instances cost is not counted for the tenant yet. Several instances, the queue, stopping, reload, restart, metrics. *It uses nothing when nobody
    calls it.* This meets the goal of stage 2b.
-5. **Calls out.** `allow_http` through the gate. *A function can call an API, and nothing else.* The check of
+5. **Calls out.** *Built on 2027-01-02.* `allow_http` through the gate. *A function can call an API, and nothing else.* The check of
    addresses for WebAssembly comes with it.
-6. **From goodshed, in trainset.** Tokens, lists for several processors, cleaning up; `trainset` sets up turntable,
+6. **From goodshed, in trainset.** *Built on 2027-01-02.* Tokens, lists for several processors, cleaning up; `trainset` sets up turntable,
    and only turntable gets the socket. *`docker push`, then call it.*
 7. **Harder walls.** An engine without root and gVisor, set up by trainset, with all escape attempts. *A mistake in
    runc no longer gives the machine.* This comes before tenants who do not trust each other.

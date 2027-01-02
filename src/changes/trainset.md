@@ -2,6 +2,20 @@
 
 What changed in trainset and why, newest first.
 
+## 2027-01-02: functions in containers, if you ask for them
+
+`components.turntable.enabled: true` sets up [turntable](turntable.md) and its gate. Then an image that was pushed with
+`docker push` can be a function. This ends step 6 of [containers](../design/containers.md#delivery-order).
+
+- **It is off by default,** and each `up` says why: a mistake in the kernel is enough to get out of a container, so this is only for
+  code that you trust.
+- **Only turntable gets Docker,** and it has no network. [How they are set up](../design/trainset.md#functions-in-containers).
+- **The update changes WebAssembly functions too:** they [call only the public internet](roundhouse.md) now. If one calls
+  something in your network, name that in `components.roundhouse.config.server.allow_internal` before you update.
+
+trainset installs roundhouse 0.21.0, signalbox 0.16.0 and, if enabled, turntable 0.3.0.
+[Pull request](https://github.com/marshalyard/trainset/pull/25)
+
 ## 2027-01-02: webhooks are answered at once
 
 gatehouse now hands requests over to pointsman, for routes with `event` in place of `to`. So a webhook gets its answer at once, and a
