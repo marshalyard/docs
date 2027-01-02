@@ -2,6 +2,14 @@
 
 What changed in turntable and why, newest first.
 
+## 2027-01-02: functions can call what they are allowed to
+
+The gate is now also the [proxy of every function](../design/containers.md#network). It lets a function call what is in
+its `allow_http`, if that is on the public internet, and nothing else. The owner can make single exceptions in the gate's
+config. turntable writes what each function may call to a file, which the gate reads for each request, so a restart of
+either loses nothing. A function has a limited number of connections, so that it cannot take those of others. roundhouse
+does not hand over `allow_http` for containers yet. [Pull request](https://github.com/marshalyard/turntable/pull/3)
+
 ## 2027-01-02: the gate passes calls in
 
 A function's network has no way in or out, so calls come [through the gate](../design/containers.md#network): a second program from

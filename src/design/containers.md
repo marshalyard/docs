@@ -184,6 +184,7 @@ engine:
   socket: /var/run/docker.sock
   runtime: runc                    # or runsc
 registries: { "goodshed:8070": "127.0.0.1:8070" }  # where the engine finds each; images from elsewhere are refused
+gate: { container: turntable-gate, listen: /run/turntable/gate.sock, allow_internal: [] }  # single exceptions
 limits: { memory: 2GiB, instances: 32, memory_per_instance: 1GiB, processors: 1, image: 1GiB, images: 10GiB }
 users: 20000-29999                 # not used by anyone on the machine; below 65536, as an engine without root has no more
 networks: 10.213.0.0/16            # one small part of it for each function
@@ -285,15 +286,24 @@ network is not connected to it, so even a mistake in the gate's checks does not 
 
 `HTTP_PROXY` and `HTTPS_PROXY` point to the gate, in both spellings, and
 [`NODE_USE_ENV_PROXY=1`](https://nodejs.org/api/cli.html#node_use_env_proxy1) is set for Node.js. The gate knows which
-function is calling by the network the call came in on, which the caller cannot fake.
+function is calling by the network the call came in on, which the caller cannot fake. `NO_PROXY` keeps calls within the instance away from the gate.
+
+**How the gate learns what a function may call:** turntable writes it to a file next to the gate's socket before it
+starts an instance, and removes the file with the function's network. The gate reads it for each request. So neither has
+to ask the other, a restart loses nothing, and a missing file allows nothing.
 
 1. The scheme, host and port must be one of the function's `allow_http`. Otherwise the answer is `403`, and the
-   function's log says which host was refused.
+   function's log says which host was refused. The gate has no way to logbook, so roundhouse listens to its refusals
+   on the socket and writes them.
 2. The gate looks up the name, once. **If any address is not a public one, the call is refused:** this machine, the
    local network, Docker's networks and `169.254.169.254`, where rented servers hand out keys. It connects to the
    address it checked, so a name that changes in between does not help.
 3. For `https` it passes bytes and cannot read them. For `http` it passes the request on. Redirects go back to the
    function, whose next call is checked again.
+4. What is open ends within seconds when it is no longer allowed.
+
+**One function cannot take the gate from the others.** Each has up to 64 connections and 8 lookups at once. A lookup
+takes a thread for as long as the name's server does not answer, and that can be the function's own.
 
 | What follows from it | |
 |---|---|
