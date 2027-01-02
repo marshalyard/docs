@@ -2,6 +2,13 @@
 
 What changed in gatehouse and why, newest first.
 
+## 2027-01-02: requests that are answered later
+
+A route can hand a request [to pointsman](../design/gatehouse.md#requests-that-are-answered-later) with `event` in place
+of `to`. The sender of a webhook gets its answer as soon as the event is stored, and a function that fails is tried
+again. The event is built from what the route names, and a body that is a CloudEvent itself is refused: pointsman would
+take type and source from it, so a stranger could write them. [Pull request](https://github.com/marshalyard/gatehouse/pull/13)
+
 ## 2027-01-02: documents are read as signalbox reads them
 
 gatehouse now uses [telegraph's reader](telegraph.md) for OpenAPI documents. A document with YAML aliases (`*name`) is

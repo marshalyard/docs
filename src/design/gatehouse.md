@@ -383,6 +383,13 @@ uses pointsman.
 A sender who repeats a request makes two events. If it sends an `Idempotency-Key`, that becomes the event's ID, so
 the function can notice.
 
+- **A body of the type `application/cloudevents` gets `415`.** pointsman reads type and source from it, so a stranger
+  could write them.
+- **Only `POST`,** unless `methods` says more, so that whoever looks at the address makes no event.
+- **`Authorization` and `Cookie` cannot be kept,** as pointsman writes events to its disk. An authorizer can look at them.
+- **`502` if nothing subscribes,** with the reason in the log. `202` would say that the event is safe.
+- **Query, method and other headers are lost,** and an operation of an API cannot do this yet.
+
 ## Who may call
 
 | `access` | Who | What the function learns | Step |
@@ -799,7 +806,7 @@ Checked against their code on 2027-01-01.
 | **signalbox** | 6 | `Route`, `Host` and `Api`; it has `Function` and `Subscription` today |
 | | 12 | a channel as the target of a subscription |
 | **trainset** | 3 | [built](../changes/trainset.md): `open` with Caddy, gatehouse in the set, and Caddy's names from `/hosts` |
-| **pointsman** | | nothing |
+| **pointsman** | 7 | the version of telegraph with the rule above |
 
 Reading a config, tokens, policies, traces, limits on the time of a connection and stopping come from telegraph. The
 limit on open files, which pointsman has, moves there.
