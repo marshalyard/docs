@@ -2,6 +2,11 @@
 
 What changed in roundhouse and why, newest first.
 
+## 2027-01-02: a killed instance may have been out of memory
+
+If an instance of a container function was killed and Docker gives no reason, the function's log now says "it ended with
+code 137: killed, perhaps because it was out of memory". It only gave the code before. [Pull request](https://github.com/marshalyard/roundhouse/pull/26)
+
 ## 2027-01-02: WebAssembly functions call only the public internet
 
 `allow_http` no longer lets a WebAssembly function call this machine or its network, [as for

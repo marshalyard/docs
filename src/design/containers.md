@@ -395,7 +395,7 @@ little:
 | The image cannot be fetched | the function is not ready and is tried again; an earlier version goes on, if there is one |
 | The instance does not start in time | `503` with `Retry-After`; the log has its last output |
 | It ends during a call | `500` for its calls, and a new one starts for the next |
-| It uses too much memory | the kernel ends it; `500`, and the log says "out of memory" |
+| It uses too much memory | the kernel ends it; `500`, and the log says "out of memory", or "perhaps" if the engine did not notice |
 | It does not answer | `504`; the instance is replaced |
 | It ignores `SIGTERM` | it is killed after 10 s |
 | The answer is too large | `502`; roundhouse stops reading at its limit |

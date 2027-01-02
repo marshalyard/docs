@@ -2,6 +2,12 @@
 
 What changed in turntable and why, newest first.
 
+## 2027-01-02: it is not denied that memory ran out
+
+If an instance was killed and Docker gives no reason, the last line of its output now has `"out_of_memory": null`, which
+means not known. It said `false` before, but Docker does not always notice that memory ran out.
+[Pull request](https://github.com/marshalyard/turntable/pull/5)
+
 ## 2027-01-02: gVisor needs memory of its own
 
 All tests against a real engine now run with gVisor too, in the ordinary engine. They found that an instance with 32 MiB
